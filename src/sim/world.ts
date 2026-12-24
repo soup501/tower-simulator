@@ -88,8 +88,8 @@ const APPROACH_MS = 130 * KT;
 const JET = { accel: 0.4, maxMs: 70, rollM: 1500, climbFtPerTick: 4 };
 const LIGHT = { accel: 0.15, maxMs: 33, rollM: 350, climbFtPerTick: 1.2 };
 const perf = (type: string) => (type === "C172" ? LIGHT : JET);
-const READY_TO_TAXI_DELAY = 30;   // ticks after push approval
-const HOLD_CALL_DELAY = 20;       // ticks after reaching a runway hold
+const READY_TO_TAXI_DELAY = 80;   // ticks (8 s of sim time) after push approval: a real pilot takes a while to call back
+const HOLD_CALL_DELAY = 60;       // ticks (6 s) after reaching a runway hold
 export const THRESHOLD_U = -RUNWAY_14_32.lengthM / 2; // RWY 14 end (NW) in the runway frame
 export const SHORT_FINAL_U = THRESHOLD_U - 315; // go-around decision point
 // default arrival exit: Twy A3
