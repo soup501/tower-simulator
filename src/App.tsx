@@ -5,6 +5,7 @@ import { MapPanel } from "./ui/MapPanel";
 import { RadioPanel, FREQUENCIES, type Channel } from "./ui/RadioPanel";
 import { Panel, type PanelName } from "./ui/Panels";
 import { pendingOn, clockText } from "./ui/traffic";
+import { runwayOccupants } from "./sim/safety";
 import type { MapKind } from "./ui/draw";
 
 // Split Desk is the default: the README records it as the later selection over Airspace Atlas.
@@ -24,6 +25,7 @@ export function App() {
   const [paused, setPaused] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [panel, setPanel] = useState<PanelName>(null);
+  const [seenIncidents, setSeenIncidents] = useState(0);
 
   const running = !paused && panel !== "end";
   useEffect(() => {
@@ -53,6 +55,7 @@ export function App() {
     setChannel(s === "arrival" ? "tower" : "ground");
     setStatus("");
     setPanel(null);
+    setSeenIncidents(0);
   }
 
   const map = (kind: MapKind, className = "") => (
@@ -70,7 +73,7 @@ export function App() {
           </div>
         </div>
         <div className="wx">
-          <button type="button" className="pill" onClick={() => setPanel("runway")}>RWY 14 ACTIVE</button>
+          <button type="button" className="pill" onClick={() => setPanel("runway")}>RWY 14 ACTIVE{runwayOccupants(world.aircraft).length > 0 && " · OCCUPIED"}</button>
           <button type="button" className="plain" onClick={() => setPanel("weather")}>Wind 140°M / 9 kt · fixture</button>
           <span>ATIS B · 128.500</span>
           <span>{clockText(world.tick)} LOCAL</span>
@@ -88,6 +91,15 @@ export function App() {
           <button type="button" onClick={() => setPanel("end")}>End shift</button>
         </div>
       </header>
+
+      {world.incidents.length > seenIncidents && (
+        <div className="banner" role="alert">
+          <span>
+            <strong>{world.incidents[world.incidents.length - 1].title}.</strong> {world.incidents[world.incidents.length - 1].detail}
+          </span>
+          <button type="button" onClick={() => setSeenIncidents(world.incidents.length)}>Dismiss</button>
+        </div>
+      )}
 
       <div className="console">
         <div className="freqs" role="group" aria-label="Transmit frequency">

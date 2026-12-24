@@ -25,6 +25,10 @@ button.send { background: var(--control); color: var(--control-text); border-col
 .wx button.plain { border: 0; background: none; padding: 0; }
 .wx button.pill { border: 0; border-radius: 30px; padding: 5px 9px; min-height: 0; background: var(--active); color: var(--teal); }
 .shift-controls, .mapswitch, .freqs, .row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.banner { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 8px 12px 0; padding: 7px 10px; border: 2px solid var(--warning); border-radius: 9px; background: var(--panel); }
+.incident { border-top: 1px solid var(--line); padding-top: 6px; }
+.incident p { margin: 3px 0; }
+.incident ul { font-size: 11px; color: var(--sub); }
 .console { padding: 10px 12px; display: flex; justify-content: space-between; gap: 7px; flex-wrap: wrap; }
 .count { font: 700 10px var(--mono); font-style: normal; background: var(--warning); color: #fff; border-radius: 20px; padding: 1px 6px; margin-left: 6px; }
 

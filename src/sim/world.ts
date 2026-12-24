@@ -1,6 +1,7 @@
-// Deterministic engine: ground operations and the runway 14 arrival demo.
+// Deterministic engine: ground operations, runway 14 arrivals and departures.
 // Geometry comes from airport/kmfe.ts. Internal units are meters and seconds; the UI shows knots and feet.
 import { NODES, findEdge, edgeKey, uvToXY, RUNWAY_14_32, RUNWAY_DIR, spokenTaxiway, spokenRunway, type NodeId } from "../airport/kmfe";
+import { addIncident, checkRunwayEvents, checkCollisions, runwayOccupants, RECOVERY_TICKS } from "./safety";
 
 export type Phase =
   | "parked"            // at gate, no start clearance
@@ -16,7 +17,11 @@ export type Phase =
   | "final"             // arrival established on the runway 14 final approach course
   | "landing"           // landed, rolling out
   | "exiting"           // on the runway exit to taxiway A
-  | "vacated";          // clear of runway 14
+  | "vacated"           // clear of runway 14
+  | "go_around"         // flying a left circuit back to the runway 14 final
+  | "rejecting"         // takeoff cancelled, braking on the runway
+  | "disabled"          // stopped after a collision
+  | "removed";          // towed away after a collision
 
 export interface Aircraft {
   id: string;
@@ -37,6 +42,9 @@ export interface Aircraft {
   authorizedCrossings: string[]; // edge keys the controller has cleared for crossing
   landingCleared: boolean;
   routeNames: string[];    // taxiway names on the cleared route
+  circuit?: { u: number; v: number }[]; // remaining go-around waypoints
+  rejected?: boolean;      // leaving the runway after a cancelled takeoff
+  disabledTick?: number;
 }
 
 export interface Radio {
@@ -51,11 +59,24 @@ export interface RadioEntry extends Radio {
   tick: number;
 }
 
+export type IncidentKind = "go_around_traffic" | "landing_occupied" | "takeoff_occupied" | "collision";
+
+export interface Incident {
+  id: number;
+  tick: number;
+  kind: IncidentKind;
+  title: string;
+  aircraftIds: string[];
+  detail: string;
+  radio: RadioEntry[];     // recent calls involving these aircraft
+}
+
 export interface World {
   tick: number;
   aircraft: Record<string, Aircraft>;
   radio: RadioEntry[];
   nextRadioId: number;
+  incidents: Incident[];
 }
 
 export const TICK_SECONDS = 0.1;
@@ -70,9 +91,9 @@ const perf = (type: string) => (type === "C172" ? LIGHT : JET);
 const READY_TO_TAXI_DELAY = 30;   // ticks after push approval
 const HOLD_CALL_DELAY = 20;       // ticks after reaching a runway hold
 export const THRESHOLD_U = -RUNWAY_14_32.lengthM / 2; // RWY 14 end (NW) in the runway frame
-const SHORT_FINAL_U = THRESHOLD_U - 315; // arrival waits here without a landing clearance
+export const SHORT_FINAL_U = THRESHOLD_U - 315; // go-around decision point
 // default arrival exit: Twy A3
-const EXIT_U = NODES.RW_A3.pos.x * RUNWAY_DIR.x + NODES.RW_A3.pos.y * RUNWAY_DIR.y;
+export const EXIT_U = NODES.RW_A3.pos.x * RUNWAY_DIR.x + NODES.RW_A3.pos.y * RUNWAY_DIR.y;
 
 export type Scenario = "shift" | "departure" | "arrival" | "ga";
 
@@ -81,9 +102,9 @@ export function createWorld(scenario: Scenario = "departure"): World {
     // all simulated traffic on one desk
     const parts = (["departure", "ga", "arrival"] as const).map((s) => createWorld(s));
     const radio = parts.flatMap((p) => p.radio).map((r, i) => ({ ...r, id: i + 1 }));
-    return { tick: 0, aircraft: Object.assign({}, ...parts.map((p) => p.aircraft)), radio, nextRadioId: radio.length + 1 };
+    return { tick: 0, aircraft: Object.assign({}, ...parts.map((p) => p.aircraft)), radio, nextRadioId: radio.length + 1, incidents: [] };
   }
-  const w: World = { tick: 0, aircraft: {}, radio: [], nextRadioId: 1 };
+  const w: World = { tick: 0, aircraft: {}, radio: [], nextRadioId: 1, incidents: [] };
   const base = {
     frequency: "ground" as const,
     node: "G3A",
@@ -139,8 +160,8 @@ export function createWorld(scenario: Scenario = "departure"): World {
     });
     w.nextRadioId = 2;
   } else {
-    // Arrival demo: established on the runway 14 final, 2,000 m from the threshold.
-    const u0 = THRESHOLD_U - 2000;
+    // Arrival demo: established on the runway 14 final, two nautical miles from the threshold.
+    const u0 = THRESHOLD_U - 3700;
     const xy = uvToXY(u0, 0);
     w.aircraft.AAL2448 = {
       ...base,
@@ -191,12 +212,69 @@ export function step(w: World): World {
   let world: World = { ...w, tick: w.tick + 1 };
   const next: Record<string, Aircraft> = {};
   const emitted: Radio[] = [];
+  const goArounds: { id: string; blockers: string[] }[] = [];
   for (const ac of Object.values(world.aircraft)) {
+    // the decision to go around uses the runway as it was at the start of the tick
+    if (ac.phase === "final" && ac.u < SHORT_FINAL_U && ac.u + APPROACH_MS * TICK_SECONDS >= SHORT_FINAL_U) {
+      const blockers = runwayOccupants(world.aircraft, ac.id).map((a) => a.id);
+      if (blockers.length || !ac.landingCleared) {
+        const reason = blockers.length ? "traffic on the runway" : "no landing clearance";
+        next[ac.id] = goAround(ac);
+        emitted.push({ channel: "tower", from: ac.callsign, text: `McAllen Tower, ${ac.spoken}, going around, ${reason}.`, aircraftId: ac.id });
+        if (blockers.length) goArounds.push({ id: ac.id, blockers });
+        continue;
+      }
+    }
     next[ac.id] = advance(ac, world.tick, emitted);
   }
   world = { ...world, aircraft: next };
   for (const r of emitted) world = logRadio(world, r);
-  return world;
+  for (const g of goArounds) {
+    world = addIncident(world, "go_around_traffic", [g.id, ...g.blockers], `${g.id} went around because ${g.blockers.join(", ")} was on the runway.`);
+  }
+  world = checkRunwayEvents(w, world);
+  world = checkCollisions(world);
+  return recover(world);
+}
+
+export function goAround(ac: Aircraft): Aircraft {
+  // left traffic: upwind, crosswind to the northeast, downwind, base, back to final
+  const far = -THRESHOLD_U + 800;
+  return {
+    ...ac,
+    phase: "go_around",
+    landingCleared: false,
+    speedMs: APPROACH_MS,
+    circuit: [{ u: far, v: 0 }, { u: far, v: 2200 }, { u: THRESHOLD_U - 3700, v: 2200 }, { u: THRESHOLD_U - 3700, v: 0 }],
+  };
+}
+
+function flyCircuit(ac: Aircraft, out: Radio[]): Aircraft {
+  const [wp, ...rest] = ac.circuit!;
+  const du = wp.u - ac.u;
+  const dv = wp.v - ac.v;
+  const dist = Math.hypot(du, dv);
+  const stepM = APPROACH_MS * TICK_SECONDS;
+  // hold 1,500 ft around the circuit, then join the glide path on the base leg
+  const target = rest.length === 0 ? altitudeOnGlide(wp.u) : 1500;
+  const altFt = ac.altFt + Math.max(-2, Math.min(3, target - ac.altFt));
+  if (dist <= stepM) {
+    if (rest.length) return { ...ac, u: wp.u, v: wp.v, pos: uvToXY(wp.u, wp.v), altFt, circuit: rest };
+    out.push({ channel: "tower", from: ac.callsign, text: `McAllen Tower, ${ac.spoken}, established on the runway one four final, two miles out.`, aircraftId: ac.id });
+    return { ...ac, phase: "final", u: wp.u, v: 0, pos: uvToXY(wp.u, 0), altFt: altitudeOnGlide(wp.u), headingDeg: headingOf(RUNWAY_DIR), circuit: undefined };
+  }
+  const u = ac.u + (du / dist) * stepM;
+  const v = ac.v + (dv / dist) * stepM;
+  const pos = uvToXY(u, v);
+  return { ...ac, u, v, pos, altFt, headingDeg: headingOf({ x: pos.x - ac.pos.x, y: pos.y - ac.pos.y }) };
+}
+
+function recover(w: World): World {
+  const done = Object.values(w.aircraft).filter((a) => a.phase === "disabled" && w.tick - a.disabledTick! >= RECOVERY_TICKS);
+  if (!done.length) return w;
+  const aircraft = { ...w.aircraft };
+  for (const a of done) aircraft[a.id] = { ...a, phase: "removed" };
+  return logRadio({ ...w, aircraft }, { channel: "tower", from: "System", text: "Disabled aircraft removed. Runway one four is clear." });
 }
 
 function advance(ac: Aircraft, tick: number, out: Radio[]): Aircraft {
@@ -229,6 +307,10 @@ function advance(ac: Aircraft, tick: number, out: Radio[]): Aircraft {
       return landingRoll(ac, out);
     case "exiting":
       return exitTaxi(ac, out);
+    case "go_around":
+      return flyCircuit(ac, out);
+    case "rejecting":
+      return landingRoll(ac, out);
     default:
       return ac;
   }
@@ -321,21 +403,15 @@ function roll(ac: Aircraft): Aircraft {
 }
 
 function arrivalFinal(ac: Aircraft): Aircraft {
-  if (!ac.landingCleared) {
-    // Hold on short final until landing clearance; no threshold crossing without it.
-    if (ac.u >= SHORT_FINAL_U) return { ...ac, speedMs: 0, altFt: altitudeOnGlide(ac.u), pos: uvToXY(ac.u, 0) };
-    const u = ac.u + APPROACH_MS * TICK_SECONDS;
-    return { ...ac, u, speedMs: APPROACH_MS, altFt: altitudeOnGlide(u), pos: uvToXY(u, 0), headingDeg: headingOf(RUNWAY_DIR) };
-  }
   const u = ac.u + APPROACH_MS * TICK_SECONDS;
   if (u >= THRESHOLD_U) {
     return { ...ac, phase: "landing", u: THRESHOLD_U, altFt: 107, pos: uvToXY(THRESHOLD_U, 0), speedMs: APPROACH_MS };
   }
-  return { ...ac, u, speedMs: APPROACH_MS, altFt: altitudeOnGlide(u), pos: uvToXY(u, 0) };
+  return { ...ac, u, speedMs: APPROACH_MS, altFt: altitudeOnGlide(u), pos: uvToXY(u, 0), headingDeg: headingOf(RUNWAY_DIR) };
 }
 
 function landingRoll(ac: Aircraft, out: Radio[]): Aircraft {
-  const speed = Math.max(12, ac.speedMs - 0.25);
+  const speed = Math.max(Math.min(12, ac.speedMs + 0.2), ac.speedMs - 0.25);
   const u = ac.u + speed * TICK_SECONDS;
   if (u >= EXIT_U) {
     out.push({ channel: "tower", from: ac.callsign, text: `McAllen Tower, ${ac.spoken}, exiting at Alpha three, runway one four.`, aircraftId: ac.id });
@@ -349,9 +425,10 @@ function exitTaxi(ac: Aircraft, out: Radio[]): Aircraft {
     out.push({
       channel: "tower",
       from: ac.callsign,
-      text: `McAllen Tower, ${ac.spoken}, clear of runway one four.`,
+      text: `McAllen Tower, ${ac.spoken}, clear of runway one four${ac.rejected ? ", request taxi back" : ""}.`,
       aircraftId: ac.id,
     });
+    if (ac.rejected) return { ...ac, phase: "ready_to_taxi", rejected: false, frequency: "ground", node: "A3J", speedMs: 0 };
     return { ...ac, phase: "vacated", frequency: "ground", node: "A3J", speedMs: 0 };
   }
   const target = NODES[ac.path[0]].pos;

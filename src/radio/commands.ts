@@ -1,7 +1,7 @@
 // Typed radio input. The player is the controller. Pilots make requests and read back;
 // only the engine changes aircraft state, and only when the instruction is valid for that state.
 import type { World, Aircraft } from "../sim/world";
-import { logRadio } from "../sim/world";
+import { logRadio, goAround, EXIT_U } from "../sim/world";
 import { findEdge, edgeKey, HOLD_FOR_RUNWAY, findRoute, spokenTaxiway, spokenRunway, RWY14_ENTRY, type NodeId } from "../airport/kmfe";
 
 export interface CommandResult {
@@ -146,6 +146,30 @@ export function handleTyped(w: World, channel: Channel, raw: string, selectedId?
       aircraftId: ac.id,
     });
     return { world, ok: true, message: "Crossing cleared and read back." };
+  }
+
+  // Tower: send an arrival around.
+  if (channel === "tower" && /go(ing)?.?around/.test(text)) {
+    if (ac.phase !== "final") return reject(world, "Aircraft is not on the final approach.");
+    world = setAircraft(world, ac.id, goAround(ac));
+    world = logRadio(world, { channel, from: ac.callsign, text: `Going around, ${ac.spoken}.`, aircraftId: ac.id });
+    return { world, ok: true, message: "Going around. Left traffic back to the runway 14 final." };
+  }
+
+  // Tower: cancel a takeoff clearance. Must come before the takeoff clearance match.
+  if (channel === "tower" && /cancel.*take.?off|abort|stop.*(takeoff|immediately)/.test(text)) {
+    if (ac.phase !== "rolling") return reject(world, "There is no takeoff clearance to cancel.");
+    if (ac.path.length || ac.speedMs === 0) {
+      // not rolling yet: withdraw the clearance, the aircraft finishes lining up and waits
+      world = setAircraft(world, ac.id, { phase: "lined_up" });
+      world = logRadio(world, { channel, from: ac.callsign, text: `Takeoff clearance cancelled, holding in position, ${ac.spoken}.`, aircraftId: ac.id });
+      return { world, ok: true, message: "Takeoff clearance cancelled." };
+    }
+    const stopRoom = ac.speedMs * ac.speedMs / 5; // braking at 2.5 m/s²
+    if (ac.u + stopRoom > EXIT_U) return rejectWithPilot(world, ac, "Unable, too fast to stop, continuing takeoff,");
+    world = setAircraft(world, ac.id, { phase: "rejecting", rejected: true });
+    world = logRadio(world, { channel, from: ac.callsign, text: `Stopping, ${ac.spoken}.`, aircraftId: ac.id });
+    return { world, ok: true, message: "Takeoff rejected. Aircraft will exit at Alpha three." };
   }
 
   // Tower: line up and wait (optional).

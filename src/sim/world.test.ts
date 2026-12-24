@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { createWorld, step, THRESHOLD_U, type World } from "./world";
+import { createWorld, step, THRESHOLD_U, SHORT_FINAL_U, type World } from "./world";
 import { handleTyped } from "../radio/commands";
 
 // Advance until the predicate holds or the tick budget runs out.
@@ -102,11 +102,13 @@ describe("flight school Cessna", () => {
 });
 
 describe("arrival demo", () => {
-  it("holds on short final until the tower clears the landing", () => {
+  it("goes around at the decision point without a landing clearance, then comes back", () => {
     let w = createWorld("arrival");
-    w = until(w, () => false, 800);
-    expect(w.aircraft.AAL2448.phase).toBe("final");
-    expect(Math.abs(w.aircraft.AAL2448.u - (THRESHOLD_U - 315))).toBeLessThan(10);
+    w = until(w, (x) => x.aircraft.AAL2448.phase === "go_around", 800);
+    expect(w.aircraft.AAL2448.phase).toBe("go_around");
+    expect(w.incidents).toHaveLength(0);
+    w = until(w, (x) => x.aircraft.AAL2448.phase === "final", 6000);
+    expect(say(w, "tower", "cleared to land runway 14").ok).toBe(true);
   });
 
   it("lands on the cleared runway, exits to taxiway A and reports clear", () => {
@@ -131,5 +133,73 @@ describe("shared desk", () => {
     expect(handleTyped(w, "ground", cmd).ok).toBe(false);
     expect(handleTyped(w, "ground", cmd, "UAL1234").ok).toBe(true);
     expect(handleTyped(w, "ground", "United 1234, " + cmd, "N123AB").ok).toBe(true);
+  });
+});
+
+// Arrival cleared to land with the airline already holding short of the same runway.
+function bothInPlay(): World {
+  const dep = toHoldShort14();
+  const arr = createWorld("arrival");
+  const w = { ...dep, aircraft: { ...dep.aircraft, ...arr.aircraft } };
+  return say(w, "tower", "American 2448, cleared to land runway 14").world;
+}
+const arrivalAt = (u: number) => (w: World) => w.aircraft.AAL2448.u >= u;
+
+describe("runway safety", () => {
+  it("sends the arrival around when the runway is occupied at the decision point, and records it", () => {
+    let w = say(bothInPlay(), "tower", "United 1234, line up and wait runway 14").world;
+    w = until(w, (x) => x.aircraft.AAL2448.phase !== "final", 800);
+    expect(w.aircraft.AAL2448.phase).toBe("go_around");
+    expect(w.incidents.map((i) => i.kind)).toEqual(["go_around_traffic"]);
+  });
+
+  it("records an incursion when a late clearance puts traffic on the runway", () => {
+    let w = until(bothInPlay(), arrivalAt(SHORT_FINAL_U + 20));
+    w = say(w, "tower", "United 1234, line up and wait runway 14").world;
+    w = until(w, (x) => x.aircraft.AAL2448.phase !== "final", 200);
+    expect(w.incidents[0].kind).toBe("landing_occupied");
+  });
+
+  it("records nothing when the departure is gone before the arrival gets there", () => {
+    let w = say(bothInPlay(), "tower", "United 1234, cleared for takeoff runway 14").world;
+    // a departure holds the runway for about 76 s, so give the arrival a longer final
+    w = { ...w, aircraft: { ...w.aircraft, AAL2448: { ...w.aircraft.AAL2448, u: THRESHOLD_U - 8000 } } };
+    w = until(w, (x) => x.aircraft.AAL2448.phase === "vacated", 3000);
+    expect(w.aircraft.UAL1234.phase).toBe("airborne");
+    expect(w.incidents).toHaveLength(0);
+  });
+
+  it("records a collision, then removes the aircraft and reopens the runway", () => {
+    let w = toHoldShort14();
+    const ga = createWorld("ga").aircraft.N123AB;
+    const UAL = w.aircraft.UAL1234;
+    w = { ...w, aircraft: { ...w.aircraft, N123AB: { ...ga, phase: "ready_for_departure", frequency: "tower", node: UAL.node, pos: UAL.pos } } };
+    w = say(w, "tower", "United 1234, line up and wait runway 14").world;
+    w = say(w, "tower", "Skyhawk, line up and wait runway 14").world;
+    w = until(w, (x) => x.incidents.length > 0, 600);
+    expect(w.incidents[0].kind).toBe("collision");
+    w = until(w, (x) => x.aircraft.UAL1234.phase === "removed", 1500);
+    expect(w.aircraft.N123AB.phase).toBe("removed");
+  });
+
+  it("rejects a takeoff at low speed and lets the aircraft taxi back", () => {
+    let w = say(toHoldShort14(), "tower", "cleared for takeoff runway 14").world;
+    w = until(w, (x) => x.aircraft.UAL1234.speedMs > 20 && x.aircraft.UAL1234.path.length === 0);
+    const r = say(w, "tower", "cancel takeoff clearance");
+    expect(r.ok).toBe(true);
+    w = until(r.world, (x) => phaseOf(x) === "ready_to_taxi", 3000);
+    expect(say(w, "ground", "taxi to runway 14 via Alpha, hold short runway 14").ok).toBe(true);
+  });
+
+  it("will not stop a jet that is already too fast", () => {
+    let w = say(toHoldShort14(), "tower", "cleared for takeoff runway 14").world;
+    w = until(w, (x) => x.aircraft.UAL1234.speedMs > 60 && x.aircraft.UAL1234.path.length === 0);
+    expect(say(w, "tower", "cancel takeoff clearance").ok).toBe(false);
+  });
+
+  it("obeys a controller go around", () => {
+    const r = say(createWorld("arrival"), "tower", "go around");
+    expect(r.ok).toBe(true);
+    expect(r.world.aircraft.AAL2448.phase).toBe("go_around");
   });
 });

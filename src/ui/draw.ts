@@ -6,6 +6,7 @@ import {
 } from "../airport/kmfe";
 import { C, FLIGHT_COLOR } from "./theme";
 import { isAirborne, SAMPLE_TRANSIT } from "./traffic";
+import { runwayOccupants } from "../sim/safety";
 
 export type MapKind = "ground" | "air";
 export interface Hit { id: string; x: number; y: number }
@@ -146,6 +147,9 @@ function drawSurface(c: HTMLCanvasElement, world: World, selected: string): Hit[
     t.line([r.a, r.b], C.marks, 1, [4, 5]);
   }
   for (const b of BUILDINGS) t.fill(b, C.runway);
+  if (runwayOccupants(world.aircraft).length) {
+    t.line([RUNWAY_14_32.thr14, RUNWAY_14_32.thr32], "rgba(140,78,25,0.55)", Math.max(9, RUNWAY_14_32.widthM * k * 2));
+  }
 
   for (const n of Object.values(NODES)) {
     if (n.kind !== "hold") continue;
@@ -178,7 +182,7 @@ function drawSurface(c: HTMLCanvasElement, world: World, selected: string): Hit[
 
   const hits: Hit[] = [];
   for (const a of Object.values(world.aircraft)) {
-    if (isAirborne(a)) continue;
+    if (isAirborne(a) || a.phase === "removed") continue;
     const x = toX(a.pos.x);
     const y = toY(a.pos.y);
     const color = FLIGHT_COLOR[a.id] ?? C.ink;
@@ -239,7 +243,7 @@ function drawAirspace(c: HTMLCanvasElement, world: World, selected: string): Hit
   const hits: Hit[] = [];
   const air = [
     ...Object.values(world.aircraft).filter((a: Aircraft) => isAirborne(a)).map((a) => ({
-      id: a.id, pos: a.pos, headingDeg: a.headingDeg, sub: `${Math.round(a.altFt).toLocaleString()} ${a.phase === "final" ? "↓" : "↑"}`,
+      id: a.id, pos: a.pos, headingDeg: a.headingDeg, sub: `${Math.round(a.altFt).toLocaleString()} ${a.phase === "final" ? "↓" : a.phase === "go_around" ? "GA" : "↑"}`,
     })),
     { id: SAMPLE_TRANSIT.id, pos: SAMPLE_TRANSIT.pos, headingDeg: SAMPLE_TRANSIT.headingDeg, sub: "2,100 · SAMPLE" },
   ];

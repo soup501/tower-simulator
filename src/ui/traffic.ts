@@ -29,6 +29,10 @@ const PHASE_TEXT: Record<Aircraft["phase"], string> = {
   landing: "Landing roll",
   exiting: "Exiting runway",
   vacated: "Clear of runway",
+  go_around: "Going around",
+  rejecting: "Rejected takeoff",
+  disabled: "Disabled · collision",
+  removed: "Removed after collision",
 };
 
 export function statusText(a: Aircraft): string {
@@ -36,7 +40,7 @@ export function statusText(a: Aircraft): string {
   return PHASE_TEXT[a.phase];
 }
 
-export const isAirborne = (a: Aircraft) => a.phase === "airborne" || a.phase === "final";
+export const isAirborne = (a: Aircraft) => a.phase === "airborne" || a.phase === "final" || a.phase === "go_around";
 
 // Frequency on which a pilot call is still waiting for the controller, if any.
 export function pendingOn(a: Aircraft): "ground" | "tower" | null {
