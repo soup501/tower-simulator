@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createWorld, step, TICK_SECONDS, type World, type Scenario } from "./sim/world";
-import { handleTyped } from "./radio/commands";
+import { interpret } from "./radio/interpret";
 import { MapPanel } from "./ui/MapPanel";
 import { RadioPanel, FREQUENCIES, type Channel } from "./ui/RadioPanel";
 import { Panel, type PanelName } from "./ui/Panels";
@@ -139,7 +139,7 @@ export function App() {
           channel={channel}
           status={status}
           onSend={(text) => {
-            const result = handleTyped(world, channel, text, selected);
+            const result = interpret(world, channel, text, selected);
             setWorld(result.world);
             setStatus(result.message);
           }}

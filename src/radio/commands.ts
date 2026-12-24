@@ -62,8 +62,9 @@ function holdRunwayId(node: NodeId): string | null {
 
 const POSITION: Record<Channel, string> = { ground: "Ground", tower: "Tower", approach: "Approach" };
 
-export function handleTyped(w: World, channel: Channel, raw: string, selectedId?: string): CommandResult {
-  const text = raw.trim().toLowerCase().replace(/\s+/g, " ");
+// `command` is the standard-phraseology form produced by rules.ts; it is what the engine matches.
+export function handleTyped(w: World, channel: Channel, raw: string, selectedId?: string, command?: string): CommandResult {
+  const text = (command ?? raw).trim().toLowerCase().replace(/\s+/g, " ");
   let world = logRadio(w, { channel, from: POSITION[channel], text: raw.trim() });
   if (channel === "approach") return reject(world, "Valley Approach control is not simulated yet.", channel);
   const ac = pickAircraft(w, channel, text, selectedId);
@@ -75,8 +76,8 @@ export function handleTyped(w: World, channel: Channel, raw: string, selectedId?
   }
 
   // Ground: push and start.
-  if (channel === "ground" && /push/.test(text) && /start/.test(text) && /approved|approve|cleared/.test(text)) {
-    if (ac.phase !== "parked") return reject(world, "Push and start does not apply in this state.");
+  if (channel === "ground" && /push/.test(text) && /approved|approve|cleared/.test(text)) {
+    if (ac.phase !== "parked") return reject(world, "Pushback does not apply in this state.");
     world = setAircraft(world, ac.id, { phase: "pushing", speedMs: 0 });
     world = logRadio(world, {
       channel,

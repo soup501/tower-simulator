@@ -134,6 +134,11 @@ describe("shared desk", () => {
     expect(handleTyped(w, "ground", cmd, "UAL1234").ok).toBe(true);
     expect(handleTyped(w, "ground", "United 1234, " + cmd, "N123AB").ok).toBe(true);
   });
+
+  it("accepts pushback approved as well as push and start approved", () => {
+    const w = createWorld("departure");
+    expect(say(w, "ground", "united 1234 pushback approved, expect runway 14").ok).toBe(true);
+  });
 });
 
 // Arrival cleared to land with the airline already holding short of the same runway.
