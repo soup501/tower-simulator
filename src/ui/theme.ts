@@ -7,3 +7,9 @@ export const C = {
 export const FLIGHT_COLOR: Record<string, string> = {
   UAL1234: "#135895", AAL2448: "#963e59", N123AB: "#5b4b9c", N218VT: "#825002",
 };
+
+// "#rrggbb" -> rgba() with the given opacity, for translucent log rows.
+export function tint(hex: string, alpha: number): string {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+}

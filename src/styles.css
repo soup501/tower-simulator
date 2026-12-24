@@ -51,7 +51,7 @@ canvas { display: block; flex: 1; width: 100%; min-height: 0; background: var(--
 section.radio { display: flex; flex-direction: column; min-width: 0; min-height: 0; border: 1px solid var(--line); border-radius: 11px; overflow: hidden; background: var(--panel); position: relative; }
 .desk.radio section.radio { border-top: 4px solid var(--control); }
 .meta-button { font: 600 10px var(--mono); min-height: 24px; text-transform: uppercase; }
-.message { display: grid; grid-template-columns: 37px minmax(0,1fr); gap: 6px; border-bottom: 1px solid var(--line); padding: 7px 1px; overflow-wrap: anywhere; }
+.message { display: grid; grid-template-columns: 37px minmax(0,1fr); gap: 6px; margin: 4px 0; padding: 7px 9px; border-left: 4px solid var(--line); border-radius: 0 8px 8px 0; overflow-wrap: anywhere; }
 .message time { font: 550 10px/1.6 var(--mono); color: var(--sub); }
 .message b { font: 750 11px var(--mono); }
 .channel { font: 600 9px var(--mono); color: var(--sub); margin-left: 4px; }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { World } from "../sim/world";
-import { FLIGHT_COLOR } from "./theme";
+import { FLIGHT_COLOR, C, tint } from "./theme";
 import { FLIGHT_INFO, SAMPLE_TRANSIT, statusText, pendingOn, clockText, sampleInstruction } from "./traffic";
 
 export type Channel = "ground" | "tower" | "approach";
@@ -63,17 +63,23 @@ export function RadioPanel({ world, selected, onSelect, channel, status, onSend 
           if (atBottom.current) setUnread(false);
         }}
       >
-        {entries.map((e) => (
-          <div key={e.id} className="message">
+        {entries.map((e) => {
+          // aircraft rows take their colour; controller and system rows take the desk's teal or grey
+          const pilot = FLIGHT_COLOR[e.from];
+          const edge = pilot ?? (e.from === "System" ? C.sub : C.teal);
+          const bg = pilot ? tint(pilot, 0.13) : e.from === "System" ? tint(C.sub, 0.08) : tint(C.teal, 0.1);
+          return (
+          <div key={e.id} className={`message ${pilot ? "pilot" : "desk-line"}`} style={{ background: bg, borderLeftColor: edge }}>
             <time>{clockText(e.tick)}</time>
             <span>
-              <b style={{ color: FLIGHT_COLOR[e.from] }}>{e.from}:</b>
+              <b style={{ color: pilot ?? C.ink }}>{e.from}:</b>
               <span className="channel">{FREQUENCIES[e.channel].short}</span>
               <br />
               {e.text}
             </span>
           </div>
-        ))}
+          );
+        })}
       </div>
       {unread && <button type="button" className="new-messages" onClick={toLatest}>New messages ↓</button>}
 
