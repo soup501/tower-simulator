@@ -18,7 +18,7 @@ Treat the attached Navigraph/Jeppesen screenshot as a reference from the user. I
 
 | Area | Implementation |
 | --- | --- |
-| Positions | One Ground/Tower desk with built-in Valley Approach controls. Ground, Tower and Approach keep distinct frequencies, controller labels, contact state and jurisdiction. |
+| Positions | One Ground/Tower desk with built-in Valley Approach controls. Ground, Tower and Approach keep distinct frequencies, controller labels, contact state and jurisdiction. The player no longer selects a position. |
 | Map | Large north-up regional view, permanently available airport inset, and permanently visible radio history and composer. Expand the inset in place for surface work. |
 | Airspace | Published KMFE Class D while tower is active. Show neighboring sectors and the US–Mexico boundary when in extent. A 10 NM outward buffer is a camera and traffic-visibility layer with no radio or control authority of its own. |
 | Traffic | Scheduled American and United route families supported by airport/airline evidence, GA training from the C2 area and external arrivals, VFR transits, and practice approaches. Gate assignments, callsigns, demand and times are generated for each fictional shift. |
