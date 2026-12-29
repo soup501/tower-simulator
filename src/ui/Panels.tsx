@@ -1,7 +1,7 @@
 // Secondary panels. Anything not simulated says so.
 import type { World } from "../sim/world";
 import { NOTES } from "../airport/kmfe";
-import { clockText, statusText } from "./traffic";
+import { activeAircraft, clockText, goneCount, statusText } from "./traffic";
 
 export type PanelName = "weather" | "runway" | "help" | "end" | null;
 
@@ -49,18 +49,28 @@ export function Panel({ name, world, onClose, onRestart }: { name: PanelName; wo
               <li>Runway 14, cleared to land</li>
               <li>Go around</li>
               <li>Cancel takeoff clearance</li>
+              <li><b>#delete N123AB</b> removes an aircraft. Use it when taxiing aircraft block each other: a ground conflict banner names them. <b>#delete</b> alone removes the selected one.</li>
             </ul>
-            <p>Say the callsign, or select the aircraft first. <span className="tag">STUB</span> Valley Approach commands and the guided opening are not implemented yet.</p>
+            <ul>
+              <li>Go around, climb and maintain 2000</li>
+              <li>Turn base</li>
+              <li>Cleared ILS runway 14 approach (an arrival turns to join the localizer by itself)</li>
+              <li>Enter left base runway 14</li>
+            </ul>
+            <p>There is one desk. Type any instruction: it goes out as Ground, Tower or Approach, worked out from the words and the aircraft. Say the callsign, or select the aircraft first. An aircraft is never chosen for you when the one selected cannot take the instruction. <span className="tag">STUB</span> The guided opening is not implemented yet.</p>
+            <p>Approach distances on the map are approximate, not surveyed positions, and the 2,000 ft vectoring floor is a game value. The pattern altitudes are game values too, not published KMFE procedures.</p>
           </>
         )}
         {name === "end" && (
           <>
             <p>Shift time {clockText(world.tick)} · {world.radio.length} radio entries</p>
+            <h4>Aircraft on the field ({Object.keys(activeAircraft(world)).length})</h4>
             <dl>
-              {Object.values(world.aircraft).map((a) => (
+              {Object.values(activeAircraft(world)).map((a) => (
                 <div key={a.id} className="pair"><dt>{a.id}</dt><dd>{statusText(a)}</dd></div>
               ))}
             </dl>
+            <p>Left the area: {goneCount(world)}</p>
             <h4>Incidents ({world.incidents.length})</h4>
             {world.incidents.length === 0 && <p>No runway incidents recorded.</p>}
             {world.incidents.map((i) => (
@@ -70,7 +80,7 @@ export function Panel({ name, world, onClose, onRestart }: { name: PanelName; wo
                 <ul>{i.radio.map((r) => <li key={r.id}>{clockText(r.tick)} {r.from}: {r.text}</li>)}</ul>
               </article>
             ))}
-            <p>Only runway 14/32 is checked. Taxiway conflicts, airborne separation and wake are not.</p>
+            <p>Runway 14/32, taxiway deadlocks, airline separation and mid-air contact are checked. Wake is not.</p>
             <div className="row"><button type="button" className="send" onClick={onRestart}>Start a new shift</button></div>
           </>
         )}

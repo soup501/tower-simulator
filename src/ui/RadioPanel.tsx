@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import type { World } from "../sim/world";
 import { FLIGHT_COLOR, C, tint } from "./theme";
 import { FLIGHT_INFO, SAMPLE_TRANSIT, statusText, pendingOn, clockText, sampleInstruction } from "./traffic";
+import { goesOutAs } from "../radio/interpret";
+import type { Position } from "../radio/position";
 
-export type Channel = "ground" | "tower" | "approach";
+export type Channel = Position;
 export const FREQUENCIES: Record<Channel, { name: string; freq: string; short: string }> = {
   ground: { name: "Ground", freq: "121.800", short: "Ground" },
   tower: { name: "Tower", freq: "118.500", short: "Tower" },
@@ -14,12 +16,11 @@ interface Props {
   world: World;
   selected: string;
   onSelect: (id: string) => void;
-  channel: Channel;
   status: string;
   onSend: (text: string) => void;
 }
 
-export function RadioPanel({ world, selected, onSelect, channel, status, onSend }: Props) {
+export function RadioPanel({ world, selected, onSelect, status, onSend }: Props) {
   const [draft, setDraft] = useState("");
   const [follow, setFollow] = useState(false);
   const [note, setNote] = useState("");
@@ -41,7 +42,8 @@ export function RadioPanel({ world, selected, onSelect, channel, status, onSend 
   const ac = world.aircraft[selected];
   const info = FLIGHT_INFO[selected];
   const ids = [...Object.keys(world.aircraft), SAMPLE_TRANSIT.id];
-  const name = FREQUENCIES[channel];
+  // Display only: where the text in the box would go out.
+  const outAs = draft.trim() && !draft.trim().startsWith("#") ? FREQUENCIES[goesOutAs(world, draft, selected)].name : null;
 
   return (
     <section className="radio" aria-label="Radio console">
@@ -65,7 +67,7 @@ export function RadioPanel({ world, selected, onSelect, channel, status, onSend 
       >
         {entries.map((e) => {
           // aircraft rows take their colour; controller and system rows take the desk's teal or grey
-          const pilot = FLIGHT_COLOR[e.from];
+          const pilot = /\d/.test(e.from) ? FLIGHT_COLOR[e.from] : undefined; // callsigns have digits, desks do not
           const edge = pilot ?? (e.from === "System" ? C.sub : C.teal);
           const bg = pilot ? tint(pilot, 0.13) : e.from === "System" ? tint(C.sub, 0.08) : tint(C.teal, 0.1);
           return (
@@ -73,7 +75,7 @@ export function RadioPanel({ world, selected, onSelect, channel, status, onSend 
             <time>{clockText(e.tick)}</time>
             <span>
               <b style={{ color: pilot ?? C.ink }}>{e.from}:</b>
-              <span className="channel">{FREQUENCIES[e.channel].short}</span>
+              <span className="channel" title={`${FREQUENCIES[e.channel].name} ${FREQUENCIES[e.channel].freq}`}>{FREQUENCIES[e.channel].short}</span>
               <br />
               {e.text}
             </span>
@@ -117,9 +119,9 @@ export function RadioPanel({ world, selected, onSelect, channel, status, onSend 
           atBottom.current = true;
         }}
       >
-        <label htmlFor="tx">Transmit on {name.name} {name.freq}</label>
+        <label htmlFor="tx">Transmit to {selected}</label>
         <div className="composer">
-          <input id="tx" aria-label="Transmission text" autoComplete="off" maxLength={240} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Type an instruction" />
+          <input id="tx" aria-label="Transmission text" autoComplete="off" maxLength={240} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Instruction, or #delete" />
           <button
             type="button"
             onClick={() => {
@@ -133,6 +135,7 @@ export function RadioPanel({ world, selected, onSelect, channel, status, onSend 
           <button type="button" disabled title="Push-to-talk is not implemented yet">Hold to talk</button>
           <button type="submit" className="send">Send</button>
         </div>
+        {outAs && <div className="goes-out">Goes out as {outAs}</div>}
         <div className="status" role="status">{note || status || "Voice input is a sample transcript for now."}</div>
       </form>
     </section>
