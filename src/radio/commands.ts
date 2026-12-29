@@ -3,6 +3,10 @@
 import type { World, Aircraft } from "../sim/world";
 import { logRadio, goAround, EXIT_U } from "../sim/world";
 import { findEdge, edgeKey, HOLD_FOR_RUNWAY, findRoute, spokenTaxiway, spokenRunway, RWY14_ENTRY, type NodeId } from "../airport/kmfe";
+import { gateRefusal } from "../sim/spawn";
+import type { Position } from "./position";
+import { normalize } from "./rules";
+import { applyAir } from "./air";
 
 export interface CommandResult {
   world: World;
@@ -18,19 +22,21 @@ function joinTaxiwayNames(text: string): string {
   return text.replace(/\b(alpha|charlie) (one|two|three|four)\b/g, (_, l: string, d: string) => `${PHONETIC[l].toLowerCase()}${NUMBERS[d]}`);
 }
 
-type Channel = "ground" | "tower" | "approach";
+type Channel = Position;
 
-// Who the instruction is for: an explicit callsign wins, then the selected strip if it is on this
-// frequency, then the only aircraft on the frequency. Never guess between two.
-function pickAircraft(w: World, channel: Channel, text: string, selectedId?: string): Aircraft | undefined {
-  const named = [
-    /1234|united|twelve thirty.?four/.test(text) && w.aircraft.UAL1234,
-    /2448|american|forty.?eight/.test(text) && w.aircraft.AAL2448,
-    /123ab|one two three alpha bravo|skyhawk|cessna/.test(text) && w.aircraft.N123AB,
-  ].filter(Boolean) as Aircraft[];
-  if (named.length) return named.length === 1 ? named[0] : undefined;
+// Who the instruction is for: an explicit callsign wins, then the selected aircraft, whatever it is doing.
+// interpret() has already resolved the aircraft and passes its id as selectedId. Never guess between two.
+function pickAircraft(w: World, channel: Channel, raw: string, selectedId?: string): Aircraft | undefined {
+  // A callsign said in the transmission wins. An unknown callsign resolves to nobody, never to the selected aircraft.
+  const { callsign } = normalize(raw);
+  if (callsign) return w.aircraft[callsign];
+  // A bare type name ("Skyhawk, line up and wait") is the registration's only spoken form in some transmissions.
+  const bare = raw.trim().toLowerCase().match(/^(skyhawk|cessna)\b/);
+  if (bare) return w.aircraft.N123AB;
+  if (selectedId && w.aircraft[selectedId]) return w.aircraft[selectedId];
+  // Without a selection, the only aircraft on this position's frequency.
   const onFreq = Object.values(w.aircraft).filter((a) => a.frequency === channel);
-  return onFreq.find((a) => a.id === selectedId) ?? (onFreq.length === 1 ? onFreq[0] : undefined);
+  return onFreq.length === 1 ? onFreq[0] : undefined;
 }
 
 // Taxiway names the controller listed after "via", phonetics mapped to letters. Returns null if none.
@@ -56,6 +62,12 @@ function runwayOf(text: string): string | null {
   return RUNWAY_WORDS[m[1]] ?? m[1];
 }
 
+// Final approach, or the base and final-turn legs of a pattern: where a landing clearance or go-around applies.
+function onFinalPath(ac: Aircraft): boolean {
+  if (ac.phase === "inbound") return ac.flight?.base !== undefined; // told to fly a base leg: landing can be cleared from base
+  return ac.phase === "final" || (ac.phase === "pattern" && (ac.pattern?.leg === "base" || ac.pattern?.leg === "final_turn"));
+}
+
 function holdRunwayId(node: NodeId): string | null {
   return Object.entries(HOLD_FOR_RUNWAY).find(([, n]) => n === node)?.[0] ?? null;
 }
@@ -66,13 +78,140 @@ const POSITION: Record<Channel, string> = { ground: "Ground", tower: "Tower", ap
 export function handleTyped(w: World, channel: Channel, raw: string, selectedId?: string, command?: string): CommandResult {
   const text = (command ?? raw).trim().toLowerCase().replace(/\s+/g, " ");
   let world = logRadio(w, { channel, from: POSITION[channel], text: raw.trim() });
-  if (channel === "approach") return reject(world, "Valley Approach control is not simulated yet.", channel);
-  const ac = pickAircraft(w, channel, text, selectedId);
+  const ac = pickAircraft(w, channel, raw, selectedId);
   if (!ac) return reject(world, "Which aircraft? Say the callsign or select its strip.", channel);
 
   // Pilots make requests. Typing one is not an instruction.
   if (/\brequest\b/.test(text)) {
     return reject(world, "You are the controller. The pilot calls in requests. Approve or instruct them.");
+  }
+
+  // Hold position, resume, and contact: changes one aircraft's state, nothing else.
+  // Only this aircraft's own callsign is taken off the front. Any other first part is part of the instruction.
+  const callPrefix = `${ac.callsign.toLowerCase()}, `;
+  const verb = text.startsWith(callPrefix) ? text.slice(callPrefix.length) : text;
+  // Default: "approved as requested" grants the open pushback request, and only that.
+  if (verb === "approved as requested") {
+    if (ac.phase !== "parked" || !ac.pendingRequest) return reject(world, "No pending pushback request from this aircraft.");
+    world = setAircraft(world, ac.id, { phase: "pushing", speedMs: 0, pendingRequest: false });
+    world = logRadio(world, { channel, from: ac.callsign, text: `Push and start approved, ${ac.spoken}.`, aircraftId: ac.id });
+    return { world, ok: true, message: "Pushback approved as requested." };
+  }
+  if (verb === "hold push") {
+    if (ac.phase !== "pushing") return reject(world, "Aircraft is not pushing.");
+    world = setAircraft(world, ac.id, { phase: "parked", speedMs: 0 });
+    world = logRadio(world, { channel, from: ac.callsign, text: `Holding push, ${ac.spoken}.`, aircraftId: ac.id });
+    return { world, ok: true, message: "Push stopped." };
+  }
+  // T-STRAIGHT: acknowledged only; the aircraft is already on final. "turn base" is an air.ts instruction (plan 8.5).
+  if (verb === "make straight in runway 14") {
+    // An airborne aircraft within reach is cleared for a straight-in approach (air.ts). On final it is only acknowledged.
+    if (ac.phase === "airborne" || ac.phase === "inbound") return applyAir(w, ac.id, [{ kind: "straight_in", runway: "14", source: "make straight in" }], raw, channel);
+    if (ac.phase !== "final") return reject(world, "Aircraft is not on final.");
+    world = logRadio(world, { channel, from: ac.callsign, text: `Straight in, ${ac.spoken}.`, aircraftId: ac.id });
+    return { world, ok: true, message: "Acknowledged." };
+  }
+  // G-RWYCHANGE: new runway and route while taxiing.
+  const rwch = verb.match(/^change to runway (14|18|32|36), taxi via (.+)$/);
+  if (rwch) {
+    if (ac.phase !== "taxiing") return reject(world, "Aircraft is not taxiing.");
+    const newRw = rwch[1];
+    const hold = HOLD_FOR_RUNWAY[newRw];
+    if (newRw === "18" && ac.type !== "C172") return rejectWithPilot(world, ac, "Unable, runway one eight is not available to our operation.");
+    const via = parseVia(verb);
+    const route = hold && via ? findRoute(ac.node, hold, via) : null;
+    if (!route) return rejectWithPilot(world, ac, `Unable, I cannot get to runway ${spokenRunway(newRw)} via that route.`);
+    world = setAircraft(world, ac.id, { path: route.slice(1), routeNames: via! });
+    world = logRadio(world, { channel, from: ac.callsign, text: `Change to runway ${spokenRunway(newRw)}, taxi via ${via!.map(spokenTaxiway).join(", ")}, hold short runway ${spokenRunway(newRw)}, ${ac.spoken}.`, aircraftId: ac.id });
+    return { world, ok: true, message: `Runway ${newRw} taxi route changed.` };
+  }
+  // General aviation (flight school stand), reached from the runway.
+  const ga = verb.match(/^taxi to flight school via (.+)$/);
+  if (ga) {
+    if (ac.phase !== "vacated") return reject(world, "Aircraft is not clear of the runway.");
+    const via = parseVia(verb);
+    const route = via ? findRoute(ac.node, "FS" as NodeId, via) : null;
+    if (!route) return rejectWithPilot(world, ac, "Unable, I cannot get to the flight school via that route.");
+    world = setAircraft(world, ac.id, { phase: "taxiing", path: route.slice(1), routeNames: via!, frequency: "ground", speedMs: 0 });
+    world = logRadio(world, { channel, from: ac.callsign, text: `Taxi to the flight school via ${via!.map(spokenTaxiway).join(", ")}, ${ac.spoken}.`, aircraftId: ac.id });
+    return { world, ok: true, message: "Taxi to the flight school." };
+  }
+  // G-TAXIPLACE: from the runway to a numbered gate.
+  const gateNo = verb.match(/^taxi to gate ([1-6]) via (.+)$/);
+  if (gateNo || /^taxi to gate via /.test(verb)) {
+    if (!gateNo) return reject(world, "Which gate? Say the gate number, one to six.");
+    if (ac.phase !== "vacated") return reject(world, "Aircraft is not clear of the runway.");
+    // Plan 10.4: a gate taken by a parked or taxiing aircraft refuses the taxi.
+    const taken = gateRefusal(world, Number(gateNo[1]));
+    if (taken) return rejectWithPilot(world, ac, taken);
+    const gateNode = `G${gateNo[1]}` as NodeId;
+    const via = parseVia(verb);
+    const route = via ? findRoute(ac.node, gateNode, via) : null;
+    if (!route) return rejectWithPilot(world, ac, "Unable, I cannot get to the gate via that route.");
+    world = setAircraft(world, ac.id, { phase: "taxiing", path: route.slice(1), routeNames: via!, frequency: "ground", speedMs: 0 });
+    world = logRadio(world, { channel, from: ac.callsign, text: `Taxi to gate ${gateNo[1]} via ${via!.map(spokenTaxiway).join(", ")}, ${ac.spoken}.`, aircraftId: ac.id });
+    return { world, ok: true, message: `Taxi to gate ${gateNo[1]}.` };
+  }
+  // T-CANCELLAND: withdraw a landing clearance before touchdown.
+  if (verb === "cancel landing clearance") {
+    if (ac.phase !== "final" || !ac.landingCleared) return reject(world, "No landing clearance to cancel.");
+    world = setAircraft(world, ac.id, { landingCleared: false });
+    world = logRadio(world, { channel, from: ac.callsign, text: `Landing clearance cancelled, continue, ${ac.spoken}.`, aircraftId: ac.id });
+    return { world, ok: true, message: "Landing clearance cancelled." };
+  }
+  // T-CONTHOLD: hold where you are, no state change.
+  if (verb === "continue holding") {
+    if (!["lined_up", "ready_for_departure", "holding_short"].includes(ac.phase)) return reject(world, "Aircraft is not holding.");
+    world = logRadio(world, { channel, from: ac.callsign, text: `Continue holding, ${ac.spoken}.`, aircraftId: ac.id });
+    return { world, ok: true, message: "Continue holding." };
+  }
+  // G-START: start only, not a push.
+  if (verb === "start approved") {
+    if (ac.phase !== "pushing") return reject(world, "Start is for an aircraft that is pushing.");
+    world = logRadio(world, { channel, from: ac.callsign, text: `Start approved, ${ac.spoken}.`, aircraftId: ac.id });
+    return { world, ok: true, message: "Start approved." };
+  }
+  // G-REROUTE: replace the rest of the route, keeping the same hold.
+  if (verb.startsWith("taxi via ")) {
+    if (ac.phase !== "taxiing" || !ac.path.length) return reject(world, "Aircraft is not taxiing.");
+    const hold = ac.path[ac.path.length - 1];
+    const via = parseVia(verb);
+    const route = via ? findRoute(ac.node, hold, via) : null;
+    if (!route) return rejectWithPilot(world, ac, "Unable, I cannot give you that route.");
+    world = setAircraft(world, ac.id, { path: route.slice(1), routeNames: via! });
+    world = logRadio(world, { channel, from: ac.callsign, text: `Taxi via ${via!.map(spokenTaxiway).join(", ")}, ${ac.spoken}.`, aircraftId: ac.id });
+    return { world, ok: true, message: "Route changed." };
+  }
+  if (verb === "taxi without delay") {
+    if (ac.phase !== "taxiing") return reject(world, "Aircraft is not taxiing.");
+    world = logRadio(world, { channel, from: ac.callsign, text: `Expediting, ${ac.spoken}.`, aircraftId: ac.id });
+    return { world, ok: true, message: "Expediting. Nothing else changes." };
+  }
+  if (verb === "hold position" || /^hold for [a-z]+/.test(verb)) {
+    if (ac.phase !== "taxiing") return reject(world, "Aircraft is not taxiing.");
+    world = setAircraft(world, ac.id, { held: true });
+    world = logRadio(world, { channel, from: ac.callsign, text: `Holding position, ${ac.spoken}.`, aircraftId: ac.id });
+    return { world, ok: true, message: "Holding position." };
+  }
+  if (verb === "continue taxiing") {
+    if (!ac.held) return reject(world, "Aircraft is not holding.");
+    world = setAircraft(world, ac.id, { held: false });
+    world = logRadio(world, { channel, from: ac.callsign, text: `Continue taxi, ${ac.spoken}.`, aircraftId: ac.id });
+    return { world, ok: true, message: "Continuing taxi." };
+  }
+  const contact = verb.match(/^contact (ground|tower|approach|departure)$/);
+  if (contact) {
+    // Departure is not a simulated position: the aircraft is handed to approach (126.55), and the
+    // readback still says Departure. Aircraft.frequency only takes ground, tower or approach.
+    const label = contact[1] === "departure" ? "Departure" : POSITION[contact[1] as Channel];
+    const to: Channel = contact[1] === "departure" ? "approach" : (contact[1] as Channel);
+    if (ac.frequency === to) {
+      world = logRadio(world, { channel, from: ac.callsign, text: `Already with ${label}, ${ac.spoken}.`, aircraftId: ac.id });
+      return { world, ok: true, message: `Already with ${label}.` };
+    }
+    world = setAircraft(world, ac.id, { frequency: to });
+    world = logRadio(world, { channel, from: ac.callsign, text: `${label === "Departure" ? "Departure" : `Over to ${label}`}, ${ac.spoken}.`, aircraftId: ac.id });
+    return { world, ok: true, message: `Contact ${contact[1]}.` };
   }
 
   // Ground: push and start.
@@ -151,7 +290,7 @@ export function handleTyped(w: World, channel: Channel, raw: string, selectedId?
 
   // Tower: send an arrival around.
   if (channel === "tower" && /go(ing)?.?around/.test(text)) {
-    if (ac.phase !== "final") return reject(world, "Aircraft is not on the final approach.");
+    if (!onFinalPath(ac)) return reject(world, "Aircraft is not on the final approach.");
     world = setAircraft(world, ac.id, goAround(ac));
     world = logRadio(world, { channel, from: ac.callsign, text: `Going around, ${ac.spoken}.`, aircraftId: ac.id });
     return { world, ok: true, message: "Going around. Left traffic back to the runway 14 final." };
@@ -195,19 +334,23 @@ export function handleTyped(w: World, channel: Channel, raw: string, selectedId?
     // from the hold it first taxis onto the runway; if already lining up it keeps its remaining path
     world = setAircraft(world, ac.id, { phase: "rolling", path: ac.phase === "lined_up" ? ac.path : RWY14_ENTRY });
     world = logRadio(world, { channel, from: ac.callsign, text: `Runway ${spokenRunway("14")}, cleared for takeoff, ${ac.spoken}.`, aircraftId: ac.id });
+    // Closed traffic asked for earlier and not approved: the pilot reads it back, and departs without it (never granted silently).
+    if (ac.closedTrafficRequested && !ac.wantsClosedTraffic) {
+      world = logRadio(world, { channel, from: ac.callsign, text: `Cleared for takeoff, requesting closed traffic, ${ac.spoken}.`, aircraftId: ac.id });
+    }
     return { world, ok: true, message: "Cleared for takeoff. Aircraft rolling." };
   }
 
   // Tower: landing clearance for an established arrival.
   if (channel === "tower" && /land/.test(text)) {
-    if (ac.phase !== "final") return reject(world, "Aircraft is not on the final approach.");
+    if (!onFinalPath(ac)) return reject(world, "Aircraft is not on the final approach.");
     if (runwayOf(text) !== "14") return rejectWithPilot(world, ac, "Unable, only runway one four is in use.");
     world = setAircraft(world, ac.id, { landingCleared: true });
     world = logRadio(world, { channel, from: ac.callsign, text: `Cleared to land runway one four, ${ac.spoken}.`, aircraftId: ac.id });
     return { world, ok: true, message: "Landing clearance issued and read back." };
   }
 
-  return reject(world, "Not understood on this frequency.");
+  return reject(world, "Not understood in this state.");
 }
 
 function taxiNameIn(text: string): string | null {

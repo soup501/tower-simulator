@@ -208,3 +208,27 @@ describe("runway safety", () => {
     expect(r.world.aircraft.AAL2448.phase).toBe("go_around");
   });
 });
+
+describe("flight model", () => {
+  it("a departure climbs on runway heading and is gone once it is more than 20 NM out", () => {
+    let w = toHoldShort14();
+    w = say(w, "tower", "cleared for takeoff runway 14").world;
+    w = until(w, (x) => phaseOf(x) === "airborne", 4000);
+    w = until(w, (x) => phaseOf(x) === "gone", 30000);
+    expect(phaseOf(w)).toBe("gone");
+    expect(Math.hypot(w.aircraft.UAL1234.pos.x, w.aircraft.UAL1234.pos.y)).toBeGreaterThan(20 * 1852);
+    expect(w.aircraft.UAL1234.altFt).toBeGreaterThan(2900);
+  });
+
+  it("a Skyhawk eases to about 65 kt on final and holds it", () => {
+    let w = createWorld("arrival");
+    const ac = { ...w.aircraft.AAL2448, type: "C172", speedMs: 90 * 0.514444 };
+    w = { ...w, aircraft: { AAL2448: ac } };
+    w = until(w, (x) => Math.abs(x.aircraft.AAL2448.speedMs / 0.514444 - 65) < 0.5, 600);
+    expect(w.aircraft.AAL2448.phase).toBe("final");
+    expect(w.aircraft.AAL2448.speedMs / 0.514444).toBeCloseTo(65, 0);
+    for (let i = 0; i < 200; i++) w = step(w);
+    expect(w.aircraft.AAL2448.phase).toBe("final");
+    expect(w.aircraft.AAL2448.speedMs / 0.514444).toBeCloseTo(65, 0);
+  });
+});

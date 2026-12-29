@@ -30,6 +30,11 @@ export function uvToXY(u: number, v: number): XY {
   return { x: u * RUNWAY_DIR.x + v * RUNWAY_NORMAL.x, y: u * RUNWAY_DIR.y + v * RUNWAY_NORMAL.y };
 }
 
+// Inverse of uvToXY: runway-frame meters for a point in the local frame.
+export function xyToUV(p: XY): { u: number; v: number } {
+  return { u: p.x * RUNWAY_DIR.x + p.y * RUNWAY_DIR.y, v: p.x * RUNWAY_NORMAL.x + p.y * RUNWAY_NORMAL.y };
+}
+
 export const RUNWAY_14_32 = { id: "14/32", widthM: 150 * FT, lengthM: L1432, thr14, thr32 };
 export const RUNWAY_18_36 = {
   id: "18/36",
@@ -65,8 +70,8 @@ n("D_W", 413, 729); n("D_M", 440, 735); n("D_H1", 460, 738, "hold"); n("D_H2", 4
 n("C2_W", 467, 691.5, "hold"); n("C2_E", 480, 693, "hold");
 // terminal apron and gates
 n("APN_W", 397, 697); n("APN_E", 414, 692);
-n("G1", 409.7, 666, "gate"); n("G2", 389.2, 666.6, "gate"); n("G3A", 415.4, 672, "gate");
-n("G3B", 414, 678, "gate"); n("G4A", 385.4, 673.7, "gate"); n("G4B", 387.8, 680, "gate");
+n("G1", 409.7, 666, "gate"); n("G2", 389.2, 666.6, "gate"); n("G3", 415.4, 672, "gate");
+n("G4", 385.4, 673.7, "gate");
 n("G5", 409.2, 688, "gate"); n("G6", 398.7, 687.5, "gate");
 // east (general aviation) ramp
 // flight school parking beside C2 (location supplied by the user; exact ramp spot is an estimate)
@@ -93,16 +98,16 @@ chain("C", "taxiway", "RW_C", "A_CJ", "C1J", "C_D", "C2J", "C_TOP", "HOLD18", "C
 chain("C", "taxiway", "HOLD18", "R18");
 chain("C1", "taxiway", "C1J", "C1_W"); crossing("C1", "C1_W", "C1_E"); chain("C1", "taxiway", "C1_E", "E_C1");
 chain("C2", "taxiway", "C2J", "C2_W"); crossing("C2", "C2_W", "C2_E"); chain("C2", "taxiway", "C2_E", "E_C2");
-chain("D", "taxiway", "D_W", "D_M", "C_D", "D_H1"); crossing("D", "D_H1", "D_H2"); chain("D", "taxiway", "D_H2", "E_D");
+chain("D", "taxiway", "A_DJ", "D_W", "D_M", "C_D", "D_H1"); crossing("D", "D_H1", "D_H2"); chain("D", "taxiway", "D_H2", "E_D");
 // aprons (no taxiway name needed to use them)
 chain("apron", "apron", "APN_W", "A_N2");
 chain("apron", "apron", "APN_W", "A_APN");
 chain("apron", "apron", "APN_W", "APN_E");
 chain("apron", "apron", "APN_W", "D_W");
-chain("apron", "apron", "APN_W", "G2"); chain("apron", "apron", "APN_W", "G4A");
-chain("apron", "apron", "APN_W", "G4B"); chain("apron", "apron", "APN_W", "G6");
-chain("apron", "apron", "APN_E", "G5"); chain("apron", "apron", "APN_E", "G3B");
-chain("apron", "apron", "APN_E", "G3A"); chain("apron", "apron", "G3A", "G1");
+chain("apron", "apron", "APN_W", "G2"); chain("apron", "apron", "APN_W", "G4");
+chain("apron", "apron", "APN_W", "G6");
+chain("apron", "apron", "APN_E", "G5");
+chain("apron", "apron", "APN_E", "G3"); chain("apron", "apron", "APN_E", "G1");
 chain("apron", "apron", "C_NE", "E_N", "E_C2", "E_D", "E_C1", "E_S", "A_E1");
 
 chain("apron", "apron", "FS", "E_C2");
@@ -134,7 +139,7 @@ export const TAXIWAY_LABELS: { text: string; pos: XY }[] = (
 ).map(([text, x, y]) => ({ text, pos: fromChart(x, y) }));
 
 export const GATE_LABELS: Record<NodeId, string> = {
-  G1: "1", G2: "2", G3A: "3A", G3B: "3B", G4A: "4A", G4B: "4B", G5: "5", G6: "6",
+  G1: "1", G2: "2", G3: "3", G4: "4", G5: "5", G6: "6",
 };
 
 export const NOTES = [
@@ -179,6 +184,8 @@ export function findRoute(from: NodeId, to: NodeId, via: string[]): NodeId[] | n
     for (const e of EDGES) {
       const next = e.a === cur.node ? e.b : e.b === cur.node ? e.a : null;
       if (!next) continue;
+      // a gate is a parking place, never a through route (a parked aircraft would be driven over)
+      if (NODES[next].kind === "gate" && next !== to) continue;
       let i = cur.i;
       if (e.kind !== "apron") {
         if (via[i + 1] === e.name) i += 1;
