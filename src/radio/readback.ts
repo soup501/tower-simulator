@@ -77,6 +77,8 @@ export function readbackOf(ins: AirInstruction): string {
       return `make ${ins.turn} ${ins.degrees}`;
     case "sequence":
       return `number ${numberSpoken(ins.number)}${ins.follow ? ", traffic in sight" : ""}`;
+    case "transition":
+      return ins.approved ? "transition through the class delta approved" : "remaining outside the class delta";
     case "report":
       return `report ${ins.position}`;
     case "continue":

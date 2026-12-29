@@ -9,6 +9,7 @@ import { KT, NM, glideFt, fly } from "./flight";
 import { perfFor } from "./perf";
 import { advancePattern, flyToEntry, wantsTouchAndGo, TOUCH_AND_GO_MS, TOUCH_AND_GO_ROLL, TOUCH_AND_GO_TICKS } from "./pattern";
 import { advanceInbound, missiHandoff } from "./approach";
+import { advanceTransit, type TransitState } from "./transit";
 import { FIXES, type FixId } from "../airport/procedures";
 
 export type Phase =
@@ -23,6 +24,7 @@ export type Phase =
   | "rolling"           // takeoff roll
   | "airborne"          // departed
   | "inbound"           // flying the approach toward the runway 14 threshold (approach.ts)
+  | "transit"           // crossing the Class D without landing, or waiting outside for permission (transit.ts)
   | "pattern"           // flying the traffic pattern (not simulated yet)
   | "final"             // arrival established on the runway 14 final approach course
   | "landing"           // landed, rolling out
@@ -63,6 +65,7 @@ export interface Aircraft {
   held?: boolean;          // stopped on the taxiway by "hold position", until "continue taxiing"
   pendingRequest?: boolean; // the pilot has asked for pushback and the controller has not answered yet
   approachCleared?: boolean; // cleared for the ILS runway 14 approach (set on final, or on an inbound aircraft by air.ts)
+  transit?: TransitState;  // crossing state; only used in phase transit
   flight?: InboundFlight;  // inbound approach state; only used in phase inbound, or on final after a localizer capture
   // Heading, altitude and speed given by the controller to an airborne aircraft (true heading, MSL feet, knots).
   // Unset values keep the climb-out behaviour.
@@ -487,6 +490,8 @@ function advance(ac: Aircraft, start: World, out: Radio[], live: Record<string, 
       if (a.pattern && (a.pattern.leg === "downwind" || a.pattern.leg === "base")) return flyToEntry(a);
       return a.target ? flyTarget(a) : climbOut(a);
     }
+    case "transit":
+      return advanceTransit(ac, tick, out);
     case "inbound":
       return advanceInbound(ac, start, out);
     case "final": {

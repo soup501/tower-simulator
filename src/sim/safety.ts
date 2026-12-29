@@ -14,7 +14,7 @@ const SEP_CLEAR_FT = 1100;
 const MIDAIR_M = 150;
 const MIDAIR_FT = 200;
 const SEP_PHASES: Phase[] = ["inbound", "final"];
-const FLYING: Phase[] = ["airborne", "inbound", "pattern", "final", "go_around"];
+const FLYING: Phase[] = ["transit", "airborne", "inbound", "pattern", "final", "go_around"];
 // Phases in which an aircraft still counts toward the traffic picture.
 export const INACTIVE: Phase[] = ["gone", "removed"];
 

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { createWorld, step, type Aircraft, type World } from "./world";
-import { AIRLINE_FLIGHTS, GA_FLIGHTS, VISITOR } from "./flights";
+import { AIRLINE_FLIGHTS, GA_FLIGHTS, TRANSIT, VISITOR } from "./flights";
 import { runRobotShift } from "./robot";
 import { interpret } from "../radio/interpret";
 import { spokenCallsign } from "../radio/callsigns";
@@ -10,7 +10,7 @@ import { NODES, findRoute } from "../airport/kmfe";
 const inactiveThen = (w: World, id: string): World => ({ ...w, aircraft: { ...w.aircraft, [id]: { ...w.aircraft[id], phase: "gone" } } });
 
 describe("shift flights and the radio", () => {
-  it.each([...AIRLINE_FLIGHTS, ...GA_FLIGHTS, VISITOR])("$callsign is recognised by callsign and by its spoken form", (f) => {
+  it.each([...AIRLINE_FLIGHTS, ...GA_FLIGHTS, TRANSIT, VISITOR])("$callsign is recognised by callsign and by its spoken form", (f) => {
     expect(spokenCallsign(f.callsign)).toBe(f.spoken);
     expect(normalize(`${f.spoken}, go around`).callsign).toBe(f.callsign);
   });

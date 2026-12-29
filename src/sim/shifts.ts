@@ -15,12 +15,13 @@ export interface ShiftProfile {
   departuresPerHour: number;        // airline departures from a free gate
   flightSchoolPerHour: number;      // flight school Cessnas that call for taxi
   visitorsPerHour: number;          // light aircraft that fly in from outside and land
+  transitsPerHour: number;          // light aircraft that ask to cross the Class D without landing
   maxFlightSchool: number;          // most flight school Cessnas on the ground or in the air at once
 }
 
 export const SHIFTS: Record<ShiftName, ShiftProfile> = {
-  quiet: { label: "Quiet morning", arrivalGapMin: [5, 8], departuresPerHour: 4, flightSchoolPerHour: 1, visitorsPerHour: 1, maxFlightSchool: 2 },
-  training: { label: "Training day", arrivalGapMin: [8, 12], departuresPerHour: 2, flightSchoolPerHour: 6, visitorsPerHour: 2, maxFlightSchool: 3 },
+  quiet: { label: "Quiet morning", arrivalGapMin: [5, 8], departuresPerHour: 4, flightSchoolPerHour: 1, visitorsPerHour: 1, transitsPerHour: 2, maxFlightSchool: 2 },
+  training: { label: "Training day", arrivalGapMin: [8, 12], departuresPerHour: 2, flightSchoolPerHour: 6, visitorsPerHour: 2, transitsPerHour: 2, maxFlightSchool: 3 },
   rush: {
     label: "Airline rush",
     arrivalGapMin: [5, 7],
@@ -28,6 +29,7 @@ export const SHIFTS: Record<ShiftName, ShiftProfile> = {
     departuresPerHour: 12,
     flightSchoolPerHour: 2,
     visitorsPerHour: 1,
+    transitsPerHour: 2,
     maxFlightSchool: 3,
   },
 };

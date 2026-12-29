@@ -1,6 +1,7 @@
-// Entry point for typed transmissions: strict rules first, then the game's own checks.
-// Unclear transmissions are logged and change nothing. There is one desk: the category
-// (Ground, Tower or Approach) is a label worked out from the words and the aircraft, not a permission.
+// Entry point for typed transmissions: the strict rules first, then the same words read freely (freeform.ts), and
+// always the game's own checks. A transmission that is not understood is logged and changes nothing.
+// There is one desk: the category (Ground, Tower or Approach) is a label worked out from the words and the aircraft,
+// not a permission.
 import type { World, Aircraft } from "../sim/world";
 import { logRadio } from "../sim/world";
 import { INACTIVE } from "../sim/safety";
@@ -8,44 +9,28 @@ import { handleTyped, type CommandResult } from "./commands";
 import { normalize, parseStandard } from "./rules";
 import { categorize, type Position } from "./position";
 import { parseAir, applyAir, closedTraffic } from "./air";
+import { readFreeform } from "./freeform";
+import { recognizeWithoutCommas } from "./recognized";
+import { displayName } from "./callsigns";
 
 const POSITION: Record<Position, string> = { ground: "Ground", tower: "Tower", approach: "Approach" };
-export const UNCLEAR = "Not understood. Use standard phrasing, for example 'United 1234, pushback approved, expect runway 14'.";
-
-const NUMBER = "(?:\\d+|zero|one|two|three|four|five|six|seven|eight|niner?|ten|eleven|twelve|(?:thir|four|fif|six|seven|eigh|nine)teen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)";
-const AIRLINE_CALL = new RegExp(`^(united|ual|american|aal) ?(${NUMBER}(?: ${NUMBER})*)\\b`);
-const TAIL_CALL = /^n ?\d+[a-z]{0,2}\b/;
-const AIRLINES: Record<string, { name: string; code: string }> = {
-  united: { name: "United", code: "UAL" }, ual: { name: "United", code: "UAL" },
-  american: { name: "American", code: "AAL" }, aal: { name: "American", code: "AAL" },
+// What an aircraft is doing, for the reply "… is parked, so that does not apply."
+const DOING: Partial<Record<Aircraft["phase"], string>> = {
+  crossing_hold: "holding short of a runway", holding_short: "holding short of the runway", rolling: "taking off", vacated: "clear of the runway",
+  go_around: "going around", pattern: "in the traffic pattern", final: "on final", transit: "only crossing the area",
 };
-const displayName = (id: string) => id.replace(/^UAL/, "United ").replace(/^AAL/, "American ");
+const FLYING: Aircraft["phase"][] = ["airborne", "go_around", "inbound", "pattern", "final", "transit"];
 
 // The words of the transmission, as the category rules read them.
 export function bodyOf(raw: string): string {
   return normalize(raw).body.replace(/\btake off\b/g, "takeoff");
 }
 
-// A callsign was said but no such aircraft exists. Never fall back to the selected strip.
-function unknownCallsign(w: World, raw: string): string | null {
-  const { callsign, body } = normalize(raw);
-  if (callsign) return w.aircraft[callsign] ? null : `${displayName(callsign)} is not an aircraft you are controlling.`;
-  const flight = body.match(AIRLINE_CALL);
-  if (flight) {
-    const { name, code } = AIRLINES[flight[1]];
-    const near = Object.keys(w.aircraft).filter((id) => id.startsWith(code));
-    const hint = near.length === 1 ? ` Did you mean ${displayName(near[0])}?` : "";
-    return `${name} ${flight[2]} is not an aircraft you are controlling.${hint}`;
-  }
-  const tail = body.match(TAIL_CALL);
-  return tail ? `${tail[0].replace(" ", "").toUpperCase()} is not an aircraft you are controlling.` : null;
-}
-
 // Who is meant: a callsign in the text, else the selected aircraft (never swapped for another),
 // else the only aircraft in the category the words point to. Otherwise nobody.
 function resolveAircraft(w: World, raw: string, body: string, selectedId?: string): { ac?: Aircraft; named: boolean; category: Position } {
   const { callsign } = normalize(raw);
-  if (callsign && w.aircraft[callsign]) return { ac: w.aircraft[callsign], named: true, category: categorize(body, w.aircraft[callsign]) };
+  if (callsign) return { ac: w.aircraft[callsign], named: true, category: categorize(body, w.aircraft[callsign]) };
   const selected = selectedId ? w.aircraft[selectedId] : undefined;
   if (selected) return { ac: selected, named: false, category: categorize(body, selected) };
   const category = categorize(body);
@@ -55,7 +40,9 @@ function resolveAircraft(w: World, raw: string, body: string, selectedId?: strin
 
 // The category a transmission would go out as. Display only; interpret() uses the same rule.
 export function goesOutAs(w: World, raw: string, selectedId?: string): Position {
-  return resolveAircraft(w, raw, bodyOf(raw), selectedId).category;
+  const read = readFreeform(w, raw, selectedId);
+  const words = read.ok ? read.say[0] : raw;
+  return resolveAircraft(w, words, bodyOf(words), read.id ?? selectedId).category;
 }
 
 // "#delete <aircraft>", or "#delete" for the selected one: the controller removes an aircraft, typically to clear a
@@ -73,44 +60,90 @@ function deleteAircraft(w: World, key: string): CommandResult {
   return { world: logRadio(next, { channel: "tower", from: "System", text: message }), ok: true, message };
 }
 
+const notSimulated = (phrase: string): string => `Understood: ${phrase}. This is not simulated yet, so nothing was issued.`;
+
+// `understood`: the words were standard phraseology, whether or not the instruction could be carried out.
+// `partly`: a go-around was flown, but words after it were not understood.
+type Issued = CommandResult & { understood: boolean; partly?: boolean };
+
 export function interpret(w: World, raw: string, selectedId?: string): CommandResult {
   const del = /^\s*#delete\b(.*)$/i.exec(raw);
   if (del) return deleteAircraft(w, del[1].trim() || (selectedId ?? ""));
-  const body = bodyOf(raw);
-  const refuse = (channel: Position, message: string): CommandResult => {
-    const said = logRadio(w, { channel, from: POSITION[channel], text: raw.trim() });
-    return { world: logRadio(said, { channel, from: "System", text: message }), ok: false, message };
+
+  const strict = issue(w, raw, raw, selectedId);
+  if (strict.ok && !strict.partly) return strict;
+  // Not standard, or not possible as it was said. Freely read it may still be one accepted command.
+  const read = readFreeform(w, raw, selectedId);
+  if (read.ok) {
+    const free = issueAll(w, read.say, raw, read.id ?? selectedId, read.named);
+    if (free.ok || !strict.understood) {
+      const reworded = read.reworded && !free.message.startsWith("Understood");
+      return reworded ? { ...free, message: `Understood as "${read.say.join(", ")}". ${free.message}` } : free;
+    }
+  }
+  if (strict.understood || read.ok) return strict;
+  const ac = read.id ? w.aircraft[read.id] : undefined;
+  const channel = categorize(bodyOf(raw), ac);
+  const phrase = ac && read.unplaced ? recognizeWithoutCommas(bodyOf(raw)) : null;
+  const message = phrase ? notSimulated(phrase) : read.message;
+  const world = logRadio(w, { channel, from: POSITION[channel], text: raw.trim() });
+  return { world: logRadio(world, { channel, from: "System", text: message }), ok: false, message };
+}
+
+// Issues several sentences to one aircraft in order, all or nothing. The player spoke once, so the log has one line of it.
+function issueAll(w: World, sentences: string[], said: string, id: string | undefined, named: boolean): Issued {
+  let world = w;
+  const messages: string[] = [];
+  for (const sentence of sentences) {
+    const r = issue(world, sentence, said, id, { named });
+    const spoken = world.radio.length; // where this sentence logged the player's words
+    if (!r.ok) return { ...r, world: { ...w, radio: [...w.radio, ...r.world.radio.slice(spoken)], nextRadioId: r.world.nextRadioId } };
+    world = messages.length ? { ...r.world, radio: r.world.radio.filter((_, i) => i !== spoken) } : r.world;
+    messages.push(r.message);
+  }
+  return { world, ok: true, understood: true, message: messages.join(" ") };
+}
+
+// Issues one sentence that must be in standard form. `said` is what the log shows: the player's own words.
+// `reading`: the sentence comes from readFreeform(), so its wording is right even when it does not suit the aircraft.
+function issue(w: World, sentence: string, said: string, selectedId?: string, reading?: { named: boolean }): Issued {
+  const body = bodyOf(sentence);
+  const { ac, named, category } = resolveAircraft(w, sentence, body, selectedId);
+  const nothing = (message: string, understood: boolean, logged = true): Issued => {
+    const world = logRadio(w, { channel: category, from: POSITION[category], text: said.trim() });
+    return { world: logged ? logRadio(world, { channel: category, from: "System", text: message }) : world, ok: false, understood, message };
   };
+  if (!ac) return nothing("Which aircraft? Say the callsign or select its strip.", false);
+  const doesNotApply = `${displayName(ac.id)} is ${DOING[ac.phase] ?? ac.phase.replace(/_/g, " ")}, so that does not apply.`;
+  const air = (parts: Parameters<typeof applyAir>[2]): Issued => ({
+    ...applyAir(w, ac.id, parts, said, category), understood: true, partly: parts.some((p) => p.kind === "unknown"),
+  });
 
-  const unknown = unknownCallsign(w, raw);
-  if (unknown) return refuse(categorize(body), unknown);
+  // "approved as requested" answers the pilot who asked to cross
+  if (ac.phase === "transit" && body === "approved as requested") return air([{ kind: "transition", approved: true }]);
 
-  const { ac, named, category } = resolveAircraft(w, raw, body, selectedId);
-  if (!ac) return refuse(category, "Which aircraft? Say the callsign or select its strip.");
-
-  const parsed = parseStandard(raw);
+  const parsed = parseStandard(sentence);
   // Typed airborne instructions. An air result always goes to applyAir. A single heading, altitude or speed
   // goes there only when the aircraft is flying; otherwise it keeps its recognized or unclear message.
-  if (!raw.includes("?")) {
-    const flying = ac.phase === "airborne" || ac.phase === "go_around" || ac.phase === "inbound" || ac.phase === "pattern" || ac.phase === "final";
-    if (parsed.status === "air") return applyAir(w, ac.id, parsed.instructions, raw, category);
+  if (!sentence.includes("?")) {
+    if (parsed.status === "air") return air(parsed.instructions);
     // Approach and pattern phrases are read for any flying aircraft; applyAir refuses them when the phase is wrong (plan 9.6, 8.5).
-    if (flying && (ac.phase === "inbound" || parsed.status === "recognized" || parsed.status === "unclear")) {
+    if (FLYING.includes(ac.phase) && (ac.phase === "inbound" || parsed.status === "recognized" || parsed.status === "unclear")) {
       const parts = parseAir(body, true);
-      if (parts) return applyAir(w, ac.id, parts, raw, category);
+      if (parts) return air(parts);
     }
   }
   if (parsed.status === "ok") {
-    const result = handleTyped(w, category, raw, ac.id, parsed.command);
+    const result = handleTyped(w, category, said, ac.id, parsed.command);
     if (!result.ok) {
       // Say which other aircraft the instruction would suit, but never give it to that aircraft.
-      if (!named) {
-        const suits = Object.values(w.aircraft).filter((o) => o.id !== ac.id && handleTyped(w, category, raw, o.id, parsed.command).ok);
+      if (!named && !reading?.named) {
+        const suits = Object.values(w.aircraft).filter((o) => o.id !== ac.id && handleTyped(w, category, said, o.id, parsed.command).ok);
         if (suits.length === 1) {
-          return { ...result, message: `${displayName(ac.id)} is ${ac.phase.replace(/_/g, " ")}, so that does not apply. Did you mean ${displayName(suits[0].id)}? Say the callsign or select its strip.` };
+          return { ...result, understood: true, message: `${doesNotApply} Did you mean ${displayName(suits[0].id)}? Say the callsign or select its strip.` };
         }
       }
-      return result;
+      return { ...result, understood: true };
     }
     // The category is a label: an accepted instruction leaves the pilot on the position it was spoken to,
     // unless the instruction itself changed the frequency (contact).
@@ -123,25 +156,9 @@ export function interpret(w: World, raw: string, selectedId?: string): CommandRe
     if (after && after.frequency === ac.frequency && after.frequency !== category) {
       world = { ...world, aircraft: { ...world.aircraft, [ac.id]: { ...after, frequency: category } } };
     }
-    return { ...result, world };
+    return { ...result, understood: true, world };
   }
-  if (parsed.status === "recognized") {
-    const world = logRadio(w, { channel: category, from: POSITION[category], text: raw.trim() });
-    const message = `Understood: ${parsed.phrase}. This is not simulated yet, so nothing was issued.`;
-    return { world: logRadio(world, { channel: category, from: "System", text: message }), ok: false, message };
-  }
-  if (parsed.status === "advisory") {
-    const world = logRadio(w, { channel: category, from: POSITION[category], text: raw.trim() });
-    return { world, ok: false, message: "Advisory only. Nothing was issued." };
-  }
-  return refuse(category, unclearMessage(raw));
-}
-
-// Says why the transmission was not understood. Questions and negations each get their own reply.
-function unclearMessage(raw: string): string {
-  if (raw.includes("?")) return "That was a question, so nothing was issued. Say the instruction as a statement.";
-  if (/\b(?:not|don't|do not|never|negative)\b/i.test(raw)) {
-    return "Not understood. A negated instruction is never issued. Say what you want the aircraft to do.";
-  }
-  return UNCLEAR;
+  if (parsed.status === "recognized") return nothing(notSimulated(parsed.phrase), true);
+  if (parsed.status === "advisory") return nothing("Advisory only. Nothing was issued.", true, false);
+  return nothing(reading ? doesNotApply : "Not understood.", false);
 }

@@ -54,7 +54,7 @@ describe("recognized phrases", () => {
     ["United 1234, turn left heading 180", "Turn left heading 180"],
     ["American 2448, descend and maintain 2000", "Descend and maintain 2000"],
     ["American 2448, turn left at Alpha three", "Turn left on Alpha Three"],
-    ["taxi to runway 14 via alpha, hold short runway 18", "Taxi to runway 14 via A, hold short runway 18"],
+    ["taxi to runway 14 via alpha, hold short runway 32", "Taxi to runway 14 via A, hold short runway 32"],
   ])("recognizes %s without issuing it", (t, phrase) => {
     const r = parseStandard(t);
     expect(r.status).toBe("recognized");

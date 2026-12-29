@@ -1,0 +1,2247 @@
+# Loose wordings and the accepted command each one must be read as. Written before the mapper, as its target.
+# Format:  aircraft state | what the player types | the accepted command it means
+# The aircraft states are the ones built in freeform-worlds.ts ("ga_" is the light aircraft, "_cleared" already holds a clearance).
+# "~" instead of a command means: must be refused, and no aircraft may change.
+
+## Pushback
+pushing | american 1522 stay at the gate | hold push
+pushing | american 1522 hold at gate 3 | hold push
+parked | american 1522 approved go ahead | approved as requested
+parked | american 1522 good morning, push and start is approved, plan for runway 14 | pushback approved, expect runway 14
+parked | aal1522 push approved exp 14 | pushback approved, expect runway 14
+parked | american 1522 you can start pushing back now, runway will be 14 | pushback approved, expect runway 14
+parked | american 1522 go ahead with your push, expect one four for departure | pushback approved, expect runway 14
+parked | american 1522 cleared to push and start | pushback approved
+parked | 1522 ok to push | pushback approved
+parked | american 1522 pushback approve runway 14 | pushback approved, expect runway 14
+parked | amrican 1522 push back aproved | pushback approved
+parked | american 1522 your request for pushback is approved | pushback approved
+parked | american 1522 your request to push is approved expect 14 | pushback approved, expect runway 14
+parked | american 1522 i approve your pushback | pushback approved
+parked | american 1522 i approve push and start | pushback approved
+parked | american 1522 pushback and startup approved runway 14 expected | pushback approved, expect runway 14
+parked | american 1522 push start approved plan 14 | pushback approved, expect runway 14
+parked | american 1522 approved pushback, 14 for departure | pushback approved, expect runway 14
+parked | american 1522 cleared for pushback and engine start | pushback approved
+parked | american 1522 push now, runway 14 departure | pushback approved, expect runway 14
+parked | american 1522 pushback authorized | pushback approved
+parked | american 1522 ground, push approved, expect one four | pushback approved, expect runway 14
+parked | american 1522 you may start your pushback now | pushback approved
+parked | american 1522 pushback approved, call me back when ready for taxi | pushback approved
+pushing | american 1522 cancel pushback | hold push
+pushing | american 1522 you can start your engines | start approved
+parked | american 1522 you're all clear to push back, runway will be 14 | pushback approved, expect runway 14
+parked | american 1522 go ahead and start pushing, runway 14 | pushback approved, expect runway 14
+parked | american 1522 you have approval to push and start, expect runway 14 | pushback approved, expect runway 14
+parked | american 1522 alright you guys are approved to push | pushback approved
+parked | american 1522 push and start approved, you'll be on runway 14 | pushback approved, expect runway 14
+pushing | american 1522 stop the push | hold push
+pushing | american 1522 stop pushing back | hold push
+parked | american 1522 mcallen ground good morning pushback at your discretion expect runway 14 | pushback approved, expect runway 14
+parked | american 1522 pusb approved | pushback approved
+parked | aal1522 push n start ok 14 | pushback approved, expect runway 14
+parked | 1522 pushback approved exp rw14 | pushback approved, expect runway 14
+parked | american 1522 okay you can push back now, you'll be going off runway 14 | pushback approved, expect runway 14
+parked | american 1522 you're approved to push back and start the engines | pushback approved
+parked | american 1522 pushback request approved, runway 14 today | pushback approved, expect runway 14
+parked | american 1522 yes push and start is approved | pushback approved
+parked | american 1522 sure, push approved, runway 14 | pushback approved, expect runway 14
+parked | american 1522 no problem push approved expect 14 | pushback approved, expect runway 14
+parked | american 1522 feel free to push, expect runway 14 | pushback approved, expect runway 14
+parked | american fifteen twenty two mcallen ground push and start approved expect runway one four altimeter two niner niner two | pushback approved, expect runway 14
+parked | 1522 push 14 | pushback approved, expect runway 14
+parked | aal1522 p/b approved rwy 14 | pushback approved, expect runway 14
+parked | aal1522 push+start apprvd exp 14 | pushback approved, expect runway 14
+parked | amreican 1522 pusback aproved expcet runway 14 | pushback approved, expect runway 14
+parked | american 1522 pushbackapproved expect runway14 | pushback approved, expect runway 14
+parked | american 1522 psuh and satrt approved | pushback approved
+parked | american 1522 i want you to push | pushback approved
+parked | american 1522 you have permission to push | pushback approved
+parked | american 1522 you're all set to push expect 14 | pushback approved, expect runway 14
+parked | american 1522 pushback from gate 3 approved expect runway 14 | pushback approved, expect runway 14
+parked | american 1522 push back from the gate approved runway 14 | pushback approved, expect runway 14
+parked | american 1522 push approved from gate 3 | pushback approved
+parked | american 1522 push and start your engines expect runway 14 | pushback approved, expect runway 14
+parked | american 1522 push n start approved 14 | pushback approved, expect runway 14
+parked | american 1522 approved push start runway 14 | pushback approved, expect runway 14
+parked | american 1522 approved for push and start departing runway 14 | pushback approved, expect runway 14
+parked | american 1522 pushback and engine start approved expect runway 14 for departure | pushback approved, expect runway 14
+parked | american 1522 push approved 14 expected | pushback approved, expect runway 14
+parked | american 1522 your push is approved | pushback approved
+parked | american 1522 pushback approved expect departure runway 14 | pushback approved, expect runway 14
+parked | american 1522 pushback approved plan runway 14 today | pushback approved, expect runway 14
+parked | american 1522 good morning push and start is approved expect runway 14 for takeoff | pushback approved, expect runway 14
+parked | american 1522 pushback approved you can expect runway 14 | pushback approved, expect runway 14
+parked | american 1522 push approved it'll be runway 14 | pushback approved, expect runway 14
+parked | american 1522 push approved, runway 14 in use | pushback approved, expect runway 14
+parked | american 1522 cleared to pushback, runway 14 for departure | pushback approved, expect runway 14
+parked | american 1522 clear to push | pushback approved
+parked | american 1522 you are clear to push back and start expect 14 | pushback approved, expect runway 14
+parked | american 1522 pushback approved advise ready to taxi | pushback approved
+parked | american 1522 push approved call me when ready to taxi | pushback approved
+parked | american 1522 push approved call for taxi | pushback approved
+parked | american 1522 push approved let me know when you're ready to taxi | pushback approved
+parked | push approved expect runway 14 | pushback approved, expect runway 14
+parked | push and start approved expect runway 14 | pushback approved, expect runway 14
+parked | pushback approved expect runway 14 | pushback approved, expect runway 14
+parked | push back approved expect 14 | pushback approved, expect runway 14
+parked | push back and start approved, plan on runway 14 | pushback approved, expect runway 14
+parked | pushback and start approved | pushback approved
+parked | start and push approved expect one four | pushback approved, expect runway 14
+parked | approved to push and start | pushback approved
+parked | approved for push | pushback approved
+parked | cleared for push and start | pushback approved
+parked | cleared to push back expect runway 14 | pushback approved, expect runway 14
+parked | clear to push | pushback approved
+parked | you're cleared to push and start expect runway one four | pushback approved, expect runway 14
+parked | you can push and start now | pushback approved
+parked | you can push now and start, plan on fourteen | pushback approved, expect runway 14
+parked | you may push | pushback approved
+parked | go ahead and push | pushback approved
+parked | ok go ahead and push back, expect runway 14 | pushback approved, expect runway 14
+parked | push and start | pushback approved
+parked | push | pushback approved
+parked | push back | pushback approved
+parked | pushback, expect runway 14 | pushback approved, expect runway 14
+parked | push and start expect runway 14 | pushback approved, expect runway 14
+parked | push is approved | pushback approved
+parked | your push is approved expect runway 14 | pushback approved, expect runway 14
+parked | pushback approved runway 14 | pushback approved, expect runway 14
+parked | expect runway 14 push approved | pushback approved, expect runway 14
+parked | runway 14 push and start approved | pushback approved, expect runway 14
+parked | push at your discretion | pushback approved
+parked | push when ready expect runway 14 | pushback approved, expect runway 14
+parked | good morning push and start approved expect runway 14 please | pushback approved, expect runway 14
+parked | uh push approved | pushback approved
+parked | push approved, no delay | pushback approved
+parked | approved | approved as requested
+parked | request approved | approved as requested
+parked | approve | approved as requested
+parked | approve push and start expect runway 14 | pushback approved, expect runway 14
+parked | your request is approved | approved as requested
+pushing | hold the push | hold push
+parked | puhs approved expect runway 14 | pushback approved, expect runway 14
+parked | push aproved expect runway 14 | pushback approved, expect runway 14
+parked | pushbck approved expect runwya 14 | pushback approved, expect runway 14
+parked | push and strat approved | pushback approved
+parked | pushapproved | pushback approved
+parked | push apporved, epxect runway 14 | pushback approved, expect runway 14
+pushing | stop the push | hold push
+pushing | stop pushing | hold push
+pushing | hold your push traffic behind you | hold push
+pushing | cancel push | hold push
+pushing | engine start approved | start approved
+pushing | cleared to start engines | start approved
+pushing | start up approved | start approved
+parked | aal1522 push | pushback approved
+parked | aal1522 push 14 | pushback approved, expect runway 14
+parked | 1522 push and start rwy 14 | pushback approved, expect runway 14
+parked | american fifteen twenty two push approved expect runway one four | pushback approved, expect runway 14
+parked | american one five two two push approved plan runway one four | pushback approved, expect runway 14
+parked | AMERICAN 1522 PUSH START APPROVED EXPECT 14 | pushback approved, expect runway 14
+parked | american 1522 ground push start approved expect 14 | pushback approved, expect runway 14
+parked | american 1522 mcallen ground good morning push and start approved expect runway 14 | pushback approved, expect runway 14
+parked | push approved expect runway 14 american 1522 | pushback approved, expect runway 14
+parked | runway 14 push approved | pushback approved, expect runway 14
+parked | push and start approved, runway 14 in use, | pushback approved, expect runway 14
+parked | push is approved for american 1522 | pushback approved
+parked | amercan 1522 push approved | pushback approved
+parked | american 1522, push aproved, exepct runway 14 | pushback approved, expect runway 14
+parked | american 1522 push,start approved,expect runway 14 | pushback approved, expect runway 14
+parked | american 1522pushback approved | pushback approved
+parked | american 1522 pushback & start approved | pushback approved
+parked | american 1522 clearance to push granted | pushback approved
+parked | american 1522 approved for push start, expect one four | pushback approved, expect runway 14
+parked | american 1522 start up and push approved | pushback approved
+parked | american 1522 approve push | pushback approved
+parked | american 1522 push approved whenever you're ready | pushback approved
+pushing | american 1522 stop push | hold push
+pushing | american 1522 stop | hold push
+pushing | american 1522 stop pushing | hold push
+pushing | american 1522 hold there | hold push
+pushing | american 1522 stop right there there is a truck behind you | hold push
+parked | push and startup approved, runway 14 | pushback approved, expect runway 14
+parked | pushback and engine start approved expect 14 | pushback approved, expect runway 14
+parked | push approved. expect runway 14. | pushback approved, expect runway 14
+parked | push/start approved, expect rwy 14 | pushback approved, expect runway 14
+parked | push + start approved exp runway 14 | pushback approved, expect runway 14
+parked | approved for pushback, expect runway 14 | pushback approved, expect runway 14
+parked | approved for push and start | pushback approved
+parked | you are approved for push and start, expect runway 14 | pushback approved, expect runway 14
+parked | you're good to push | pushback approved
+parked | you're good to push and start, plan runway 14 | pushback approved, expect runway 14
+parked | good to push | pushback approved
+parked | ok to push | pushback approved
+parked | okay to push and start | pushback approved
+parked | okay push approved | pushback approved
+parked | push ok | pushback approved
+parked | push okay | pushback approved
+parked | pushing approved | pushback approved
+parked | pushback is approved, runway 14 in use | pushback approved, expect runway 14
+parked | pushback approved, runway in use 14 | pushback approved, expect runway 14
+parked | pushback granted | pushback approved
+parked | push granted | pushback approved
+parked | clearance to push granted | pushback approved
+parked | permission to push granted | pushback approved
+parked | proceed with push | pushback approved
+parked | proceed with pushback | pushback approved
+parked | continue with pushback | pushback approved
+parked | begin pushback | pushback approved
+parked | start pushback | pushback approved
+parked | start your push | pushback approved
+parked | push back now | pushback approved
+parked | push back please | pushback approved
+parked | pushback and start, expect runway 14 | pushback approved, expect runway 14
+parked | push back and start up, expect departure runway 14 | pushback approved, expect runway 14
+parked | push when you're ready | pushback approved
+parked | push back when ready | pushback approved
+parked | cleared for pushback | pushback approved
+parked | cleared push | pushback approved
+parked | cleared pushback | pushback approved
+parked | cleared push and start expect runway 14 | pushback approved, expect runway 14
+parked | clear for push and start | pushback approved
+parked | clear push | pushback approved
+parked | push cleared | pushback approved
+parked | pushback cleared | pushback approved
+parked | american 1522 cleared push | pushback approved
+parked | american 1522, you can go ahead and push back | pushback approved
+parked | american 1522 go ahead with your push | pushback approved
+parked | go ahead with pushback | pushback approved
+parked | go for push | pushback approved
+parked | affirm, push approved | pushback approved
+parked | affirmative push approved | pushback approved
+parked | yes push approved | pushback approved
+parked | roger push approved | pushback approved
+parked | copy, push approved | pushback approved
+parked | push and start is approved | pushback approved
+parked | push and start approved for runway 14 | pushback approved, expect runway 14
+parked | push and start approved, runway 14 expected | pushback approved, expect runway 14
+parked | push approved runway 14 expected | pushback approved, expect runway 14
+parked | expecting runway 14 push approved | pushback approved, expect runway 14
+parked | push approved, departure runway 14 | pushback approved, expect runway 14
+parked | psuh and start approved | pushback approved
+parked | push nd start approved | pushback approved
+parked | puhsback approved | pushback approved
+parked | pushback aproved | pushback approved
+parked | pushback approvd | pushback approved
+parked | pushback apprvoed | pushback approved
+parked | pushbcak approved | pushback approved
+parked | pushback apprved expect runway 14 | pushback approved, expect runway 14
+parked | pushback approved expect runawy 14 | pushback approved, expect runway 14
+parked | puchback approved | pushback approved
+parked | push approve | pushback approved
+parked | aprove push | pushback approved
+parked | approving push | pushback approved
+parked | american 1522 you are approved to push back and start your engines | pushback approved
+parked | request approved push back | pushback approved
+parked | your push request is approved | pushback approved
+parked | approve request | approved as requested
+parked | approved as req | approved as requested
+parked | american 1522 approved | approved as requested
+parked | american 1522 request approved expect runway 14 | pushback approved, expect runway 14
+
+## Taxi out
+ga_ready_to_taxi | skyhawk 3ab taxi to 14 via c2 c a hold short of 18 at c2 | taxi to runway 14 via C2, C, A, hold short runway 18 at C2
+ready_to_taxi | american 1522 taxi via alpha to runway one four | taxi to runway 14 via A
+ready_to_taxi | american 1522 taxi to runway 14 through taxiway alpha please | taxi to runway 14 via A
+ready_to_taxi | american 1522 runway 14 via a | taxi to runway 14 via A
+ready_to_taxi | american 1522 ok taxi out to 14, take delta then alpha | taxi to runway 14 via D, A
+ready_to_taxi | american 1522 follow alpha to runway 14 and hold short | taxi to runway 14 via A
+ready_to_taxi | american 1522 cleared taxi rwy 14 via A hold short rwy 14 | taxi to runway 14 via A
+ga_ready_to_taxi | skyhawk 3ab taxi c2 c a to runway 14, you can cross 18 | taxi to runway 14 via C2, C, A, cross runway 18
+ga_ready_to_taxi | cessna 3ab taxi to runway 14 via charlie two, charlie and alpha, hold short of 18 | taxi to runway 14 via C2, C, A, hold short runway 18
+ga_ready_to_taxi | taxi to runway 14 via c2 c a hold short of runway 18 | taxi to runway 14 via C2, C, A, hold short runway 18
+ga_ready_to_taxi | skyhawk 3ab taxi to runway 14 via charlie two charlie alpha and hold short of 18 | taxi to runway 14 via C2, C, A, hold short runway 18
+ga_ready_to_taxi | skyhawk 3ab hold short of runway 18, taxi via c2 c a to runway 14 | taxi to runway 14 via C2, C, A, hold short runway 18
+ready_to_taxi | american 1522 taxi to 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | american 1522 cleared to taxi to runway 14 through delta and alpha | taxi to runway 14 via D, A
+ready_to_taxi | american 1522 taxi alpha, runway 14 | taxi to runway 14 via A
+ready_to_taxi | american 1522 taxi approved runway 14 via taxiway a | taxi to runway 14 via A
+ready_to_taxi | american 1522 begin taxi to runway 14 via alpha | taxi to runway 14 via A
+ga_ready_to_taxi | skyhawk 123ab taxi to runway 14 via charlie 2 charlie alpha cross 18 at charlie 2 | taxi to runway 14 via C2, C, A, cross runway 18 at C2
+ga_ready_to_taxi | skyhawk 3ab runway 14 taxi c2, c, a. cross runway 18. | taxi to runway 14 via C2, C, A, cross runway 18
+ready_to_taxi | american 1522 continue to runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | american 1522 go to runway 14 using alpha | taxi to runway 14 via A
+ready_to_taxi | american 1522 taxi over to runway 14, take alpha | taxi to runway 14 via A
+ready_to_taxi | american 1522 runway 14 for you, via alpha | taxi to runway 14 via A
+ready_to_taxi | american 1522 taxi to runway 14 on taxiway a and hold short of the runway | taxi to runway 14 via A
+ready_to_taxi | american 1522 get to runway 14 via alpha | taxi to runway 14 via A
+ga_ready_to_taxi | skyhawk 123ab taxi to runway 14 via c2, c, and a, you can cross runway 18 | taxi to runway 14 via C2, C, A, cross runway 18
+ready_to_taxi | american 1522 runway 14 taxi via delta alpha hold short of runway 14 | taxi to runway 14 via D, A
+ready_to_taxi | 1522 taxi rw14 A | taxi to runway 14 via A
+ready_to_taxi | aal1522 taix a 14 | taxi to runway 14 via A
+ready_to_taxi | american 1522 you can start taxiing to runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | american 1522 please make your way to runway 14 via taxiway alpha | taxi to runway 14 via A
+ready_to_taxi | american 1522 drive to runway 14 on alpha | taxi to runway 14 via A
+ready_to_taxi | american 1522 you're clear to taxi, use alpha, runway 14 | taxi to runway 14 via A
+ready_to_taxi | american 1522 head over to runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | american fifteen twenty two mcallen ground runway one four taxi via alpha | taxi to runway 14 via A
+ga_ready_to_taxi | skyhawk three alpha bravo mcallen ground runway one four taxi via charlie two charlie alpha cross runway one eight at charlie two | taxi to runway 14 via C2, C, A, cross runway 18 at C2
+ga_ready_to_taxi | skyhawk three alpha bravo runway one four at the full length taxi via charlie two charlie alpha hold short of runway one four | taxi to runway 14 via C2, C, A
+ready_to_taxi | aal1522 rwy 14 via A | taxi to runway 14 via A
+ready_to_taxi | aal1522 taxi 14 via A | taxi to runway 14 via A
+ga_ready_to_taxi | 3ab taxi 14 c2 c a x 18 | taxi to runway 14 via C2, C, A, cross runway 18
+ready_to_taxi | american 1522 taix to runway 14 via aplha | taxi to runway 14 via A
+ready_to_taxi | american 1522 taxi to runwya 14 vai alpha | taxi to runway 14 via A
+ready_to_taxi | use alpha to runway 14 | taxi to runway 14 via A
+ready_to_taxi | taxi to runway 14 via alpha, contact tower when ready | taxi to runway 14 via A
+ready_to_taxi | american 1522 taxi runway 14 via a | taxi to runway 14 via A
+ready_to_taxi | american 1522 taxi a to 14 | taxi to runway 14 via A
+ready_to_taxi | american 1522 taxi 14 a | taxi to runway 14 via A
+ready_to_taxi | american 1522 follow alpha to runway 14 | taxi to runway 14 via A
+ready_to_taxi | american 1522 use taxiway alpha to get to runway 14 | taxi to runway 14 via A
+ready_to_taxi | american 1522 taxi to holding point runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | american 1522 taxi to runway 14 via alpha and hold short | taxi to runway 14 via A
+ready_to_taxi | american 1522 taxi via alpha hold short runway 14 | taxi to runway 14 via A
+ready_to_taxi | american 1522 taxi via alpha for runway 14 | taxi to runway 14 via A
+ready_to_taxi | american 1522 taxi via taxiway alpha to runway 14 and hold short of the runway | taxi to runway 14 via A
+ready_to_taxi | american 1522 taxi along alpha to runway 14 | taxi to runway 14 via A
+ready_to_taxi | american 1522 taxi on alpha up to runway 14 | taxi to runway 14 via A
+ready_to_taxi | american 1522 runway 14 taxi via delta and alpha | taxi to runway 14 via D, A
+ready_to_taxi | american 1522 take delta then alpha to runway 14 | taxi to runway 14 via D, A
+ready_to_taxi | american 1522 take alpha all the way to runway 14 | taxi to runway 14 via A
+ready_to_taxi | american 1522 taxi down alpha to runway 14 | taxi to runway 14 via A
+ga_ready_to_taxi | skyhawk 123ab taxi to 14 via c2 c a cross 18 | taxi to runway 14 via C2, C, A, cross runway 18
+ga_ready_to_taxi | skyhawk 123ab taxi c2 c a to runway 14 and cross runway 18 at c2 | taxi to runway 14 via C2, C, A, cross runway 18 at C2
+ga_ready_to_taxi | skyhawk 123ab you can taxi to 14 using c2 then c then a | taxi to runway 14 via C2, C, A
+ga_ready_to_taxi | skyhawk 123ab taxi via c2, c and a to 14, you're cleared to cross runway 18 | taxi to runway 14 via C2, C, A, cross runway 18
+ga_ready_to_taxi | skyhawk 3ab taxi via c2 c a to runway 14 cleared across runway 18 | taxi to runway 14 via C2, C, A, cross runway 18
+ga_ready_to_taxi | skyhawk 3ab taxi c2 c a runway 14 crossing 18 approved | taxi to runway 14 via C2, C, A, cross runway 18
+ready_to_taxi | taxi to runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | taxi runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | taxi to 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | taxi 14 via a | taxi to runway 14 via A
+ready_to_taxi | taxi via alpha to runway 14 | taxi to runway 14 via A
+ready_to_taxi | via alpha taxi to runway 14 | taxi to runway 14 via A
+ready_to_taxi | runway 14 taxi via alpha | taxi to runway 14 via A
+ready_to_taxi | runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | taxi to runway one four on alpha | taxi to runway 14 via A
+ready_to_taxi | taxi to runway 14 using taxiway alpha | taxi to runway 14 via A
+ready_to_taxi | taxi alpha to runway 14 | taxi to runway 14 via A
+ready_to_taxi | proceed to runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | you're cleared to taxi to runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | go ahead and taxi to runway 14 via alpha please | taxi to runway 14 via A
+ready_to_taxi | taxi to runway 14 via delta alpha | taxi to runway 14 via D, A
+ready_to_taxi | taxi to runway 14 via delta charlie and alpha | taxi to runway 14 via D, C, A
+ready_to_taxi | taxi to runway 14 via d c a | taxi to runway 14 via D, C, A
+ready_to_taxi | taxi to runway 14 via delta then alpha hold short runway 14 | taxi to runway 14 via D, A
+ready_to_taxi | taxi to runway 14 via alpha hold short | taxi to runway 14 via A
+ready_to_taxi | taxi to and hold short of runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | taxi to runway 14 via alpha and hold short of 14 | taxi to runway 14 via A
+ready_to_taxi | hold short of runway 14 taxi via alpha | taxi to runway 14 via A
+ready_to_taxi | taix to runway 14 via alhpa | taxi to runway 14 via A
+ready_to_taxi | taxi to ruwnay 14 via aplha | taxi to runway 14 via A
+ready_to_taxi | taxi to runway14 via alpha | taxi to runway 14 via A
+ready_to_taxi | taxi to rwy 14 via twy a | taxi to runway 14 via A
+ready_to_taxi | taxi without delay to runway 14 via alpha | taxi to runway 14 via A
+ga_ready_to_taxi | taxi to runway 14 via charlie two charlie alpha | taxi to runway 14 via C2, C, A
+ga_ready_to_taxi | taxi to runway 14 via charlie 2 charlie alpha cross runway 18 at charlie 2 | taxi to runway 14 via C2, C, A, cross runway 18 at C2
+ga_ready_to_taxi | taxi to runway 14 via c2 c a cross 18 at c2 hold short 14 | taxi to runway 14 via C2, C, A, cross runway 18 at C2
+ga_ready_to_taxi | runway 14 taxi via c2, c and a, cross runway 18 | taxi to runway 14 via C2, C, A, cross runway 18
+ga_ready_to_taxi | taxi via charlie two charlie alpha to runway 14 crossing runway 18 | taxi to runway 14 via C2, C, A, cross runway 18
+ga_ready_to_taxi | cross runway 18 at charlie two taxi to runway 14 via charlie two charlie alpha | taxi to runway 14 via C2, C, A, cross runway 18 at C2
+ga_ready_to_taxi | taxi to runway fourteen via charlie one charlie alpha | taxi to runway 14 via C1, C, A
+ready_to_taxi | 1522 taxi 14 a | taxi to runway 14 via A
+ready_to_taxi | 1522 taxi rwy 14 via a | taxi to runway 14 via A
+ready_to_taxi | american 1522 taxi 14 via alpha hold short | taxi to runway 14 via A
+ready_to_taxi | taxi alpha to 14 | taxi to runway 14 via A
+ready_to_taxi | taxi on alpha to runway 14 | taxi to runway 14 via A
+ready_to_taxi | runway one four taxi via alpha | taxi to runway 14 via A
+ready_to_taxi | american 1522 roger taxi to runway one four via alpha | taxi to runway 14 via A
+ready_to_taxi | ok taxi to runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | taxi to rwy14 via alpha | taxi to runway 14 via A
+ready_to_taxi | taxi to runway 14via alpha | taxi to runway 14 via A
+ready_to_taxi | taxi torunway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | txai to runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | tax to runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | taxi to runway 14 via aplha | taxi to runway 14 via A
+ready_to_taxi | taxi to runway 14 vie alpha | taxi to runway 14 via A
+ready_to_taxi | taxi to runway fourteen via taxiway alpha please | taxi to runway 14 via A
+ready_to_taxi | taxi to holding point runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | taxi to runway 14 via alpha and hold short | taxi to runway 14 via A
+ready_to_taxi | taxi to runway 14 via alpha, hold short of the runway | taxi to runway 14 via A
+ready_to_taxi | taxi to runway 14 via alpha then hold short of runway 14 | taxi to runway 14 via A
+ready_to_taxi | taxi to runway 14 via alpha no delay | taxi to runway 14 via A
+ga_ready_to_taxi | skyhawk 3ab taxi 14 c2 c a cross 18 | taxi to runway 14 via C2, C, A, cross runway 18
+ga_ready_to_taxi | n123ab taxi to runway 14 via charlie 2 charlie and alpha cross runway 18 at charlie 2 | taxi to runway 14 via C2, C, A, cross runway 18 at C2
+ga_ready_to_taxi | november 123 alpha bravo runway 14 taxi via charlie two charlie alpha | taxi to runway 14 via C2, C, A
+ga_ready_to_taxi | skyhawk one two three alpha bravo taxi to runway one four via charlie two charlie alpha cross runway one eight at charlie two | taxi to runway 14 via C2, C, A, cross runway 18 at C2
+ga_ready_to_taxi | cessna 3ab taxi via charlie two, cross runway 18, charlie, alpha, runway 14 | taxi to runway 14 via C2, C, A, cross runway 18
+ready_to_taxi | taxi runway 14 alpha | taxi to runway 14 via A
+ready_to_taxi | taxi 14 alpha | taxi to runway 14 via A
+ready_to_taxi | taxi alpha runway 14 | taxi to runway 14 via A
+ready_to_taxi | taxi alpha, hold short 14 | taxi to runway 14 via A
+ready_to_taxi | taxi to runway 14 through alpha | taxi to runway 14 via A
+ready_to_taxi | taxi to runway 14 by alpha | taxi to runway 14 via A
+ready_to_taxi | taxi to runway 14 along alpha | taxi to runway 14 via A
+ready_to_taxi | taxi to runway 14 taxiway alpha | taxi to runway 14 via A
+ready_to_taxi | taxi out via alpha runway 14 | taxi to runway 14 via A
+ready_to_taxi | taxi via alpha hold short runway 14 | taxi to runway 14 via A
+ready_to_taxi | taxi alpha hold short of runway 14 | taxi to runway 14 via A
+ready_to_taxi | taxi to and hold short runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | taxi and hold short of runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | you can taxi to runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | taxi approved to runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | taxi approved runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | approved to taxi to runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | cleared to runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | clear to taxi to runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | taxi to the hold short line runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | taxi to runway 14 via Delta-Alpha | taxi to runway 14 via D, A
+ready_to_taxi | taxi to runway 14 via D/A | taxi to runway 14 via D, A
+ready_to_taxi | taxi to runway 14 via D and A | taxi to runway 14 via D, A
+ready_to_taxi | taxi to runway 14 delta alpha | taxi to runway 14 via D, A
+ready_to_taxi | taxi to runway 14 via delta to alpha | taxi to runway 14 via D, A
+ready_to_taxi | taxi delta to alpha to runway 14 | taxi to runway 14 via D, A
+ready_to_taxi | take alpha to runway 14 | taxi to runway 14 via A
+ready_to_taxi | make your way to runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | head to runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | go to runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | begin taxi to runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | taxxi to runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | taxi to runway 14 vua alpha | taxi to runway 14 via A
+ready_to_taxi | taxi to runway 14 via alfa | taxi to runway 14 via A
+ready_to_taxi | taxi to runway 14 via alph | taxi to runway 14 via A
+ready_to_taxi | taxi ro runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | taxi to runwy 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | taxi tp runway 14 via alpha | taxi to runway 14 via A
+ready_to_taxi | taxi runway one-four via alpha | taxi to runway 14 via A
+ready_to_taxi | taxi rnwy 14 alpha | taxi to runway 14 via A
+ga_ready_to_taxi | taxi to 14 via c2 c a, cross 18 | taxi to runway 14 via C2, C, A, cross runway 18
+ga_ready_to_taxi | taxi runway 14 c2 c a cross runway 18 | taxi to runway 14 via C2, C, A, cross runway 18
+ga_ready_to_taxi | taxi to runway 14 via charlie two, charlie, alpha. cleared to cross runway 18 at charlie two. | taxi to runway 14 via C2, C, A, cross runway 18 at C2
+ga_ready_to_taxi | taxi to runway 14 via charlie two charlie alpha cross runway one eight | taxi to runway 14 via C2, C, A, cross runway 18
+ga_ready_to_taxi | taxi to runway 14 via charlie two charlie alpha, you can cross runway 18 | taxi to runway 14 via C2, C, A, cross runway 18
+ga_ready_to_taxi | taxi to runway 14 via charlie two charlie alpha and cross 18 | taxi to runway 14 via C2, C, A, cross runway 18
+ga_ready_to_taxi | taxi to runway 14 via c2, cross runway 18, c, a | taxi to runway 14 via C2, C, A, cross runway 18
+ga_ready_to_taxi | taxi to runway 14 via charlie two, cross runway 18, charlie, alpha | taxi to runway 14 via C2, C, A, cross runway 18
+ga_ready_to_taxi | taxi via c2, c, a cross 18 hold short 14 | taxi to runway 14 via C2, C, A, cross runway 18
+
+## While taxiing
+taxiing | american 1522 hold short of runway 14 | hold short of runway 14
+taxiing | american 1522 hold short of runway 14 at alpha | hold short of runway 14 at A
+ga_taxiing | skyhawk 3ab hold short of runway 18 | hold short of runway 18
+ga_taxiing | skyhawk 3ab hold short of 18 traffic on final | hold short of runway 18
+ga_taxiing | skyhawk 3ab hold short 18 at charlie two | hold short of runway 18 at C2
+crossing_hold | skyhawk 3ab hold short of 18 | continue holding
+taxiing | american 1522 hold position too much traffic right now | hold position
+taxiing | american 1522 stop there please | hold position
+taxiing | american 1522 hold your position, traffic crossing ahead | hold position
+held | american 1522 ok continue taxi to 14 | continue taxiing
+held | american 1522 you can continue now | continue taxiing
+crossing_hold | skyhawk 3ab you're clear to cross runway 18 | cross runway 18
+crossing_hold | skyhawk 3ab cross 18 and continue taxi | cross runway 18
+crossing_hold | skyhawk 3ab cross 36 | cross runway 36
+taxiing | american 1522 hold position please | hold position
+taxiing | american 1522 stop now! | hold position
+held | american 1522 resume taxi please | continue taxiing
+crossing_hold | skyhawk 123ab cross runway 18 at c2 no delay | cross runway 18 at C2
+crossing_hold | skyhawk 123ab cleared to cross runway 18 on charlie 2 | cross runway 18 at C2
+crossing_hold | skyhawk 123ab crossing runway 18 is approved | cross runway 18
+crossing_hold | skyhawk 123ab continue holding short of runway 18 | continue holding
+taxiing | american 1522 stop please | hold position
+taxiing | american 1522 hold it there | hold position
+taxiing | american 1522 wait for the skyhawk | hold position
+taxiing | american 1522 hurry up please | taxi without delay
+held | american 1522 you can continue taxiing now | continue taxiing
+held | american 1522 traffic is clear, continue | continue taxiing
+held | american 1522 thanks for waiting, continue taxi | continue taxiing
+crossing_hold | skyhawk 123ab you're clear to cross runway 18 | cross runway 18
+crossing_hold | skyhawk 123ab ok go across runway 18 now please | cross runway 18
+crossing_hold | skyhawk 123ab wait, traffic landing | continue holding
+taxiing | american 1522 change to runway 32 taxi via alpha | change to runway 32, taxi via A
+taxiing | american 1522 taxi without delay | taxi without delay
+crossing_hold | skyhawk 123ab hold short of runway 18 for crossing traffic | continue holding
+crossing_hold | 3ab x rwy 18 | cross runway 18
+taxiing | american 1522 stop right there | hold position
+taxiing | american 1522 stop where you are | hold position
+taxiing | american 1522 stop taxiing | hold position
+taxiing | american 1522 stop stop stop | hold position
+taxiing | american 1522 please hold your position for traffic | hold position
+taxiing | american 1522 stop, there's a truck crossing in front of you | hold position
+held | american 1522 ok you can continue now | continue taxiing
+held | american 1522 you're good to continue | continue taxiing
+held | american 1522 go ahead and continue taxiing | continue taxiing
+held | american 1522 start moving again | continue taxiing
+held | american 1522 all clear, continue taxi | continue taxiing
+crossing_hold | skyhawk 123ab you may cross runway 18 | cross runway 18
+crossing_hold | skyhawk 123ab it's clear, cross runway 18 | cross runway 18
+crossing_hold | skyhawk 123ab stay where you are | continue holding
+crossing_hold | skyhawk 123ab keep holding | continue holding
+crossing_hold | skyhawk three alpha bravo cross runway one eight at charlie two without delay | cross runway 18 at C2
+crossing_hold | 3ab cross 18 c2 | cross runway 18 at C2
+taxiing | american 1522 hodl position | hold position
+crossing_hold | skyhwak 123ab corss runway 18 | cross runway 18
+held | american 1522 continue taxi via alpha | taxi via A
+crossing_hold | cross runway 18 and continue via charlie alpha | cross runway 18
+crossing_hold | skyhawk 123ab you can cross 18 | cross runway 18
+crossing_hold | skyhawk 123ab go ahead and cross runway 18 now | cross runway 18
+crossing_hold | skyhawk 123ab cross 18 and continue to 14 | cross runway 18
+crossing_hold | skyhawk 123ab cross runway 18 continue taxi to runway 14 | cross runway 18
+crossing_hold | skyhawk 123ab cross 18 no delay traffic on final | cross runway 18
+crossing_hold | skyhawk 123ab cleared across runway 18 | cross runway 18
+crossing_hold | skyhawk 123ab go across runway 18 | cross runway 18
+crossing_hold | skyhawk 123ab cross 18 traffic is 5 miles out | cross runway 18
+crossing_hold | skyhawk 123ab cross 18 thanks for waiting | cross runway 18
+crossing_hold | skyhawk 123ab hold there traffic landing 18 | continue holding
+taxiing | hold position | hold position
+taxiing | hold | hold position
+taxiing | stop | hold position
+taxiing | stop right there | hold position
+taxiing | hold there | hold position
+taxiing | hold your position please | hold position
+taxiing | stop taxiing | hold position
+taxiing | hold possition | hold position
+taxiing | expedite | taxi without delay
+taxiing | expedite your taxi | taxi without delay
+taxiing | taxi with no delay | taxi without delay
+taxiing | taxi via delta alpha | taxi via D, A
+taxiing | new route via delta and alpha | taxi via D, A
+taxiing | change to runway 32 taxi via alpha | change to runway 32, taxi via A
+held | continue taxi | continue taxiing
+held | continue | continue taxiing
+held | continue taxiing | continue taxiing
+held | resume taxiing | continue taxiing
+held | keep taxiing | continue taxiing
+held | you can continue | continue taxiing
+crossing_hold | cross runway 18 at charlie two | cross runway 18 at C2
+crossing_hold | cross runway 18 at c2 | cross runway 18 at C2
+crossing_hold | cross 18 at c2 | cross runway 18 at C2
+crossing_hold | cross runway 18 | cross runway 18
+crossing_hold | cross runway one eight charlie two | cross runway 18 at C2
+crossing_hold | cleared to cross runway 18 at charlie 2 | cross runway 18 at C2
+crossing_hold | you're cleared to cross runway 18 | cross runway 18
+crossing_hold | you may cross runway 18 at charlie two | cross runway 18 at C2
+crossing_hold | go ahead and cross runway 18 | cross runway 18
+crossing_hold | at charlie two cross runway 18 | cross runway 18 at C2
+crossing_hold | runway 18 cross at charlie two | cross runway 18 at C2
+crossing_hold | crossing runway 18 approved | cross runway 18
+crossing_hold | cross runway 18 at charlie two no delay | cross runway 18 at C2
+crossing_hold | corss runway 18 at charlei two | cross runway 18 at C2
+crossing_hold | cross runway 36 at taxiway charlie 2 without delay | cross runway 36 at C2
+crossing_hold | cross rwy 18 | cross runway 18
+taxiing | american 1522 hold | hold position
+taxiing | american 1522 hold psoition | hold position
+taxiing | american 1522 hold postion | hold position
+taxiing | american 1522 stop immediately | hold position
+taxiing | american 1522 stop now | hold position
+taxiing | american 1522 stop taxi | hold position
+taxiing | american 1522 hold your position | hold position
+taxiing | american 1522 please hold position | hold position
+taxiing | american 1522 hold position until advised | hold position
+taxiing | american 1522 hold position for crossing traffic | hold position
+taxiing | american 1522 expedite | taxi without delay
+taxiing | american 1522 taxi faster | taxi without delay
+taxiing | american 1522 expedite taxi | taxi without delay
+held | american 1522 continue | continue taxiing
+held | american 1522 taxi | continue taxiing
+held | american 1522 resume taxi | continue taxiing
+held | american 1522 continue taxi | continue taxiing
+held | american 1522 you can continue | continue taxiing
+held | american 1522 you may continue taxiing | continue taxiing
+held | american 1522 proceed | continue taxiing
+held | american 1522 cleared to continue | continue taxiing
+crossing_hold | 3ab cross 18 | cross runway 18
+crossing_hold | skyhawk 123ab cross rwy 18 at c2 | cross runway 18 at C2
+crossing_hold | n123ab cross runway one eight at charlie two | cross runway 18 at C2
+crossing_hold | cross runway 18 at charlie 2 | cross runway 18 at C2
+crossing_hold | cross runway18 at c2 | cross runway 18 at C2
+crossing_hold | crss runway 18 | cross runway 18
+crossing_hold | cross runway 18 no delay | cross runway 18
+crossing_hold | cross runway 18 without delay | cross runway 18
+crossing_hold | cross runway 18 right away | cross runway 18
+crossing_hold | cross runway 18 then continue taxi | cross runway 18
+crossing_hold | hold short runway 18 traffic landing | continue holding
+taxiing | hold right there | hold position
+taxiing | hold where you are | hold position
+taxiing | stop there | hold position
+taxiing | stop your taxi | hold position
+taxiing | wait there | hold position
+taxiing | wait | hold position
+taxiing | stay there | hold position
+taxiing | halt | hold position
+taxiing | hold on | hold position
+taxiing | hold for traffic | hold position
+taxiing | hold for the 737 | hold position
+taxiing | stop, traffic ahead | hold position
+taxiing | hold position there's a truck ahead | hold position
+taxiing | american 1522 stop right there, there is a truck right in front of you | hold position
+taxiing | hold position dog on the taxiway | hold position
+taxiing | american 1522 stop, deer on the taxiway | hold position
+taxiing | american 1522 stop now, car right behind you | hold position
+taxiing | american 1522 hold position people on the ramp | hold position
+taxiing | faster please | taxi without delay
+taxiing | speed it up | taxi without delay
+taxiing | hurry up | taxi without delay
+taxiing | taxi faster | taxi without delay
+taxiing | taxi to runway 32 via alpha instead | change to runway 32, taxi via A
+taxiing | change runway to 32 via alpha | change to runway 32, taxi via A
+taxiing | new runway 32 taxi via alpha | change to runway 32, taxi via A
+held | continue your taxi | continue taxiing
+held | resume | continue taxiing
+held | resume your taxi | continue taxiing
+held | carry on | continue taxiing
+held | you can go | continue taxiing
+held | proceed | continue taxiing
+held | keep going | continue taxiing
+held | continue taxiing to runway 14 | continue taxiing
+held | taxi | continue taxiing
+held | ok you can continue taxiing now | continue taxiing
+crossing_hold | cross 18 | cross runway 18
+crossing_hold | cross runway 18 via charlie two | cross runway 18 at C2
+crossing_hold | cross runway 18 on charlie two | cross runway 18 at C2
+crossing_hold | you're clear to cross 18 | cross runway 18
+crossing_hold | cleared to cross 18 at c2 | cross runway 18 at C2
+crossing_hold | runway 18 cleared to cross | cross runway 18
+crossing_hold | cross runway 18 then continue | cross runway 18
+crossing_hold | cross runway 18 continue taxi | cross runway 18
+crossing_hold | cross runway eighteen | cross runway 18
+crossing_hold | cross rwy 18 c2 | cross runway 18 at C2
+crossing_hold | cross rw18 at c2 | cross runway 18 at C2
+crossing_hold | corss 18 | cross runway 18
+crossing_hold | cros runway 18 | cross runway 18
+crossing_hold | crossing runway 18 at charlie two approved | cross runway 18 at C2
+crossing_hold | approved to cross runway 18 | cross runway 18
+crossing_hold | go across runway 18 | cross runway 18
+crossing_hold | cross runway 18 expedite | cross runway 18
+crossing_hold | continue holding short of runway 18 | continue holding
+crossing_hold | stay there | continue holding
+crossing_hold | skyhawk 123 alpha bravo cross 18 at charlie two | cross runway 18 at C2
+
+## Departure
+ready | american 1522 hold short of 14 traffic on final | continue holding
+ready | american 1522 runway 14 line up wait | line up and wait runway 14
+ready | american 1522 you're cleared for takeoff on 14, wind 140 at 9 | cleared for takeoff runway 14
+ready | american 1522 rwy 14 cleard takeof | cleared for takeoff runway 14
+ready | american 1522 takeoff runway 14 now | cleared for takeoff runway 14
+ready | american 1522 cleared for take-off, runway 14, have a nice flight | cleared for takeoff runway 14
+ready | american 1522 wait for landing traffic | continue holding
+ga_ready | skyhawk 3ab make left traffic, cleared for takeoff 14 | cleared for takeoff runway 14, left closed traffic approved
+rolling | american 1522 stop stop stop | cancel takeoff clearance
+ready | american 1522 lineup and wait runway one four | line up and wait runway 14
+ready | american 1522 runway 14, line up & wait, traffic crossing | line up and wait runway 14
+ready | american 1522 wind calm cleared for takeoff runway 14 | cleared for takeoff runway 14
+ready | american 1522 runway 14 takeoff approved | cleared for takeoff runway 14
+ready | american 1522 you're number one, runway 14 cleared for takeoff | cleared for takeoff runway 14
+ready | american 1522 cleared takeoff runway one-four | cleared for takeoff runway 14
+ready | american 1522 hold short traffic on final | continue holding
+lined_up | american 1522 cleared for takeoff runway 14 no delay | cleared for takeoff runway 14
+rolling | american 1522 stop! cancel takeoff clearance! | cancel takeoff clearance
+ready | american 1522 roll onto runway 14 and hold | line up and wait runway 14
+ready | american 1522 you're next, line up and wait runway 14 | line up and wait runway 14
+ready | american 1522 go ahead and take off runway 14 | cleared for takeoff runway 14
+ready | american 1522 you have clearance to take off from runway 14 | cleared for takeoff runway 14
+lined_up | american 1522 hold there | continue holding
+lined_up | american 1522 sorry for the delay, cleared for takeoff runway 14 | cleared for takeoff runway 14
+rolling | american 1522 reject takeoff reject takeoff | cancel takeoff clearance
+ready | american 1522 runway 14 full length line up and wait | line up and wait runway 14
+ready | american 1522 runway 14 cleared for takeoff caution wake turbulence departing 737 | cleared for takeoff runway 14
+ga_ready | skyhawk 123ab make left closed traffic runway 14 cleared for takeoff | cleared for takeoff runway 14, left closed traffic approved
+ready | 1522 cleared t/o rwy14 | cleared for takeoff runway 14
+ready | aal1522 lineup 14 | line up and wait runway 14
+ready | american 1522 you can take off from runway 14 | cleared for takeoff runway 14
+ready | american 1522 you can go, cleared for takeoff runway 14 | cleared for takeoff runway 14
+ready | american 1522 takeoff approved runway 14 | cleared for takeoff runway 14
+ready | american 1522 get on runway 14 and wait | line up and wait runway 14
+ready | american 1522 line up on 14 and wait there | line up and wait runway 14
+ready | american 1522 wait there please | continue holding
+lined_up | american 1522 you're cleared for takeoff, runway 14, have a good trip | cleared for takeoff runway 14
+rolling | american 1522 stop stop abort takeoff | cancel takeoff clearance
+ready | american fifteen twenty two mcallen tower runway one four line up and wait traffic on a five mile final | line up and wait runway 14
+ready | american fifteen twenty two wind one four zero at niner runway one four cleared for takeoff | cleared for takeoff runway 14
+ready | american fifteen twenty two hold short of runway one four traffic a boeing 737 two mile final | continue holding
+lined_up | american fifteen twenty two runway one four cleared for takeoff traffic three mile final | cleared for takeoff runway 14
+ready | aal1522 luaw 14 | line up and wait runway 14
+ready | aal1522 cto 14 | cleared for takeoff runway 14
+ready | aal1522 t/o 14 | cleared for takeoff runway 14
+rolling | aal1522 abort | cancel takeoff clearance
+ready | american 1522 lineup and wiat runway 14 | line up and wait runway 14
+ready | american 1522 cleared fro takeoff runway 14 | cleared for takeoff runway 14
+ready | american 1522 runway 14 claered for tkaeoff | cleared for takeoff runway 14
+ready | american 1522 line up runway 14 | line up and wait runway 14
+ready | american 1522 runway 14 lineup and wait | line up and wait runway 14
+ready | american 1522 line up wait 14 | line up and wait runway 14
+ready | american 1522 line up 14 and hold | line up and wait runway 14
+ready | american 1522 clear for takeoff runway 14 | cleared for takeoff runway 14
+ready | american 1522 cleared to takeoff runway 14 | cleared for takeoff runway 14
+ready | american 1522 cleared to take off from runway 14 | cleared for takeoff runway 14
+ready | american 1522 runway 14 you are cleared for take off | cleared for takeoff runway 14
+ready | american 1522 go for takeoff runway 14 | cleared for takeoff runway 14
+ready | american 1522 you are a go for takeoff runway 14 | cleared for takeoff runway 14
+ready | american 1522 wind 140 at 9 runway 14 cleared for takeoff | cleared for takeoff runway 14
+ready | american 1522 cleared for departure runway 14 | cleared for takeoff runway 14
+ready | american 1522 you have takeoff clearance runway 14 | cleared for takeoff runway 14
+ready | american 1522 runway 14 cleared for takeoff good day | cleared for takeoff runway 14
+ready | american 1522 cleared for takeoff runway 14 have a safe flight | cleared for takeoff runway 14
+ready | line up and wait runway 14 | line up and wait runway 14
+ready | runway 14 line up and wait | line up and wait runway 14
+ready | line up runway 14 | line up and wait runway 14
+ready | line up 14 | line up and wait runway 14
+ready | line up runway 14 and wait | line up and wait runway 14
+ready | 14 line up and wait | line up and wait runway 14
+ready | lineup and wait runway one four | line up and wait runway 14
+ready | line up and weight runway 14 | line up and wait runway 14
+ready | line up and wait runway 14 traffic on five mile final | line up and wait runway 14
+ready | lign up and wait runway 14 | line up and wait runway 14
+ready | cleared for takeoff runway 14 | cleared for takeoff runway 14
+ready | runway 14 cleared for takeoff | cleared for takeoff runway 14
+ready | cleared for take off 14 | cleared for takeoff runway 14
+ready | cleared takeoff 14 | cleared for takeoff runway 14
+ready | clear for takeoff runway 14 | cleared for takeoff runway 14
+ready | clear for take-off runway one four | cleared for takeoff runway 14
+ready | cleared to take off runway 14 | cleared for takeoff runway 14
+ready | cleared to depart runway 14 | cleared for takeoff runway 14
+ready | takeoff approved runway 14 | cleared for takeoff runway 14
+ready | runway 14 you're cleared for takeoff | cleared for takeoff runway 14
+ready | you are cleared for takeoff on runway 14 | cleared for takeoff runway 14
+ready | runway 14 wind 140 at 9 cleared for takeoff | cleared for takeoff runway 14
+ready | wind 140 at 9 runway 14 cleared for takeoff | cleared for takeoff runway 14
+ready | runway 14 wind calm cleared for takeoff | cleared for takeoff runway 14
+ready | cleared for takeoff runway 14 wind one four zero at niner | cleared for takeoff runway 14
+ready | cleared for immediate takeoff runway 14 | cleared for takeoff runway 14
+ready | runway 14 cleared for takeoff no delay | cleared for takeoff runway 14
+ready | runway 14 cleared for takeoff caution wake turbulence departing 737 | cleared for takeoff runway 14
+ready | cleard for takeof runway 14 | cleared for takeoff runway 14
+ready | runway 14, cleared for takeoof | cleared for takeoff runway 14
+ready | clearedfor takeoff runway 14 | cleared for takeoff runway 14
+ready | cleared for takeoff runway won four | cleared for takeoff runway 14
+ga_ready | runway 14 cleared for takeoff left closed traffic approved | cleared for takeoff runway 14, left closed traffic approved
+ga_ready | left closed traffic approved runway 14 cleared for takeoff | cleared for takeoff runway 14, left closed traffic approved
+ga_ready | cleared for takeoff runway 14 make left closed traffic | cleared for takeoff runway 14, left closed traffic approved
+ga_ready | cleared for takeoff runway 14 left closed traffic | cleared for takeoff runway 14, left closed traffic approved
+ga_ready | right closed traffic approved cleared for takeoff runway 14 | cleared for takeoff runway 14, right closed traffic approved
+lined_up | cleared for takeoff runway 14 | cleared for takeoff runway 14
+lined_up | runway 14 cleared for take off | cleared for takeoff runway 14
+lined_up | keep holding | continue holding
+lined_up | continue to hold | continue holding
+rolling | cancel takeoff | cancel takeoff clearance
+rolling | cancel your takeoff clearance | cancel takeoff clearance
+rolling | cancel takeoff clearance traffic on the runway | cancel takeoff clearance
+rolling | takeoff clearance cancelled | cancel takeoff clearance
+rolling | takeoff clearance is canceled | cancel takeoff clearance
+rolling | abort takeoff | cancel takeoff clearance
+rolling | abort the takeoff | cancel takeoff clearance
+rolling | abort abort | cancel takeoff clearance
+rolling | abort | cancel takeoff clearance
+rolling | reject takeoff | cancel takeoff clearance
+rolling | stop cancel takeoff clearance | cancel takeoff clearance
+rolling | stop immediately | cancel takeoff clearance
+airborne | contact departure | contact departure
+airborne | contact departure 126.55 | contact departure
+airborne | contact departure one two six point five five | contact departure
+airborne | switch to departure | contact departure
+airborne | go to departure | contact departure
+airborne | over to departure good day | contact departure
+ready | 1522 luaw 14 | line up and wait runway 14
+ready | 1522 cto 14 | cleared for takeoff runway 14
+ready | american 1522 cleared takeoff 14 | cleared for takeoff runway 14
+ready | american 1522 cleared for take off runway 14 | cleared for takeoff runway 14
+ready | american 1522 cleared for takeoff 14 fly safe | cleared for takeoff runway 14
+ready | american 1522 cleared for tkoff 14 | cleared for takeoff runway 14
+ready | american 1522 runway 14 cleared for take of | cleared for takeoff runway 14
+ready | american 1522 clear for take off runway 14 | cleared for takeoff runway 14
+ready | american 1522 cleaerd for takeoff runway 14 | cleared for takeoff runway 14
+ready | american 1522 wind one four zero at nine runway one four cleared for takeoff | cleared for takeoff runway 14
+ready | american 1522 cleared for takeoff runway 14 winds 140 at 9 | cleared for takeoff runway 14
+ready | american 1522 cleared for immediate takeoff runway 14 | cleared for takeoff runway 14
+ready | american 1522 takeoff runway 14 | cleared for takeoff runway 14
+ready | american 1522 lineup and wait runway 14 | line up and wait runway 14
+ready | american 1522 line up & wait rwy 14 | line up and wait runway 14
+ready | american 1522 hold short traffic on short final | continue holding
+ready | american 1522 hold short of runway 14 traffic on a two mile final | continue holding
+ready | american 1522 continue to hold | continue holding
+ready | american 1522 keep holding | continue holding
+ready | american 1522 wait | continue holding
+lined_up | american 1522 cleared for takeoff runway one four | cleared for takeoff runway 14
+lined_up | american 1522 continue holding traffic crossing the runway | continue holding
+rolling | american 1522 abort | cancel takeoff clearance
+rolling | american 1522 abort abort abort | cancel takeoff clearance
+rolling | american 1522 cancel takeoff clearance traffic on the runway | cancel takeoff clearance
+rolling | american 1522 reject takeoff | cancel takeoff clearance
+rolling | american 1522 stop immediately | cancel takeoff clearance
+ready | lineup and wait 14 | line up and wait runway 14
+ready | line up and wait 14 | line up and wait runway 14
+ready | luaw 14 | line up and wait runway 14
+ready | line up wait 14 | line up and wait runway 14
+ready | line up on runway 14 | line up and wait runway 14
+ready | line up & wait runway 14 | line up and wait runway 14
+ready | line up runway 14 and hold | line up and wait runway 14
+ready | runway 14 lineup | line up and wait runway 14
+ready | takeoff runway 14 | cleared for takeoff runway 14
+ready | take off runway 14 | cleared for takeoff runway 14
+ready | cleared takeoff runway 14 | cleared for takeoff runway 14
+ready | clearred for takeoff runway 14 | cleared for takeoff runway 14
+ready | cleared for takoff runway 14 | cleared for takeoff runway 14
+ready | cleared for tkaeoff runway 14 | cleared for takeoff runway 14
+ready | cleared for t/o runway 14 | cleared for takeoff runway 14
+ready | cleared for takeoff rwy 14 | cleared for takeoff runway 14
+ready | cleared for takeoff rw14 | cleared for takeoff runway 14
+ready | runway 14 cleared takeoff | cleared for takeoff runway 14
+ready | rwy 14 cleared for takeoff | cleared for takeoff runway 14
+ready | runway fourteen cleared for takeoff | cleared for takeoff runway 14
+ready | runway 14 clear for takeoff | cleared for takeoff runway 14
+ready | runway 14 clear takeoff | cleared for takeoff runway 14
+ready | cleared for takeoff 14 | cleared for takeoff runway 14
+ready | cleared for takeoff runway 1 4 | cleared for takeoff runway 14
+ready | cleared for takeoff on 14 | cleared for takeoff runway 14
+ready | cleared for takeoff from runway 14 | cleared for takeoff runway 14
+ready | takeoff cleared runway 14 | cleared for takeoff runway 14
+ready | takeoff runway 14 approved | cleared for takeoff runway 14
+ready | you can take off runway 14 | cleared for takeoff runway 14
+ready | you're clear for takeoff runway 14 | cleared for takeoff runway 14
+ready | go ahead and take off runway 14 | cleared for takeoff runway 14
+ready | depart runway 14 | cleared for takeoff runway 14
+ready | cleared for takeoff runway 14, wind calm | cleared for takeoff runway 14
+ready | cleared for takeoff runway 14 wind 140 at 10 gusts 18 | cleared for takeoff runway 14
+ready | wind 140 at 10 cleared for takeoff runway 14 | cleared for takeoff runway 14
+ready | winds 140 at 10 knots cleared for takeoff runway 14 | cleared for takeoff runway 14
+ready | wind one four zero at one zero runway one four cleared for takeoff | cleared for takeoff runway 14
+ready | cleared for takeoff runway 14 good day | cleared for takeoff runway 14
+ready | cleared for takeoff runway 14 have a good flight | cleared for takeoff runway 14
+ready | cleared for takeoff runway 14 safe flight | cleared for takeoff runway 14
+ready | cleared for takeoff runway 14 traffic 5 mile final | cleared for takeoff runway 14
+ready | cleared for takeoff runway 14 traffic is a skyhawk on a 4 mile final | cleared for takeoff runway 14
+ready | cleared for takeoff runway 14 traffic boeing 737 four mile final | cleared for takeoff runway 14
+ready | american 1522 runway 14 cleared for takeoff | cleared for takeoff runway 14
+ready | hold position | continue holding
+ready | hold short | continue holding
+ready | hold short runway 14 | continue holding
+ready | wait for traffic | continue holding
+ready | hold for landing traffic | continue holding
+ga_ready | cleared for takeoff runway 14 closed traffic approved | cleared for takeoff runway 14, left closed traffic approved
+ga_ready | cleared for takeoff runway 14 left traffic | cleared for takeoff runway 14, left closed traffic approved
+ga_ready | cleared for takeoff runway 14 make left traffic | cleared for takeoff runway 14, left closed traffic approved
+ga_ready | cleared for takeoff runway 14 with left closed traffic | cleared for takeoff runway 14, left closed traffic approved
+ga_ready | cleared for takeoff runway 14 remain in the pattern | cleared for takeoff runway 14, left closed traffic approved
+ga_ready | cleared for takeoff runway 14 stay in the pattern | cleared for takeoff runway 14, left closed traffic approved
+lined_up | hold position | continue holding
+lined_up | stay there | continue holding
+lined_up | wait | continue holding
+rolling | stop | cancel takeoff clearance
+rolling | cancel takeoff clearance | cancel takeoff clearance
+rolling | cancel the takeoff clearance | cancel takeoff clearance
+rolling | cancel takeoff hold position | cancel takeoff clearance
+rolling | stop stop stop | cancel takeoff clearance
+rolling | reject | cancel takeoff clearance
+rolling | discontinue takeoff | cancel takeoff clearance
+rolling | hold position cancel takeoff clearance | cancel takeoff clearance
+rolling | stop your takeoff | cancel takeoff clearance
+
+## Vectors
+airborne | american 1522 contact departure, good luck | contact departure
+airborne | american 1522 turn right heading 270 and climb and maintain 5000 | turn right heading 270, climb and maintain 5000
+airborne | american 1522 go to departure | contact departure
+airborne | american 1522 call departure on 126.55, goodbye | contact departure
+inbound | american 2448 left turn heading 090 | turn left heading 090
+inbound | american 2448 come down to 2000 feet | descend and maintain 2000
+inbound | american 2448 go down to 2000 and slow to 170 | descend and maintain 2000, reduce speed to 170
+inbound | american 2448 descend and maintain 2000 until on the localizer, cleared ils 14 | descend and maintain 2000 until established, cleared ILS runway 14 approach
+inbound | american 2448 you're cleared for the ils approach to runway 14, contact tower | cleared ILS runway 14 approach + contact tower
+inbound | american 2448 fly to fator | direct FATOR
+inbound | american 2448 heading 110 to join the localizer | fly heading 110, intercept the localizer
+inbound | american 2448 your request for the ils is approved | cleared ILS runway 14 approach
+airborne | american 1522 contact departure control | contact departure
+airborne | american 1522 switch to departure frequency | contact departure
+airborne | american 1522 turn left heading one eight zero climb to six thousand | turn left heading 180, climb and maintain 6000
+airborne | american 1522 right turn heading 200 | turn right heading 200
+airborne | american 1522 turn left 180 climb 6000 speed 230 | turn left heading 180, climb and maintain 6000, maintain 230 knots
+airborne | american 1522 climb to 6000 and turn left heading 180 | climb and maintain 6000, turn left heading 180
+airborne | american 1522 maintain 6000 | maintain 6000
+airborne | american 1522 reduce your speed to 210 knots | reduce speed to 210
+inbound | american 2448 cleared ils approach | cleared ILS runway 14 approach
+inbound | american 2448 cleared for ils runway 14 | cleared ILS runway 14 approach
+inbound | american 2448 turn left 110, cleared for the ils 14 approach, maintain 2000 until established | turn left heading 110, cleared ILS runway 14 approach, maintain 2000 until established
+inbound | american 2448 direct to missi, descend 2000 | direct MISSI, descend and maintain 2000
+inbound | american 2448 fly heading 110, intercept localizer | fly heading 110, intercept the localizer
+inbound | american 2448 left heading 110 and descend to 2000 feet | turn left heading 110, descend and maintain 2000
+inbound | american 2448 enter left base runway 14 | enter left base runway 14
+inbound | american 2448 make right base for runway 14 | enter right base runway 14
+inbound | american 2448 contact tower on 118.5 | contact tower
+airborne | american 1522 turn left to 090 and climb to 5000 | turn left heading 090, climb and maintain 5000
+airborne | american 1522 make a left to 090 | turn left heading 090
+airborne | american 1522 stay on runway heading | fly runway heading
+airborne | american 1522 keep climbing to 5000 | climb and maintain 5000
+airborne | american 1522 stop your climb at 5000 | maintain 5000
+airborne | american 1522 level off at 3000 | maintain 3000
+airborne | american 1522 you can go to departure now | contact departure
+airborne | american 1522 bye contact departure | contact departure
+inbound | american 2448 you're cleared for ils 14, contact tower | cleared ILS runway 14 approach + contact tower
+inbound | american 2448 turn left to 110 to intercept the localizer | turn left heading 110, intercept the localizer
+inbound | american 2448 descend, 2000 feet | descend and maintain 2000
+inbound | american 2448 keep your speed at 180 | maintain 180 knots
+inbound | american 2448 resume your normal speed | resume normal speed
+inbound | american 2448 fly directly to fator | direct FATOR
+airborne | american 1522 climb and maintain 5000 contact departure | climb and maintain 5000 + contact departure
+airborne | american 1522 fly heading 180 climb and maintain 5000 | fly heading 180, climb and maintain 5000
+airborne | american 1522 turn right heading 270 vector for traffic | turn right heading 270
+inbound | american 2448 cleared ils runway 14 approach maintain 180 knots | cleared ILS runway 14 approach, maintain 180 knots
+inbound_cleared | american 2448 contact tower 118.5 good day | contact tower
+airborne | 1522 climb 5k | climb and maintain 5000
+airborne | 1522 right 270 | turn right heading 270
+airborne | 1522 rt 270 | turn right heading 270
+inbound | 2448 desc 2000 | descend and maintain 2000
+inbound | 2448 ils 14 cleared | cleared ILS runway 14 approach
+inbound | 2448 180 kts | maintain 180 knots
+airborne | american 1522 please climb to 10000 feet | climb and maintain 10000
+airborne | american 1522 turn left and fly heading 090 | turn left heading 090
+airborne | american 1522 turn right to a heading of 270 please | turn right heading 270
+airborne | american 1522 go back up to 5000 | climb and maintain 5000
+airborne | american 1522 talk to departure now, good night | contact departure
+airborne | american 1522 slow it down to 210 | reduce speed to 210
+airborne | american 1522 speed up to 250 knots | increase speed to 250
+inbound | american 2448 you're cleared to do the ils to runway 14 | cleared ILS runway 14 approach
+inbound | american 2448 please descend to 2000 feet and turn left to 110 | descend and maintain 2000, turn left heading 110
+inbound | american 2448 start your descent to 2000 | descend and maintain 2000
+inbound | american 2448 go down to 2000 and slow down to 180 | descend and maintain 2000, reduce speed to 180
+inbound | american 2448 head direct to fator | direct FATOR
+inbound | american 2448 head to fator | direct FATOR
+airborne | american fifteen twenty two contact mcallen departure one two six point five five | contact departure
+airborne | american fifteen twenty two turn left heading zero niner zero climb and maintain one zero thousand | turn left heading 090, climb and maintain 10000
+inbound | american twenty four forty eight mcallen approach radar contact one five miles northwest of mcallen descend and maintain two thousand | descend and maintain 2000
+inbound | american twenty four forty eight four miles from missi turn left heading one one zero maintain two thousand until established on the localizer cleared ils runway one four approach | turn left heading 110, maintain 2000 until established, cleared ILS runway 14 approach
+inbound | american twenty four forty eight fly heading one one zero vector to final approach course | fly heading 110
+inbound | american twenty four forty eight reduce speed to one eight zero then descend and maintain two thousand | reduce speed to 180, descend and maintain 2000
+inbound | american twenty four forty eight proceed direct fator cleared ils runway one four approach | direct FATOR, cleared ILS runway 14 approach
+airborne | aal1522 tl 090 | turn left heading 090
+airborne | aal1522 left 090 climb 5000 | turn left heading 090, climb and maintain 5000
+airborne | aal1522 hdg 270 | fly heading 270
+airborne | aal1522 dep 126.55 | contact departure
+inbound | aal2448 dct fator | direct FATOR
+inbound | aal2448 dct fator descend 2000 180kts | direct FATOR, descend and maintain 2000, maintain 180 knots
+inbound | aal2448 cleared ils 14 | cleared ILS runway 14 approach
+airborne | american 1522 trun left headign 090 | turn left heading 090
+airborne | american 1522 clim to 5000 | climb and maintain 5000
+airborne | american 1522 conatct departrue | contact departure
+inbound | american 2448 decend to 2000 | descend and maintain 2000
+inbound | american 2448 decsend and mantain 2000 | descend and maintain 2000
+inbound | american 2448 claered ils runway 14 aproach | cleared ILS runway 14 approach
+inbound | american 2448 itnercept the localiser | intercept the localizer
+airborne | american 1522 climb to 5000 | climb and maintain 5000
+airborne | american 1522 climb up to 5 thousand | climb and maintain 5000
+airborne | american 1522 go up to 5000 | climb and maintain 5000
+airborne | american 1522 climb and maintain five thousand feet | climb and maintain 5000
+airborne | american 1522 turn left to heading 090 | turn left heading 090
+airborne | american 1522 left turn 090 | turn left heading 090
+airborne | american 1522 left heading 090 | turn left heading 090
+airborne | american 1522 turn left heading 090 and climb 5000 | turn left heading 090, climb and maintain 5000
+airborne | american 1522 contact departure on 126.55 good day | contact departure
+airborne | american 1522 switch to departure | contact departure
+airborne | american 1522 frequency change approved so long | frequency change approved
+airborne | american 1522 speed 210 | maintain 210 knots
+airborne | american 1522 maintain 210 knots | maintain 210 knots
+airborne | american 1522 make a right turn to 270 | turn right heading 270
+airborne | american 1522 turn to the right heading 270 | turn right heading 270
+airborne | american 1522 right to 270 | turn right heading 270
+airborne | american 1522 come right heading 270 | turn right heading 270
+inbound | american 2448 descend to 2000 turn left 110 cleared ils 14 | descend and maintain 2000, turn left heading 110, cleared ILS runway 14 approach
+inbound | american 2448 cleared for the ils approach runway 14 | cleared ILS runway 14 approach
+inbound | american 2448 cleared approach 14 | cleared ILS runway 14 approach
+inbound | american 2448 you're cleared for the approach to runway 14 | cleared ILS runway 14 approach
+inbound | american 2448 cleared ils approach runway 14 contact tower 118.5 | cleared ILS runway 14 approach + contact tower
+inbound | american 2448 turn left heading 110 maintain 2000 until established cleared ils runway 14 approach | turn left heading 110, maintain 2000 until established, cleared ILS runway 14 approach
+inbound | american 2448 5 miles from fator turn left heading 110 maintain 2000 until established on the localizer cleared ils runway 14 approach | turn left heading 110, maintain 2000 until established, cleared ILS runway 14 approach
+inbound | american 2448 join the localizer | intercept the localizer
+inbound | american 2448 intercept the localizer runway 14 | intercept the localizer
+inbound | american 2448 come down to 2000 | descend and maintain 2000
+inbound | american 2448 drop down to 2000 | descend and maintain 2000
+inbound | american 2448 slow to 180 | reduce speed to 180
+inbound | american 2448 slow down to 180 knots | reduce speed to 180
+inbound | american 2448 reduce speed 170 | reduce speed to 170
+inbound | american 2448 reduce your speed to 170 knots and descend to 2000 | reduce speed to 170, descend and maintain 2000
+inbound | american 2448 vectors ils runway 14 turn right 090 | turn right heading 090
+inbound | american 2448 turn right 090 vectors for the ils | turn right heading 090
+airborne | turn left heading 180 | turn left heading 180
+airborne | turn left to heading 180 | turn left heading 180
+airborne | left heading 180 | turn left heading 180
+airborne | left turn heading 180 | turn left heading 180
+airborne | turn left 180 | turn left heading 180
+airborne | turn left to 090 | turn left heading 090
+airborne | turn right heading one one zero | turn right heading 110
+airborne | turn right to one one zero | turn right heading 110
+airborne | come right heading 110 | turn right heading 110
+airborne | heading 180 | fly heading 180
+airborne | fly heading 180 | fly heading 180
+airborne | fly a heading of 180 | fly heading 180
+airborne | turn heading 270 | fly heading 270
+airborne | turn to heading 270 | fly heading 270
+airborne | fly heading 90 | fly heading 090
+airborne | heading 180 left turn | turn left heading 180
+airborne | trun left heading 180 | turn left heading 180
+airborne | turn lfet haeding 180 | turn left heading 180
+airborne | turn left hdg 180 | turn left heading 180
+airborne | turn left heading 180 degrees | turn left heading 180
+airborne | fly runway heading | fly runway heading
+airborne | maintain runway heading | fly runway heading
+airborne | runway heading | fly runway heading
+airborne | climb and maintain 3000 | climb and maintain 3000
+airborne | climb and maintain three thousand | climb and maintain 3000
+airborne | climb maintain 3000 | climb and maintain 3000
+airborne | climb to 3000 | climb and maintain 3000
+airborne | climb 3000 | climb and maintain 3000
+airborne | climb to three thousand feet | climb and maintain 3000
+airborne | go up to 3000 | climb and maintain 3000
+airborne | climb up to 3000 and maintain | climb and maintain 3000
+airborne | turn left heading 180 climb and maintain 3000 | turn left heading 180, climb and maintain 3000
+airborne | climb and maintain 3000 turn left heading 180 | climb and maintain 3000, turn left heading 180
+airborne | left 180 climb 3000 | turn left heading 180, climb and maintain 3000
+airborne | turn left heading 180 and climb to 3000 | turn left heading 180, climb and maintain 3000
+airborne | turn left heading 180 then climb and maintain 3000 please | turn left heading 180, climb and maintain 3000
+airborne | resume own nav | resume own navigation
+airborne | own navigation | resume own navigation
+airborne | change frequency approved | frequency change approved
+airborne | frequency change is approved good day | frequency change approved
+ga_airborne | enter left downwind runway 14 | enter left downwind runway 14
+ga_airborne | join left downwind for runway 14 | enter left downwind runway 14
+ga_airborne | make left downwind 14 | enter left downwind runway 14
+ga_airborne | enter the left downwind | enter left downwind runway 14
+ga_airborne | enter left base runway 14 | enter left base runway 14
+ga_airborne | join left base 14 | enter left base runway 14
+ga_airborne | make straight in runway 14 | make straight in runway 14
+ga_airborne | straight in runway 14 approved | make straight in runway 14
+ga_airborne | straight in approved runway 14 | make straight in runway 14
+inbound | descend and maintain 2000 | descend and maintain 2000
+inbound | descend and maintain two thousand | descend and maintain 2000
+inbound | descend to 2000 | descend and maintain 2000
+inbound | descend 2000 | descend and maintain 2000
+inbound | descend maintain 2,000 | descend and maintain 2000
+inbound | go down to 2000 | descend and maintain 2000
+inbound | down to 2000 | descend and maintain 2000
+inbound | come down to 2500 | descend and maintain 2500
+inbound | drop down to 2000 feet | descend and maintain 2000
+inbound | desend and maintain 2000 | descend and maintain 2000
+inbound | decend and mantain 2000 | descend and maintain 2000
+inbound | maintain 4000 | maintain 4000
+inbound | stay at 4000 | maintain 4000
+inbound | turn right heading 110 descend and maintain 2000 | turn right heading 110, descend and maintain 2000
+inbound | right to 110 down to 2000 | turn right heading 110, descend and maintain 2000
+inbound | come right to one one zero, down to two thousand | turn right heading 110, descend and maintain 2000
+inbound | reduce speed to 180 | reduce speed to 180
+inbound | slow to 180 | reduce speed to 180
+inbound | slow down to 180 knots | reduce speed to 180
+inbound | reduce to 180 knots | reduce speed to 180
+inbound | reduce speed 180 | reduce speed to 180
+inbound | speed 180 | maintain 180 knots
+inbound | maintain 180 knots | maintain 180 knots
+inbound | increase speed to 210 | increase speed to 210
+inbound | speed up to 210 | increase speed to 210
+inbound | increase to 210 knots | increase speed to 210
+inbound | resume normal speed | resume normal speed
+inbound | normal speed | resume normal speed
+inbound | cleared ils runway 14 approach | cleared ILS runway 14 approach
+inbound | cleared ils runway 14 | cleared ILS runway 14 approach
+inbound | cleared ils 14 | cleared ILS runway 14 approach
+inbound | cleared for the ils runway 14 approach | cleared ILS runway 14 approach
+inbound | cleared for ils approach runway 14 | cleared ILS runway 14 approach
+inbound | cleared for the approach runway 14 | cleared ILS runway 14 approach
+inbound | cleared approach runway 14 | cleared ILS runway 14 approach
+inbound | you're cleared for the ils | cleared ILS runway 14 approach
+inbound | runway 14 cleared ils approach | cleared ILS runway 14 approach
+inbound | ils runway 14 approved | cleared ILS runway 14 approach
+inbound | clear ils one four aproach | cleared ILS runway 14 approach
+inbound | cleared i l s runway 14 approach | cleared ILS runway 14 approach
+inbound | turn left heading 165 maintain 2000 until established cleared ils runway 14 approach | turn left heading 165, maintain 2000 until established, cleared ILS runway 14 approach
+inbound | turn left heading 165 maintain 2000 til established on the localizer cleared ils runway 14 approach reduce speed to 170 | turn left heading 165, maintain 2000 until established, cleared ILS runway 14 approach, reduce speed to 170
+inbound | left 165 maintain 2000 until established cleared ils 14 | turn left heading 165, maintain 2000 until established, cleared ILS runway 14 approach
+inbound | intercept the localizer | intercept the localizer
+inbound | intercept localizer runway 14 | intercept the localizer
+inbound | join the localizer | intercept the localizer
+inbound | join the runway 14 localizer | intercept the localizer
+inbound | join the localiser | intercept the localizer
+inbound | direct fator | direct FATOR
+inbound | proceed direct fator | direct FATOR
+inbound | go direct to fator | direct FATOR
+inbound | fly direct fator | direct FATOR
+inbound | cleared direct missi | direct MISSI
+inbound | proceed to lobic | direct LOBIC
+inbound_cleared | cancel approach clearance | cancel approach clearance
+inbound_cleared | cancel approach | cancel approach clearance
+inbound_cleared | approach clearance cancelled | cancel approach clearance
+inbound | execute missed approach | execute missed approach
+inbound | go missed | execute missed approach
+inbound | fly the missed approach | execute missed approach
+inbound | contact tower | contact tower
+inbound | contact tower 118.5 | contact tower
+inbound | contact mcallen tower on one one eight point five | contact tower
+inbound | switch to tower | contact tower
+inbound | over to tower | contact tower
+inbound | go to tower | contact tower
+inbound | call the tower | contact tower
+inbound | contcat tower | contact tower
+inbound | enter left base | enter left base runway 14
+inbound | make left base runway 14 | enter left base runway 14
+inbound | turn left base | enter left base runway 14
+inbound | fly a left base for runway 14 | enter left base runway 14
+inbound | make straight in runway 14 | make straight in runway 14
+inbound | fly straight in | make straight in runway 14
+inbound | cleared straight in runway 14 | make straight in runway 14
+airborne | american 1522 contact departure 126.55 | contact departure
+airborne | american 1522 over to departure | contact departure
+airborne | american 1522 switch to departure good day | contact departure
+airborne | american 1522 turn left 180 | turn left heading 180
+airborne | american 1522 left heading one eight zero | turn left heading 180
+airborne | american 1522 turn right heading 090 climb 5000 | turn right heading 090, climb and maintain 5000
+airborne | american 1522 turn right hdg 090 climb and maintain 5000 contact departure | turn right heading 090, climb and maintain 5000 + contact departure
+airborne | american 1522 climb and maintain five thousand | climb and maintain 5000
+airborne | american 1522 climb 5000 | climb and maintain 5000
+airborne | american 1522 climb to 5,000 | climb and maintain 5000
+airborne | american 1522 fly heading 90 | fly heading 090
+inbound | 2448 cleared ils 14 | cleared ILS runway 14 approach
+inbound | american 2448 cleared ils one four approach | cleared ILS runway 14 approach
+inbound | american 2448 cleard for the ILS 14 approch | cleared ILS runway 14 approach
+inbound | american 2448 turn right heading 110 maintain 2000 until established cleared ils runway 14 approach | turn right heading 110, maintain 2000 until established, cleared ILS runway 14 approach
+inbound | american 2448 descend 2000 turn right 110 speed 180 | descend and maintain 2000, turn right heading 110, maintain 180 knots
+inbound | american 2448 descend to 2000 and slow to 180 | descend and maintain 2000, reduce speed to 180
+inbound | american 2448 heading 110 descend 2000 | fly heading 110, descend and maintain 2000
+inbound | american 2448 decend and maintain 2000 | descend and maintain 2000
+inbound | american 2448 descend and maintane 2000 | descend and maintain 2000
+inbound | american 2448 direct fator | direct FATOR
+inbound | american 2448 procede direct to missi | direct MISSI
+inbound | american 2448 contact tower one one eight point five | contact tower
+inbound | american 2448 over to tower good day | contact tower
+inbound | american 2448 make left base runway 14 | enter left base runway 14
+inbound | american 2448 enter right base 14 | enter right base runway 14
+airborne | contact departure good day | contact departure
+airborne | contact departure on 126.55 | contact departure
+airborne | contact dep | contact departure
+airborne | switch departure | contact departure
+airborne | call departure | contact departure
+airborne | departure 126.55 | contact departure
+airborne | frequency change approved | frequency change approved
+airborne | contact approach | contact approach
+airborne | go to approach | contact approach
+airborne | left turn 180 | turn left heading 180
+airborne | left turn to 180 | turn left heading 180
+airborne | turn left heading one eight zero | turn left heading 180
+airborne | turn left heading one eighty | turn left heading 180
+airborne | turn left to one eight zero | turn left heading 180
+airborne | turn left hdg one eight zero | turn left heading 180
+airborne | left to 180 | turn left heading 180
+airborne | come left heading 180 | turn left heading 180
+airborne | come left 180 | turn left heading 180
+airborne | make a left turn heading 180 | turn left heading 180
+airborne | make left turn to heading 180 | turn left heading 180
+airborne | turn to the left heading 180 | turn left heading 180
+airborne | turn left, heading of 180 | turn left heading 180
+airborne | turn left onto heading 180 | turn left heading 180
+airborne | turn left and fly heading 180 | turn left heading 180
+airborne | heading one eight zero | fly heading 180
+airborne | fly heading one eight zero degrees | fly heading 180
+airborne | steer 180 | fly heading 180
+airborne | turn heading 180 | fly heading 180
+airborne | change heading to 180 | fly heading 180
+airborne | new heading 180 | fly heading 180
+airborne | heading 180 climb 3000 | fly heading 180, climb and maintain 3000
+airborne | climb 3000 heading 180 | climb and maintain 3000, fly heading 180
+airborne | climb to 3 thousand | climb and maintain 3000
+airborne | climb to 3,000 ft | climb and maintain 3000
+airborne | climb and maintain 3k | climb and maintain 3000
+airborne | climb and maintain three thousand five hundred | climb and maintain 3500
+airborne | climb to 3500 | climb and maintain 3500
+airborne | climb up to 3000 | climb and maintain 3000
+airborne | up to 3000 | climb and maintain 3000
+airborne | go to 3000 | maintain 3000
+airborne | altitude 3000 | maintain 3000
+airborne | maintain 3000 | maintain 3000
+airborne | maintain three thousand | maintain 3000
+airborne | climb maintain three thousand feet | climb and maintain 3000
+airborne | climb & maintain 3000 | climb and maintain 3000
+airborne | climb n maintain 3000 | climb and maintain 3000
+airborne | clmib and maintain 3000 | climb and maintain 3000
+airborne | climb and maintian 3000 | climb and maintain 3000
+airborne | climb and matain 3000 | climb and maintain 3000
+airborne | turn left heading 180, climb and maintain 3000, contact departure | turn left heading 180, climb and maintain 3000 + contact departure
+airborne | turn right 090 and climb 3000 | turn right heading 090, climb and maintain 3000
+airborne | fly runway hdg climb 3000 | fly runway heading, climb and maintain 3000
+airborne | fly runway heading climb and maintain 3000 | fly runway heading, climb and maintain 3000
+airborne | runway heading climb 3000 | fly runway heading, climb and maintain 3000
+airborne | speed 200 | maintain 200 knots
+airborne | reduce speed 200 | reduce speed to 200
+airborne | slow to 200 knots | reduce speed to 200
+inbound | descend to two thousand | descend and maintain 2000
+inbound | descend and maintain two thousand five hundred | descend and maintain 2500
+inbound | descend 2500 | descend and maintain 2500
+inbound | down to 2500 | descend and maintain 2500
+inbound | drop to 2500 | descend and maintain 2500
+inbound | go down to 2500 | descend and maintain 2500
+inbound | lower to 2500 | descend and maintain 2500
+inbound | descent to 2500 | descend and maintain 2500
+inbound | descend and maintain 2,500 ft | descend and maintain 2500
+inbound | descend to 2000 feet and maintain | descend and maintain 2000
+inbound | descend now to 2000 | descend and maintain 2000
+inbound | expedite descent to 2000 | descend and maintain 2000
+inbound | descend and maintain 2000 turn left heading 090 | descend and maintain 2000, turn left heading 090
+inbound | descend and maintain 2000, reduce speed to 180 | descend and maintain 2000, reduce speed to 180
+inbound | descend 2000 speed 180 | descend and maintain 2000, maintain 180 knots
+inbound | slow down to 180 | reduce speed to 180
+inbound | slow to one eighty | reduce speed to 180
+inbound | slow to 180 kts | reduce speed to 180
+inbound | reduce to 180 | reduce speed to 180
+inbound | reduce your speed to 180 knots | reduce speed to 180
+inbound | reduce airspeed to 180 | reduce speed to 180
+inbound | decrease speed to 180 | reduce speed to 180
+inbound | set speed 180 | maintain 180 knots
+inbound | keep speed 180 | maintain 180 knots
+inbound | maintain 180kts | maintain 180 knots
+inbound | maintain speed 180 | maintain 180 knots
+inbound | speed 180 knots | maintain 180 knots
+inbound | 180 knots | maintain 180 knots
+inbound | speed one eight zero | maintain 180 knots
+inbound | speed up to 220 | increase speed to 220
+inbound | turn right heading 110 intercept the localizer | turn right heading 110, intercept the localizer
+inbound | turn right heading 110 join the localizer runway 14 | turn right heading 110, intercept the localizer
+inbound | turn right heading 110 cleared ils runway 14 | turn right heading 110, cleared ILS runway 14 approach
+inbound | fly heading 110 until established cleared ils runway 14 approach | fly heading 110, cleared ILS runway 14 approach
+inbound | intercept localizer | intercept the localizer
+inbound | intercept the runway 14 localizer | intercept the localizer
+inbound | capture the localizer | intercept the localizer
+inbound | get on the localizer | intercept the localizer
+inbound | intercept the ils | intercept the localizer
+inbound | join the ils | intercept the localizer
+inbound | cleared ils | cleared ILS runway 14 approach
+inbound | cleared the ils | cleared ILS runway 14 approach
+inbound | cleared ils approach | cleared ILS runway 14 approach
+inbound | cleared for ils | cleared ILS runway 14 approach
+inbound | cleared for ils 14 | cleared ILS runway 14 approach
+inbound | cleared for ils runway 14 approach | cleared ILS runway 14 approach
+inbound | cleared for approach | cleared ILS runway 14 approach
+inbound | cleared for the approach | cleared ILS runway 14 approach
+inbound | cleared approach | cleared ILS runway 14 approach
+inbound | ils approach approved | cleared ILS runway 14 approach
+inbound | ils 14 approved | cleared ILS runway 14 approach
+inbound | you are cleared for the ils approach to runway 14 | cleared ILS runway 14 approach
+inbound | cleared to intercept the localizer | intercept the localizer
+inbound | clear for ils 14 | cleared ILS runway 14 approach
+inbound | cleared ils14 | cleared ILS runway 14 approach
+inbound | cleared ILS RWY 14 | cleared ILS runway 14 approach
+inbound | cleard ils runway 14 aproach | cleared ILS runway 14 approach
+inbound | clearde ils runway 14 approach | cleared ILS runway 14 approach
+inbound | cleared isl runway 14 approach | cleared ILS runway 14 approach
+inbound | cleared ils apporach runway 14 | cleared ILS runway 14 approach
+inbound | fly direct to fator | direct FATOR
+inbound | direct to fator | direct FATOR
+inbound | go to fator | direct FATOR
+inbound | proceed direct to fator | direct FATOR
+inbound | cleared direct fator | direct FATOR
+inbound | fly to missi | direct MISSI
+inbound | contact tower at 118.5 | contact tower
+inbound | contact tower on 118.5 good day | contact tower
+inbound | contact mcallen tower | contact tower
+inbound | tower on 118.5 | contact tower
+inbound | switch tower | contact tower
+inbound | switch over to tower | contact tower
+inbound | change to tower | contact tower
+inbound | tower now | contact tower
+inbound | talk to tower | contact tower
+inbound | left base 14 | enter left base runway 14
+inbound | right base runway 14 | enter right base runway 14
+inbound | enter the left base for runway 14 | enter left base runway 14
+inbound | make left base | enter left base runway 14
+inbound | turn left base runway 14 | enter left base runway 14
+inbound | proceed left base | enter left base runway 14
+inbound | straight in 14 | make straight in runway 14
+inbound | make straight-in runway 14 | make straight in runway 14
+inbound | cleared straight in approach runway 14 | make straight in runway 14
+
+## Pattern and landing
+final | american 2448 runway 14 cleared to land, report clear of the runway | cleared to land runway 14
+final | american 2448 cleared to land 14, call me when clear of the runway | cleared to land runway 14
+pattern | skyhawk 3ab this time make it a full stop | make this a full stop
+final | american 2448 clear land 14 | cleared to land runway 14
+final | american 2448 abort landing, go around | go around
+final | american 2448 pull up, go around, climb to 3000 | go around, climb and maintain 3000
+final | american 2448 landing clearance cancelled go around | go around
+pattern | skyhawk 3ab turn left base now | turn left base
+pattern | skyhawk 3ab you're number 2, follow the 737 on final | number two, follow the 737 on final
+pattern | skyhawk 3ab cleared for a touch and go on 14 | runway 14, cleared touch and go
+pattern | skyhawk 3ab full stop this time | make this a full stop
+final | american 2448 wind 140 at 10, runway 14, cleared to land | cleared to land runway 14
+final | american 2448 runway 14 landing approved | cleared to land runway 14
+final | american 2448 cleared for landing runway 14 | cleared to land runway 14
+final | american 2448 go around go around | go around
+final | american 2448 go around climb to 3000 | go around, climb and maintain 3000
+final | american 2448 go around turn left heading 090 | go around, turn left heading 090
+final | american 2448 continue for runway 14 | continue
+pattern | skyhawk 123ab turn left base runway 14 | turn left base
+pattern | skyhawk 123ab extend downwind for traffic | extend downwind
+pattern | skyhawk 123ab cleared touch and go runway 14 | runway 14, cleared touch and go
+pattern | skyhawk 123ab runway 14 cleared for the option | runway 14, cleared for the option
+pattern | skyhawk 123ab make a full stop | make this a full stop
+pattern | skyhawk 123ab number 2 behind the american on final | number two, follow the american on final
+pattern_base | skyhawk 123ab cleared to land runway 14 full stop | make this a full stop + cleared to land runway 14
+final | american 2448 cleared to land on runway 14, traffic will depart before you | cleared to land runway 14
+final | american 2448 runway is clear, cleared to land runway 14 | cleared to land runway 14
+final | american 2448 you may land runway 14 | cleared to land runway 14
+final | american 2448 abort your landing, go around | go around
+final | american 2448 go around, i repeat go around | go around
+final | american 2448 cancel landing, go around | go around
+pattern | skyhawk 123ab turn your base now | turn base
+pattern | skyhawk 123ab you're number two behind the 737 | number two, follow the 737
+pattern | skyhawk 123ab this will be a full stop | make this a full stop
+final | american 2448 runway 14 cleared to land number one | cleared to land runway 14
+final | american 2448 go around fly runway heading climb and maintain 2000 | go around, fly runway heading, climb and maintain 2000
+final_cleared | american 2448 cancel landing clearance continue | cancel landing clearance
+pattern | skyhawk 123ab extend downwind i will call your base | extend downwind
+final | 2448 clrd to land 14 | cleared to land runway 14
+final | 2448 cleard land rwy 14 | cleared to land runway 14
+final | 2448 goaround | go around
+pattern | 3ab extend | extend downwind
+pattern | 3ab t&g 14 approved | runway 14, cleared touch and go
+final | american 2448 you can land on runway 14 | cleared to land runway 14
+final | american 2448 landing approved runway 14 | cleared to land runway 14
+final | american 2448 you're good to land runway 14 | cleared to land runway 14
+final | american 2448 don't land go around | go around
+final | american 2448 go around there's an aircraft on the runway | go around
+final | american 2448 go around now | go around
+final | american 2448 keep going you're number one | continue, number one
+pattern | skyhawk 123ab you can turn base now | turn base
+pattern | skyhawk 123ab fly a little further, i'll call your base | extend downwind
+pattern | skyhawk 123ab keep going on downwind, i'll call your base | extend downwind
+final | american twenty four forty eight mcallen tower runway one four cleared to land wind one four zero at one zero | cleared to land runway 14
+final | american twenty four forty eight number two following a skyhawk on two mile final runway one four cleared to land | cleared to land runway 14
+pattern | skyhawk three alpha bravo number two follow the boeing 737 on two mile final | number two, follow the boeing 737 on 2 miles final
+pattern | skyhawk three alpha bravo turn left base runway one four cleared to land | turn left base + cleared to land runway 14
+final | aal2448 land 14 | cleared to land runway 14
+final | aal2448 ctl 14 | cleared to land runway 14
+final | aal2448 ga | go around
+pattern | 3ab base | turn base
+pattern | 3ab turn base ctl 14 | turn base + cleared to land runway 14
+final | american 2448 cleared to lnad runway 14 | cleared to land runway 14
+final | american 2448 cleraed to alnd rnway 14 | cleared to land runway 14
+final | american 2448 go aroudn | go around
+pattern | skyhawk 123ab tunr base | turn base
+pattern | skyhawk 123ab extedn downwind | extend downwind
+final | american 2448 cleared to land 14 | cleared to land runway 14
+final | american 2448 runway 14 clear to land wind calm | cleared to land runway 14
+final | american 2448 land on runway 14 | cleared to land runway 14
+final | american 2448 go around traffic on the runway | go around
+final | american 2448 go around fly runway heading climb 3000 | go around, fly runway heading, climb and maintain 3000
+final | american 2448 number 2 cleared to land runway 14 traffic ahead is a 737 on short final | cleared to land runway 14
+final | american 2448 continue approach | continue
+final | american 2448 you're cleared to land on 14 | cleared to land runway 14
+final | american 2448 clear to land on runway one four | cleared to land runway 14
+pattern | skyhawk 123ab turn left base | turn left base
+pattern | skyhawk 123ab turn base now | turn base
+pattern | skyhawk 123ab extend your downwind i'll call your base | extend downwind
+pattern | skyhawk 123ab number 2 follow the 737 on final | number two, follow the 737 on final
+pattern | skyhawk 123ab cleared for the option runway 14 | runway 14, cleared for the option
+pattern | skyhawk 123ab cleared touch and go 14 | runway 14, cleared touch and go
+pattern | skyhawk 123ab full stop | make this a full stop
+pattern | skyhawk 123ab make it a full stop | make this a full stop
+pattern | skyhawk 123ab make this one a full stop please | make this a full stop
+pattern | skyhawk 123ab short approach approved | make short approach
+pattern | skyhawk 123ab go ahead and turn base runway 14 cleared to land | turn base + cleared to land runway 14
+pattern | extend downwind | extend downwind
+pattern | extend your downwind | extend downwind
+pattern | continue downwind | extend downwind
+pattern | extend the downwind i'll call your base | extend downwind
+pattern | extend dowwind | extend downwind
+pattern | turn base | turn base
+pattern | turn base now | turn base
+pattern | turn your base | turn base
+pattern | base turn approved | turn base
+pattern | turn left base | turn left base
+pattern | make a short approach | make short approach
+pattern | short approach approved | make short approach
+pattern | short approach | make short approach
+pattern | number two follow the 737 | number two, follow the 737
+pattern | you're number 2 | number two
+pattern | cleared touch and go runway 14 | runway 14, cleared touch and go
+pattern | runway 14 cleared touch and go | runway 14, cleared touch and go
+pattern | cleared for touch and go runway 14 | runway 14, cleared touch and go
+pattern | cleared for a touch n go runway 14 | runway 14, cleared touch and go
+pattern | runway 14 touch and go approved | runway 14, cleared touch and go
+pattern | cleared for the option runway 14 | runway 14, cleared for the option
+pattern | runway 14 cleared option | runway 14, cleared for the option
+pattern | full stop | make this a full stop
+pattern | make it a full stop | make this a full stop
+pattern | make this one a full stop please | make this a full stop
+final | cleared to land runway 14 | cleared to land runway 14
+final | runway 14 cleared to land | cleared to land runway 14
+final | clear to land runway 14 | cleared to land runway 14
+final | cleared to land 14 | cleared to land runway 14
+final | 14 cleared to land | cleared to land runway 14
+final | cleared land runway 14 | cleared to land runway 14
+final | cleared for landing runway 14 | cleared to land runway 14
+final | landing approved runway 14 | cleared to land runway 14
+final | you're clear to land on runway one four | cleared to land runway 14
+final | you may land runway 14 | cleared to land runway 14
+final | runway 14 you are cleared to land | cleared to land runway 14
+final | runway 14 wind 140 at 9 cleared to land | cleared to land runway 14
+final | runway 14 cleared to land wind 140 at 9 | cleared to land runway 14
+final | number two runway 14 cleared to land | cleared to land runway 14
+final | cleared to land runway 14 number two following a skyhawk on two mile final | cleared to land runway 14
+final | runway 14 cleared to land traffic will depart prior to your arrival | cleared to land runway 14
+final | clered to lnad runway 14 | cleared to land runway 14
+final | runway 14 claered to land | cleared to land runway 14
+final | cleared to land rwy14 | cleared to land runway 14
+final | cleared two land runway one four | cleared to land runway 14
+final | go around | go around
+final | go-around | go around
+final | goaround | go around
+final | go round | go around
+final | go around now | go around
+final | go around go around | go around
+final | go around traffic on the runway | go around
+final | go arround | go around
+final | execute a go around | go around
+final | abort landing | go around
+final | break off the approach | go around
+final | execute missed approach | go around
+final | go around climb and maintain 2000 | go around, climb and maintain 2000
+final | go around fly runway heading climb and maintain 2000 | go around, fly runway heading, climb and maintain 2000
+final | continue | continue
+final | continue approach | continue
+final_cleared | cancel landing clearance | cancel landing clearance
+final_cleared | cancel your landing clearance | cancel landing clearance
+final_cleared | landing clearance cancelled | cancel landing clearance
+final | 2448 ctl 14 | cleared to land runway 14
+final | 2448 cleared land 14 | cleared to land runway 14
+final | american 2448 land runway 14 | cleared to land runway 14
+final | american 2448 clear to land runway 14 | cleared to land runway 14
+final | american 2448 runway 14 cleared land | cleared to land runway 14
+final | american 2448 cleared to land one four | cleared to land runway 14
+final | american 2448 cleared to lan runway 14 | cleared to land runway 14
+final | american 2448 celared to land runway 14 | cleared to land runway 14
+final | american 2448 cleared to land runway 14 wind one four zero at nine gusting one eight | cleared to land runway 14
+final | american 2448 you're number one cleared to land runway 14 | cleared to land runway 14
+final | american 2448 cleared to land runway 14 traffic will depart ahead of you | cleared to land runway 14
+final | american 2448 continue approach traffic on the runway | continue
+final | american 2448 goaround | go around
+final | american 2448 go aroud | go around
+final | american 2448 go arund traffic on the runway | go around
+final | american 2448 go around fly runway heading climb 2000 | go around, fly runway heading, climb and maintain 2000
+final | american 2448 cancel landing go around | go around
+pattern | skyhawk 3ab turn base | turn base
+pattern | skyhawk 3ab turn your base | turn base
+pattern | skyhawk 3ab cleared touch and go runway 14 | runway 14, cleared touch and go
+pattern | skyhawk 3ab clear touch n go 14 | runway 14, cleared touch and go
+pattern | skyhawk 3ab cleared for the option runway 14 | runway 14, cleared for the option
+pattern | skyhawk 3ab extend your downwind | extend downwind
+pattern | skyhawk 3ab number two follow the 737 on two mile final | number two, follow the 737 on 2 miles final
+pattern | skyhawk 3ab make this one a full stop | make this a full stop
+pattern_base | skyhawk 3ab cleared to land runway 14 | cleared to land runway 14
+pattern | cleared for touch and go | cleared touch and go
+pattern | cleared touch and go 14 | runway 14, cleared touch and go
+pattern | touch and go approved runway 14 | runway 14, cleared touch and go
+pattern | cleared touch & go runway 14 | runway 14, cleared touch and go
+pattern | cleared touch-and-go runway 14 | runway 14, cleared touch and go
+pattern | cleared t&g runway 14 | runway 14, cleared touch and go
+pattern | cleared for the option | cleared for the option
+pattern | cleared for option 14 | runway 14, cleared for the option
+pattern | turn left base runway 14 | turn left base
+pattern | turn base cleared to land runway 14 | turn base + cleared to land runway 14
+pattern | base turn now | turn base
+pattern | your base turn | turn base
+pattern | you can turn base | turn base
+pattern | go ahead and turn base | turn base
+pattern | start your base turn | turn base
+pattern | turn base cleared for the option runway 14 | turn base, runway 14, cleared for the option
+pattern | extend | extend downwind
+pattern | extend your downwind for traffic | extend downwind
+pattern | extend downwind I will call the base | extend downwind
+pattern | extend downwind i'll call base | extend downwind
+pattern | keep flying downwind | extend downwind
+pattern | stay on downwind | extend downwind
+pattern | number 2 | number two
+pattern | number two behind the 737 | number two, follow the 737
+pattern | number two follow 737 on 3 mile final | number two, follow the 737 on 3 miles final
+pattern | you are number two to land follow the boeing 737 | number two, follow the boeing 737
+pattern | make this a full stop landing | make this a full stop
+pattern | full stop approved | make this a full stop
+pattern | make a full stop | make this a full stop
+pattern | make short approach | make short approach
+pattern | short approach please | make short approach
+pattern | report midfield downwind | report midfield downwind
+final | clear to land 14 | cleared to land runway 14
+final | clear to land on 14 | cleared to land runway 14
+final | cleared to land on runway 14 | cleared to land runway 14
+final | cleared to land runway fourteen | cleared to land runway 14
+final | cleared to land rwy 14 | cleared to land runway 14
+final | cleared to land rw 14 | cleared to land runway 14
+final | cleared to land rnwy14 | cleared to land runway 14
+final | cleared to land runway one-four | cleared to land runway 14
+final | cleared landing runway 14 | cleared to land runway 14
+final | cleared for landing on 14 | cleared to land runway 14
+final | cleared 2 land runway 14 | cleared to land runway 14
+final | cleared too land runway 14 | cleared to land runway 14
+final | cleared ot land runway 14 | cleared to land runway 14
+final | cleared to lnad runway 14 | cleared to land runway 14
+final | cleared to land runwy 14 | cleared to land runway 14
+final | cleared to land ruwnay 14 | cleared to land runway 14
+final | cleared to land runway 14 thanks | cleared to land runway 14
+final | cleared to land runway 14 wind calm | cleared to land runway 14
+final | cleared to land runway 14 wind 140 at 10 | cleared to land runway 14
+final | winds 140 at 10 cleared to land runway 14 | cleared to land runway 14
+final | cleared to land runway 14 full stop | make this a full stop + cleared to land runway 14
+final | cleared to land runway 14 traffic on the runway will depart | cleared to land runway 14
+final | cleared to land runway 14 number 2 | cleared to land runway 14
+final | landing clearance granted runway 14 | cleared to land runway 14
+final | landing runway 14 approved | cleared to land runway 14
+final | you can land runway 14 | cleared to land runway 14
+final | you can land on 14 | cleared to land runway 14
+final | you are clear to land runway 14 | cleared to land runway 14
+final | land runway 14 | cleared to land runway 14
+final | runway 14 clear to land | cleared to land runway 14
+final | runway 14 cleared for landing | cleared to land runway 14
+final | runway 14 you can land | cleared to land runway 14
+final | going around | go around
+final | go around please | go around
+final | go around immediately | go around
+final | go around, traffic on runway | go around
+final | go around runway occupied | go around
+final | go around the runway is occupied | go around
+final | go around, aircraft on the runway | go around
+final | go around you're too close | go around
+final | go around you are too close to the traffic ahead | go around
+final | go around climb 2000 | go around, climb and maintain 2000
+final | go around climb to 2000 fly runway heading | go around, climb and maintain 2000, fly runway heading
+final | go arround climb and maintain 2000 | go around, climb and maintain 2000
+final | goaround climb 2000 | go around, climb and maintain 2000
+final | abort | go around
+final | abort the landing | go around
+final | discontinue approach | go around
+final | pull up | go around
+final | missed approach | go around
+final | fly missed approach | go around
+final | keep coming | continue
+final | contact ground | contact ground
+final_cleared | cancel landing clearance go around | go around
+final_cleared | landing clearance is cancelled | cancel landing clearance
+final_cleared | cancel clearance to land | cancel landing clearance
+
+## After landing
+ga_vacated | taxi to the flight school via alpha charlie charlie two cross runway 18 | taxi to flight school via A, C, C2, cross runway 18
+ga_vacated | skyhawk 3ab back to the school a c c2 you can cross 18 at c2 | taxi to flight school via A, C, C2, cross runway 18 at C2
+ga_vacated | skyhawk 3ab back to the ramp via alpha charlie charlie two | taxi to flight school via A, C, C2
+vacated | american 2448 back to gate 3 via a d | taxi to gate 3 via A, D
+ga_vacated | skyhawk 3ab cross 18 at charlie two and taxi to the ramp via a c c2 | taxi to flight school via A, C, C2, cross runway 18 at C2
+ga_vacated | skyhawk 3ab taxi to the ramp via a c c2 hold short of 18 at c2 | taxi to flight school via A, C, C2, hold short runway 18 at C2
+vacated | american 2448 taxi to gate 3 alpha delta | taxi to gate 3 via A, D
+vacated | american 2448 welcome, park at gate 5 via alpha and delta | taxi to gate 5 via A, D
+ga_vacated | skyhawk 3ab taxi back to the school via a c c2 | taxi to flight school via A, C, C2
+ga_vacated | skyhawk 3ab taxi to the flight school via a c c2, hold short of runway 18 | taxi to flight school via A, C, C2, hold short runway 18
+ga_vacated | skyhawk 3ab taxi back to the school alpha charlie charlie two and hold short of 18 | taxi to flight school via A, C, C2, hold short runway 18
+vacated | american 2448 taxi to gate 3 through a and d | taxi to gate 3 via A, D
+vacated | american 2448 gate 3 taxi alpha, delta | taxi to gate 3 via A, D
+vacated | american 2448 taxi via alpha and delta to gate 3 | taxi to gate 3 via A, D
+ga_vacated | skyhawk 123ab taxi to flight school via a c and c2 | taxi to flight school via A, C, C2
+vacated | american 2448 welcome, taxi to gate 3 via alpha and delta | taxi to gate 3 via A, D
+vacated | american 2448 you can park at gate 3, take alpha then delta | taxi to gate 3 via A, D
+vacated | american 2448 proceed to gate 3 via alpha delta please | taxi to gate 3 via A, D
+ga_vacated | skyhawk 123ab taxi to the flight school via alpha, charlie, charlie two | taxi to flight school via A, C, C2
+vacated | 2448 gate3 a d | taxi to gate 3 via A, D
+vacated | american 2448 park at gate 3 via alpha and delta | taxi to gate 3 via A, D
+vacated | american 2448 go to gate 3 through alpha and delta | taxi to gate 3 via A, D
+vacated | american 2448 your gate is 3, taxi via alpha delta | taxi to gate 3 via A, D
+vacated | american twenty four forty eight taxi to gate three via alpha delta | taxi to gate 3 via A, D
+vacated | aal2448 gate 3 a d | taxi to gate 3 via A, D
+vacated | aal2448 gate 3 via a, d | taxi to gate 3 via A, D
+vacated | american 2448 txai to gate 3 via aplha dleta | taxi to gate 3 via A, D
+vacated | american 2448 gate 3 via alpha delta | taxi to gate 3 via A, D
+vacated | american 2448 take alpha and delta to gate 3 | taxi to gate 3 via A, D
+vacated | american 2448 taxi to gate number 3 via alpha delta | taxi to gate 3 via A, D
+vacated | american 2448 taxi to gate three alpha delta | taxi to gate 3 via A, D
+vacated | american 2448 nice landing taxi to gate 3 via alpha delta | taxi to gate 3 via A, D
+ga_vacated | skyhawk 123ab taxi to parking via a c c2 | taxi to flight school via A, C, C2
+ga_vacated | skyhawk 123ab taxi to the ramp via a c c2 | taxi to flight school via A, C, C2
+ga_vacated | skyhawk 123ab taxi back to the flight school a c c2 | taxi to flight school via A, C, C2
+vacated | taxi to gate 3 via alpha delta | taxi to gate 3 via A, D
+vacated | taxi to gate three via alpha and delta | taxi to gate 3 via A, D
+vacated | taxi gate 3 via a d | taxi to gate 3 via A, D
+vacated | gate 3 via alpha delta | taxi to gate 3 via A, D
+vacated | taxi via alpha delta to gate 3 | taxi to gate 3 via A, D
+vacated | taxi to gate 3 alpha delta | taxi to gate 3 via A, D
+vacated | proceed to gate 3 via alpha delta | taxi to gate 3 via A, D
+vacated | contact ground | contact ground
+vacated | contact ground point eight | contact ground
+vacated | contact ground 121.8 | contact ground
+vacated | switch to ground | contact ground
+ga_vacated | taxi to the flight school via alpha charlie charlie two | taxi to flight school via A, C, C2
+ga_vacated | taxi to flight school via alpha charlie c2 | taxi to flight school via A, C, C2
+ga_vacated | taxi to the ramp via alpha charlie charlie two | taxi to flight school via A, C, C2
+ga_vacated | taxi back to the flight school via a c c2 | taxi to flight school via A, C, C2
+ga_vacated | taxi to ga parking via alpha charlie charlie two | taxi to flight school via A, C, C2
+vacated | 2448 taxi gate 3 a d | taxi to gate 3 via A, D
+vacated | american 2448 taxi to gate three via alpha and delta | taxi to gate 3 via A, D
+vacated | american 2448 welcome to mcallen taxi to gate 3 via alpha delta | taxi to gate 3 via A, D
+vacated | american 2448 taxi via alpha delta to gate three | taxi to gate 3 via A, D
+ga_vacated | skyhawk 3ab taxi to the ramp via alpha charlie charlie two | taxi to flight school via A, C, C2
+ga_vacated | skyhawk 3ab taxi to parking via alpha charlie charlie two | taxi to flight school via A, C, C2
+vacated | taxi to gate 3 via a, d | taxi to gate 3 via A, D
+vacated | taxi to gate 3 a d | taxi to gate 3 via A, D
+vacated | taxi gate 3 alpha delta | taxi to gate 3 via A, D
+vacated | gate 3 taxi via alpha delta | taxi to gate 3 via A, D
+vacated | taxi to gate number 3 via alpha delta | taxi to gate 3 via A, D
+vacated | taxi to gate three alpha then delta | taxi to gate 3 via A, D
+vacated | taxi to stand 3 via alpha delta | taxi to gate 3 via A, D
+vacated | taxi alpha delta to gate 3 | taxi to gate 3 via A, D
+vacated | continue to gate 3 via alpha delta | taxi to gate 3 via A, D
+vacated | go to gate 3 via alpha delta | taxi to gate 3 via A, D
+vacated | proceed via alpha delta to gate 3 | taxi to gate 3 via A, D
+vacated | contact ground on 121.8 | contact ground
+vacated | contact ground 121 point 8 | contact ground
+vacated | contact ground point 8 | contact ground
+vacated | ground 121.8 | contact ground
+vacated | switch ground | contact ground
+vacated | taxi to gate3 via alpha delta | taxi to gate 3 via A, D
+vacated | taxi to gatr 3 via alpha delta | taxi to gate 3 via A, D
+ga_vacated | taxi to flight school via a c c2 | taxi to flight school via A, C, C2
+ga_vacated | taxi to the school via alpha charlie charlie two | taxi to flight school via A, C, C2
+ga_vacated | taxi to parking via alpha charlie charlie two | taxi to flight school via A, C, C2
+
+## Crossing the Class D
+transit | n81rt approved | approved as requested
+transit | n81rt transition approved, report clear of the class delta | transition approved
+transit | n81rt cross the class d eastbound and let me know when you are out | transition approved eastbound
+transit | n81rt no, too busy right now | remain outside the class delta
+transit | n81rt negative, we are too busy right now | remain outside the class delta
+transit | n81rt you're cleared through | transition approved
+transit | n81rt go ahead, cross the class d | transition approved
+transit | n81rt approved, go ahead | approved as requested
+transit | n81rt transit approved | transition approved
+transit | n81rt ok to enter the airspace | transition approved
+transit | n81rt sorry, not right now | remain outside the class delta
+transit | n81rt stay outside for now, too much traffic | remain outside the class delta
+transit | n81rt transition approved, call me when clear | transition approved
+transit | n81rt come on in | transition approved
+transit | n81rt cross eastbound | transition approved eastbound
+transit | n81rt enter the class delta | transition approved
+transit | n81rt you can go | transition approved
+transit | n81rt ok go ahead and enter the airspace | transition approved
+transit | n81rt you may proceed through the class delta | transition approved
+transit | skyhawk 81rt mcallen tower good morning your transition is approved have a good flight | transition approved
+transit | 81rt all good, transition approved eastbound, stay at 2000 | transition approved eastbound, maintain 2000
+transit | n81rt you're approved to cross east | transition approved eastbound
+transit | n81rt eastbound approved | transition approved eastbound
+transit | n81rt cleared east | transition approved eastbound
+transit | n81rt crossing approved | transition approved
+transit | n81rt crossing of the class delta approved | transition approved
+transit | n81rt entry into the class delta approved | transition approved
+transit | n81rt your entry is approved | transition approved
+transit | n81rt class delta entry approved | transition approved
+transit | n81rt we approve your request | approved as requested
+transit | n81rt come through | transition approved
+transit | n81rt you're clear through | transition approved
+transit | n81rt cleared to pass through | transition approved
+transit | n81rt trasition aprovd eastbond | transition approved eastbound
+transit | N81RT TRANSITION APPROVED EASTBOUND MAINTAIN 2000 | transition approved eastbound, maintain 2000
+transit | n81rt transition approved, traffic is an american 737 landing runway 14 | transition approved
+transit | n81rt transition approved, eastbound traffic at 3000 | transition approved
+transit | n81rt no | remain outside the class delta
+transit | n81rt no entry | remain outside the class delta
+transit | n81rt not yet | remain outside the class delta
+transit | n81rt negative, i have too much traffic | remain outside the class delta
+transit | n81rt unable, there is an emergency in progress | remain outside the class delta
+transit | n81rt unable to approve your transition | remain outside the class delta
+transit | n81rt stay out of the airspace for now | remain outside the class delta
+transit | n81rt hold | remain outside the class delta
+transit | n81rt hold outside the class d until further notice | remain outside the class delta
+transit | n81rt wait outside | remain outside the class delta
+transit | n81rt stay outside, i'll call you | remain outside the class delta
+transit | n81rt do not enter the class delta until i call you | remain outside the class delta
+transit | n81rt you cannot cross right now | remain outside the class delta
+transit | n81rt your request is denied | remain outside the class delta
+transit | n81rt transition not possible | remain outside the class delta
+transit | n81rt don't come in | remain outside the class delta
+transit | n81rt keep out | remain outside the class delta
+transit | skyhawk 81rt ok you can cross the airspace eastbound | transition approved eastbound
+transit | n81rt eastbound transition approved | transition approved eastbound
+transit | n81rt eastbound transition through the class delta is approved | transition approved eastbound
+transit | n81rt cleared to transition eastbound | transition approved eastbound
+transit | n81rt cleared eastbound through the class delta | transition approved eastbound
+transit | n81rt cleared through the delta to the east | transition approved eastbound
+transit | n81rt transition approved to the east | transition approved eastbound
+transit | n81rt transition east approved | transition approved eastbound
+transit | n81rt approved eastbound | transition approved eastbound
+transit | n81rt you can go eastbound through the airspace | transition approved eastbound
+transit | n81rt cleared to cross from west to east | transition approved eastbound
+transit | n81rt proceed eastbound through the class delta | transition approved eastbound
+transit | n81rt go ahead and transition eastbound maintain 2000 | transition approved eastbound, maintain 2000
+transit | n81rt cleared to cross the class delta eastbound at 2000 | transition approved eastbound, maintain 2000
+transit | n81rt transition approved at 2000 | transition approved, maintain 2000
+transit | n81rt cross the class delta | transition approved
+transit | n81rt go through the class delta | transition approved
+transit | n81rt your request to cross is approved | transition approved
+transit | n81rt your request to transition the class delta is approved | transition approved
+transit | n81rt request approved cross eastbound | transition approved eastbound
+transit | n81rt i approve your transition | transition approved
+transit | n81rt approved for the transition | transition approved
+transit | n81rt approved as requested | approved as requested
+transit | n81rt you're good to go through | transition approved
+transit | n81rt you are cleared into the mcallen class delta | transition approved
+transit | n81rt cleared into my airspace, traffic is a 737 on final | transition approved
+transit | n81rt radar contact, transition approved, wind 140 at 9 | transition approved
+transit | n81rt radar contact 10 miles west of mcallen transition approved | transition approved
+transit | n81rt class d transition approved, altimeter 29.92 | transition approved
+transit | n81rt clearance to enter class delta granted | transition approved
+transit | n81rt permission to cross granted | transition approved
+transit | n81rt you have permission to enter the class delta | transition approved
+transit | n81rt do not cross | remain outside the class delta
+transit | n81rt do not enter my airspace | remain outside the class delta
+transit | n81rt no you may not enter | remain outside the class delta
+transit | n81rt transition not available, remain outside the delta | remain outside the class delta
+transit | n81rt eastbound transition denied | remain outside the class delta
+transit | n81rt not approved | remain outside the class delta
+transit | n81rt hold outside and wait | remain outside the class delta
+transit | n81rt stay where you are | remain outside the class delta
+transit | n81rt please remain outside of the airspace until advised | remain outside the class delta
+transit | n81rt remain outside class delta, traffic is heavy | remain outside the class delta
+transit | n81rt unable at this time | remain outside the class delta
+transit | n81rt request denied | remain outside the class delta
+transit | n81rt can't approve that | remain outside the class delta
+transit | n81rt fly heading 090 cleared through the class delta | fly heading 090, transition approved
+transit | n81rt frequency change approved | frequency change approved
+transit | n81rt cleared through class delta, altimeter 2992 | transition approved
+transit | n81rt your transition is approved | transition approved
+transit | n81rt you are cleared to transition | transition approved
+transit | n81rt transition not approved, remain outside class delta | remain outside the class delta
+transit | n81rt you're welcome to cross | transition approved
+transit | n81rt cross approved | transition approved
+transit | n81rt you're approved through the class delta | transition approved
+transit | n81rt keep out of the class delta | remain outside the class delta
+transit | n81rt denied | remain outside the class delta
+transit | n81rt remain outside the mcallen class delta and stand by | remain outside the class delta
+transit | 81rt transition apprvd | transition approved
+transit | n81rt you can cross our airspace | transition approved
+transit | n81rt go ahead and cross | transition approved
+transit | n81rt sorry you can't enter right now | remain outside the class delta
+transit | n81rt stay clear for now | remain outside the class delta
+transit | november eight one romeo tango transition through the mcallen class delta approved | transition approved
+transit | november eight one romeo tango mcallen tower class delta transition approved altimeter two niner niner two | transition approved
+transit | 81rt approved | approved as requested
+transit | n81rt transiton aproved | transition approved
+transit | n81rt cleared through the class delta | transition approved
+transit | n81rt you're clear to cross the airspace | transition approved
+transit | n81rt approved to transit | transition approved
+transit | n81rt cleared to enter class d | transition approved
+transit | n81rt transition approved maintain 2000 | transition approved, maintain 2000
+transit | n81rt stay out of my airspace | remain outside the class delta
+transit | n81rt remain outside class delta | remain outside the class delta
+transit | n81rt remain clear of the class delta | remain outside the class delta
+transit | n81rt radar contact cleared through the class delta | transition approved
+transit | n81rt you may enter | transition approved
+transit | n81rt proceed as requested | approved as requested
+transit | transition approved | transition approved
+transit | transition is approved | transition approved
+transit | approved | approved as requested
+transit | cleared to transition | transition approved
+transit | cleared through the class delta | transition approved
+transit | cleared through class d | transition approved
+transit | cleared through our airspace | transition approved
+transit | you're cleared to enter the class delta | transition approved
+transit | enter class delta approved | transition approved
+transit | transition through the delta approved | transition approved
+transit | transistion approved | transition approved
+transit | transition approved maintain 2000 | transition approved, maintain 2000
+transit | cleared to cross the class delta maintain two thousand | transition approved, maintain 2000
+transit | remain outside the class delta | remain outside the class delta
+transit | remain clear of the class delta | remain outside the class delta
+transit | stay outside the class delta | remain outside the class delta
+transit | stay out of the delta | remain outside the class delta
+transit | hold outside the class delta | remain outside the class delta
+transit | 81rt transition approved | transition approved
+transit | n81rt approved to transition the class delta | transition approved
+transit | n81rt cleared to transit class delta | transition approved
+transit | n81rt cleared through the delta | transition approved
+transit | n81rt permission granted | approved as requested
+transit | n81rt entry approved | transition approved
+transit | n81rt unable | remain outside the class delta
+transit | n81rt negative | remain outside the class delta
+transit | n81rt remain outside delta airspace | remain outside the class delta
+transit | n81rt request denied remain outside | remain outside the class delta
+transit | transition approved as requested | transition approved
+transit | transition approved eastbound | transition approved eastbound
+transit | transition eastbound approved | transition approved eastbound
+transit | transition the class d approved | transition approved
+transit | transition the delta approved | transition approved
+transit | cleared to transition the class delta | transition approved
+transit | cleared to enter delta airspace | transition approved
+transit | cleared into the class delta | transition approved
+transit | cleared to cross | transition approved
+transit | cleared to cross my airspace | transition approved
+transit | you can cross | transition approved
+transit | you may enter | transition approved
+transit | you may enter the class delta | transition approved
+transit | cleared to enter | transition approved
+transit | enter approved | transition approved
+transit | entry approved | transition approved
+transit | permission granted | approved as requested
+transit | proceed as requested | approved as requested
+transit | proceed through the class delta | transition approved
+transit | proceed on course | resume own navigation
+transit | approved maintain 2000 | transition approved, maintain 2000
+transit | remain outside | remain outside the class delta
+transit | remain clear | remain outside the class delta
+transit | stay out | remain outside the class delta
+transit | stay clear of the class delta | remain outside the class delta
+transit | do not enter | remain outside the class delta
+transit | hold outside class delta | remain outside the class delta
+transit | remain outside class d and stand by | remain outside the class delta
+transit | negative remain outside the class delta | remain outside the class delta
+transit | denied | remain outside the class delta
+transit | unable, remain outside the class delta | remain outside the class delta
+transit | unable remain clear of the class delta | remain outside the class delta
+transit | contact approach | contact approach
+transit | n81rt transition approved | transition approved
+transit | skyhawk 81rt transition approved | transition approved
+transit | 81 romeo tango transition approved | transition approved
+transit | 1rt transition approved | transition approved
+
+## Callsigns said in other ways
+parked | aal1522 push approved | pushback approved
+parked | american 15 22 push approved | pushback approved
+parked | american fifteen 22 push approved | pushback approved
+parked | american 1 5 2 2 push approved | pushback approved
+parked | american one five twenty two push approved | pushback approved
+parked | amercian 1522 push approved | pushback approved
+parked | american1522 push approved | pushback approved
+parked | american 1522: push approved | pushback approved
+parked | hey american 1522 push approved | pushback approved
+parked | ok american 1522 push approved | pushback approved
+parked | push approved american 1522 | pushback approved
+parked | aa 1522 push approved | pushback approved
+parked | american airlines 1522 push approved | pushback approved
+parked | 1522 push approved | pushback approved
+crossing_hold | n123ab cross runway 18 at charlie two | cross runway 18 at C2
+crossing_hold | skyhawk 123ab cross runway 18 at charlie two | cross runway 18 at C2
+crossing_hold | skyhawk 3ab cross runway 18 at charlie two | cross runway 18 at C2
+crossing_hold | skyhawk three alpha bravo cross runway 18 at charlie two | cross runway 18 at C2
+crossing_hold | cessna 1 2 3 alpha bravo cross runway 18 at charlie two | cross runway 18 at C2
+crossing_hold | sky hawk 123ab cross runway 18 at charlie two | cross runway 18 at C2
+crossing_hold | 123ab cross runway 18 at charlie two | cross runway 18 at C2
+crossing_hold | november 123 alpha bravo cross runway 18 at charlie two | cross runway 18 at C2
+parked | american push approved | pushback approved
+crossing_hold | skyhawk cross runway 18 at charlie two | cross runway 18 at C2
+crossing_hold | cessna cross runway 18 at charlie two | cross runway 18 at C2
+
+## Several instructions in one transmission
+pattern | turn base runway 14 cleared to land | turn base + cleared to land runway 14
+pattern_base | turn base runway 14 cleared to land | ~
+pattern | turn base cleared touch and go runway 14 | turn base, runway 14, cleared touch and go
+inbound | turn right heading 110 maintain 2000 until established cleared ils runway 14 contact tower | turn right heading 110, maintain 2000 until established, cleared ILS runway 14 approach + contact tower
+
+# ---------------------------------------------------------------------------------------------------------------
+## With an expectation
+inbound | american 2448 come right to one one zero down to two thousand then expect the ils one four | turn right heading 110, descend and maintain 2000
+inbound | american 2448 turn right heading 110 maintain 2000 expect vectors for the ils runway 14 approach | turn right heading 110, maintain 2000
+inbound | american 2448 expect ils 14 and descend to 3000 | descend and maintain 3000
+
+## Must be refused: denied, questioned, conditional, advisory, incomplete, contradictory or simply not a command
+inbound | american 2448 descend at pilot's discretion maintain two thousand | ~
+inbound | american 2448 descend at your discretion to 2000 | ~
+inbound | american 2448 back to 2000 | ~
+inbound | american 2448 cleared expect ils runway 14 approach | ~
+inbound | american 2448 expect ils runway 14 approach cleared to land runway 14 | ~
+inbound | american 2448 expect the ils | ~
+ga_vacated | skyhawk 3ab taxi to the ramp via a c c2 cross 18 at delta | ~
+ga_vacated | skyhawk 3ab taxi to the ramp via a c c2 cross 18 hold short of 18 | ~
+vacated | american 2448 taxi to gate 3 via a d cross runway 18 | ~
+ga_ready_to_taxi | skyhawk 3ab taxi to runway 14 via c2 c a cross 18 at charlie one | ~
+parked | american 1522 pushback approved facing south | ~
+parked | american 1522 push and start approved tail to the west | ~
+final | american 2448 change to runway 32 cleared to land runway 32 | ~
+taxiing | american 1522 hold short of runway 14 at alpha four | ~
+taxiing | american 1522 hold short runway 18 | ~
+taxiing | american 1522 hold short of charlie | ~
+ga_taxiing | skyhawk 3ab hold short of 18 at delta | ~
+ga_taxiing | skyhawk 3ab hold short of the runway | ~
+ga_taxiing | skyhawk 3ab dont cross 18 hold short | ~
+ga_ready_to_taxi | skyhawk 3ab taxi to 14 via c2 c a hold short of 18 at delta | ~
+vacated | american 2448 taxi to gate 3 via a d hold short of 18 | ~
+vacated | american 2448 taxi to gate 3 via a d hold short of delta | ~
+parked | american 1522 hold at gate 5 | ~
+final | american 2448 call me when clear | ~
+inbound | american 2448 descend and maintain 2000 until the field is in sight | ~
+transit | n81rt no, turn right now | ~
+parked | american 1522 wait for the pushback | ~
+ready_to_taxi | american 1522 you may taxi to the active via alpha | ~
+ready_to_taxi | american 1522 taxi to the runway | ~
+taxiing | american 1522 can you stop | ~
+crossing_hold | skyhawk 3ab dont cross yet | ~
+ready | american 1522 taxi into position and hold runway 14 | ~
+ready | american 1522 ready for takeoff? | ~
+inbound | american 2448 turn left 90 | ~
+final | american 2448 cleared to land one four, exit at alpha 3 | ~
+vacated | american 2448 taxi in | ~
+transit | n81rt cross | ~
+transit | n81rt enter | ~
+transit | n81rt go right through | ~
+transit | n81rt transition is fine | ~
+transit | n81rt cleared thru class delta e bound | ~
+transit | n81rt trans approved | ~
+transit | n81rt not now, too busy | remain outside the class delta
+transit | n81rt remain clear of runway 14 | ~
+transit | n81rt remain clear of the final | ~
+transit | n81rt never enter the class delta | ~
+transit | n81rt you will enter the class delta | ~
+transit | n81rt before you enter the class delta call me | ~
+transit | n81rt are you entering the class delta | ~
+transit | n81rt you may be cleared to enter | ~
+transit | n81rt request transition | ~
+transit | n81rt your request | ~
+transit | n81rt transition approved for the 737 | ~
+transit | n81rt transition approved or not | ~
+transit | n81rt cleared to land runway 14 | ~
+transit | n81rt transition approved westbound | ~
+transit | n81rt transition approved eastbound westbound | ~
+transit | n81rt turn left heading 090 at 2000 | ~
+transit | n81rt remain outside eastbound | ~
+airborne | american 1522 fly east | ~
+airborne | american 1522 turn left heading 090 eastbound | ~
+airborne | american 1522 climb to 6000 at 2000 | ~
+inbound | american 2448 cleared ils runway 14 approach at 2000 | ~
+parked | american 1522 request pushback | ~
+parked | american 1522 your request to push | ~
+parked | american 1522 pushback approved facing west | ~
+parked | american 1522 approved eastbound | ~
+parked | american 1522 push to the west approved | ~
+parked | american 1522 no pushback | ~
+parked | american 1522 not yet | ~
+ready | american 1522 enter the class delta | ~
+airborne | american 1522 go through | ~
+airborne | american 1522 cleared east | ~
+transit | n81rt transition approved at or above 2000 | ~
+transit | n81rt westbound transition approved | ~
+transit | n81rt cleared to cross westbound | ~
+transit | n81rt transition | ~
+transit | n81rt eastbound | ~
+transit | n81rt say intentions | ~
+transit | n81rt transition approved when the 737 has landed | ~
+transit | n81rt can you transition at 2000 | ~
+transit | n81rt i might approve your transition | ~
+transit | n81rt expect to cross in five minutes | ~
+transit | n81rt squawk 1234 transition approved | ~
+parked | american 1522 are you ready to push? | ~
+parked | american 1522 push denied | ~
+parked | american 1522 stand by, traffic behind you | ~
+ready_to_taxi | american 1522 taxi | ~
+crossing_hold | skyhawk 123ab you can cross once the traffic lands | ~
+airborne | american 1522 cleared to land | ~
+inbound | american 2448 contact tower on 119.5 | ~
+transit | n81rt transition approved, remain at or below 2500 | ~
+parked | american 1522 ready when you are, push approved | ~
+parked | american 1522 push is good, expect 14 | ~
+parked | american 1522 hold on, don't push yet | ~
+taxiing | american 1522 pause | ~
+crossing_hold | skyhawk 123ab runway 18 is clear, go ahead and cross | ~
+ready | american 1522 runway 14 is yours, cleared for takeoff | ~
+ready | american 1522 cleared to go runway 14 | ~
+ready | american 1522 not yet, hold short | ~
+inbound | american 2448 no speed restrictions | ~
+pattern | skyhawk 123ab turn base whenever you're ready | ~
+pattern | skyhawk 123ab come in and land runway 14 | ~
+parked | american 1522 pushback and start approved facing west expect runway 14 | ~
+ready_to_taxi | american 1522 runway 14 at alpha taxi via alpha | ~
+inbound | american 2448 depart fator heading 110 | ~
+inbound | american 2448 maintain 180 knots until fator | ~
+pattern | skyhawk three alpha bravo runway one four cleared touch and go left traffic | ~
+inbound | aal2448 left 110 2000 till est cleared ils | ~
+airborne | american 1522 turn right direct fator | ~
+airborne | american 1522 reduce speed to 180 5 miles from fator | ~
+parked | american 1522 pushback from gate 5 approved | ~
+crossing_hold | cross runway 18 then taxi to runway 14 via d a | ~
+crossing_hold | cross runway 18 and continue to runway 32 | ~
+crossing_hold | cross runway 18 runway 14 | ~
+ready | cleared for takeoff runway 14 fly runway heading | ~
+ready | cleared for takeoff runway 14 turn left heading 090 | ~
+ready | released for departure runway 14 | ~
+parked | american 1522 push approved tail left | ~
+ready_to_taxi | american 1522 taxi to the active via alpha | ~
+ready_to_taxi | american 1522 taxi to runway 14 via alpha, monitor tower | ~
+ready_to_taxi | american 1522 taxi to the end of alpha | ~
+crossing_hold | skyhawk 123ab cross the runway | ~
+crossing_hold | skyhawk 123ab cleared to cross | ~
+ready | american 1522 line up on runway 14 and wait for clearance | ~
+ready | american 1522 runway 14 cleared to go | ~
+ready | american 1522 takeoff clearance runway 14 | ~
+airborne | american 1522 turn left 90 degrees | ~
+inbound | american 2448 expect ils runway 14 | ~
+final | american 2448 cleared to land runway 14 exit at a3 | ~
+final | american 2448 landing clearance runway 14 | ~
+pattern | skyhawk 123ab keep it tight cleared to land 14 | ~
+parked | do not push | ~
+parked | dont push | ~
+parked | push not approved | ~
+parked | push is not approved | ~
+parked | you are not cleared to push | ~
+parked | negative push | ~
+parked | no push | ~
+parked | push denied | ~
+parked | unable push | ~
+parked | expect push in five minutes | ~
+parked | expect push approval shortly | ~
+parked | push approved in five minutes | ~
+parked | push approved after the cessna passes | ~
+parked | push when the cessna has passed | ~
+parked | push approved once traffic clears | ~
+parked | are you ready to push | ~
+parked | can you push now | ~
+parked | ready to push? | ~
+parked | request push and start | ~
+parked | standby for push | ~
+parked | stand by for push approval | ~
+parked | runway 14 | ~
+parked | expect runway 14 | ~
+parked | united 9999 push approved | ~
+parked | american 1523 push approved | ~
+parked | united push approved | ~
+parked | skyhawk push approved | ~
+parked | banana | ~
+taxiing | american 1522 stop, dog on the taxiway, turn right | ~
+ga_ready_to_taxi | skyhawk 3ab ok you can head over to runway 14 via charlie two charlie then alpha cross 18 on the way | taxi to runway 14 via C2, C, A, cross runway 18
+taxiing | american 1522 hold position dog on the taxiway then continue | ~
+taxiing | american 1522 stop, truck to your right, go left | ~
+parked | push the cessna | ~
+parked | hello | ~
+parked | cleared for takeoff runway 14 | ~
+ready_to_taxi | taxi to runway 14 | ~
+ready_to_taxi | taxi via alpha | ~
+ready_to_taxi | taxi to runway 14 via bravo | ~
+ready_to_taxi | taxi to runway 14 via alpha five | ~
+ready_to_taxi | taxi to runway 15 via alpha | ~
+ready_to_taxi | taxi to runway 14 via alpha hold short of charlie | ~
+ready_to_taxi | taxi to runway 14 via alpha behind the cessna | ~
+ready_to_taxi | taxi to runway 14 via alpha do not cross charlie | ~
+ready_to_taxi | do not taxi to runway 14 via alpha | ~
+ready_to_taxi | dont taxi yet | ~
+ready_to_taxi | taxi to runway 14 via alpha after the 737 | ~
+ready_to_taxi | taxi to runway 14 via alpha or delta | ~
+ready_to_taxi | taxi to runway 14 or 32 via alpha | ~
+ready_to_taxi | taxi to runway 14 via alpha hold short of runway 32 | ~
+ready_to_taxi | taxi | ~
+ready_to_taxi | expect taxi to runway 14 via alpha | ~
+taxiing | do not stop | ~
+taxiing | do not hold position | ~
+taxiing | dont stop | ~
+taxiing | follow the cessna | ~
+crossing_hold | do not cross runway 18 | ~
+crossing_hold | dont cross runway 18 | ~
+crossing_hold | don't cross 18 | ~
+crossing_hold | do not cross | ~
+crossing_hold | never cross runway 18 | ~
+crossing_hold | hold short of runway 18 | continue holding
+crossing_hold | hold short do not cross runway 18 | ~
+crossing_hold | cross | ~
+crossing_hold | cross runway 15 | ~
+crossing_hold | cross runway 14 | ~
+crossing_hold | cross runway 18 at bravo | ~
+crossing_hold | cross runway 18 at delta | ~
+crossing_hold | cross runway 18 after the landing cessna | ~
+crossing_hold | cross runway 18 behind the cessna | ~
+crossing_hold | cross runway 18 when able | ~
+crossing_hold | cross runway 18 when clear | ~
+crossing_hold | cross runway 18 if clear | ~
+crossing_hold | cross runway 18 at your discretion | ~
+crossing_hold | expect to cross runway 18 | ~
+crossing_hold | can you cross runway 18 | ~
+crossing_hold | cross runway 18 in two minutes | ~
+crossing_hold | not cleared to cross runway 18 | ~
+crossing_hold | nto cleared to cross runway 18 | ~
+crossing_hold | cross runway 18 correction hold short runway 18 | ~
+crossing_hold | cross runway 18 hold short runway 18 | ~
+crossing_hold | cross runway 18 disregard | ~
+crossing_hold | cancel cross runway 18 | ~
+crossing_hold | why are you crossing runway 18 | ~
+ready | cleared for takeoff | ~
+ready | cleared takeoff | ~
+ready | line up and wait | ~
+ready | line up | ~
+ready | runway 14 cleared | ~
+ready | cleared runway 14 | ~
+ready | not cleared for takeoff runway 14 | ~
+ready | you are not cleared for takeoff runway 14 | ~
+ready | do not take off runway 14 | ~
+ready | takeoff not approved runway 14 | ~
+ready | expect takeoff clearance runway 14 in two minutes | ~
+ready | runway 14 cleared for takeoff when the cessna is clear | ~
+ready | runway 14 cleared for takeoff behind the 737 | ~
+ready | runway 14 cleared for takeoff after the arrival | ~
+ready | runway 14 line up and wait behind landing traffic | ~
+ready | runway 14 line up and wait cleared for takeoff | ~
+ready | runway 14 cleared for takeoff hold short | ~
+ready | runway 14 cleared for takeoff hold position | ~
+ready | position and hold runway 14 | ~
+ready | taxi into position and hold runway 14 | ~
+ready | ready for takeoff runway 14 | ~
+ready | are you ready for takeoff runway 14 | ~
+ready | cleared for takeoff runway 15 | ~
+ready | cleared for takeoff runway 32 | ~
+ready | cleared for takeoff runway 14 at charlie | ~
+ready | runway 14 cleared for takeoff turn left heading 180 | ~
+ready | cleared to land runway 14 | ~
+ready | released for departure | ~
+ready | stand by for takeoff runway 14 | ~
+ready | almost cleared for takeoff runway 14 | ~
+rolling | do not cancel takeoff clearance | ~
+rolling | do not abort | ~
+airborne | turn left | ~
+airborne | turn left 20 | ~
+airborne | turn left heading 370 | ~
+airborne | do not turn left heading 180 | ~
+airborne | turn left heading 180 or 190 | ~
+airborne | turn left heading 180 turn right heading 090 | ~
+airborne | climb | ~
+airborne | climb and maintain 20000 | ~
+airborne | do not climb to 3000 | ~
+airborne | expect higher | ~
+inbound | maintain 180 | ~
+inbound | descend and maintain two | ~
+inbound | not cleared ils runway 14 approach | ~
+inbound | expect ils runway 14 approach | ~
+inbound | expect ils 14 | ~
+inbound | cleared visual approach runway 14 | ~
+inbound | cleared ils runway 32 approach | ~
+inbound | vectors for the ils runway 14 | ~
+inbound | do not descend below 2000 | ~
+inbound | descend and maintain 2000 after fator | ~
+inbound | cleared ils runway 14 approach after fator | ~
+inbound | cancel | ~
+inbound | squawk 4812 | ~
+final | cleared to land | ~
+final | cleared | ~
+final | land | ~
+final | not cleared to land runway 14 | ~
+final | runway 14 not cleared to land | ~
+final | you are not cleared to land runway 14 | ~
+final | do not land runway 14 | ~
+final | expect landing clearance runway 14 | ~
+final | cleared to land runway 14 hold short of runway 18 | ~
+final | cleared to land runway 14 hold short of charlie | ~
+final | cleared to land runway 14 after the departing 737 | ~
+final | cleared to land runway 14 if the runway is clear | ~
+final | runway 14 runway 32 cleared to land | ~
+final | cleared to land runway 14 or 32 | ~
+final | cleared to land runway 15 | ~
+final | cleared to land any runway | ~
+final | runway 14 cleared to land go around | ~
+final | go around cleared to land runway 14 | ~
+final | do not go around | ~
+final | dont go around | ~
+final | are you clear of runway 14 | ~
+final | clear of runway 14 | ~
+final | runway 18 correction runway 14 cleared to land | ~
+final | american 2448 united 1234 cleared to land runway 14 | ~
+final | nearly cleared to land runway 14 | ~
+final | cleared to land runway 14 due to traffic hold short of runway 18 | ~
+final | runway 14, wind 140 at 9 hold short of runway 18, cleared to land | ~
+final | number two following the cessna hold short of runway 18, runway 14 cleared to land | ~
+pattern | do not turn base | ~
+pattern | dont extend downwind | ~
+pattern | turn base after the 737 | ~
+pattern | not cleared touch and go runway 14 | ~
+vacated | taxi to gate 9 via alpha delta | ~
+vacated | taxi to gate 3 | ~
+vacated | taxi to gate via alpha delta | ~
+vacated | do not taxi to gate 3 via alpha delta | ~
+transit | transition not approved | remain outside the class delta
+transit | do not enter the class delta | remain outside the class delta
+transit | unable transition | remain outside the class delta
+transit | transition denied | remain outside the class delta
+transit | expect transition in five minutes | ~
+transit | stand by for transition | ~
+transit | transition approved after the 737 | ~
+transit | are you clear of the class delta | ~
+transit | clear of the class delta | ~
+transit | fly heading 090 | fly heading 090
+parked | american 1522 push approved no traffic behind you | ~
+parked | american 1522 push approved but hold short of alpha | ~
+parked | american 1522 push approved after the cessna | ~
+parked | american 1522 push not approved | ~
+parked | american 1522 wait to push | ~
+parked | american 1522 ready to push? | ~
+parked | american 1522 say when ready to push | ~
+parked | american 1522 no push | ~
+parked | american 1522 hold off on the push | ~
+parked | american 1522 cancel push | ~
+parked | american 1522 stand by for push | ~
+parked | american 1522 push approved expect runway 15 | ~
+parked | american 1522 push approved runway 14 expect runway 32 | ~
+parked | united 1522 push approved | ~
+ready_to_taxi | taxi onto alpha runway 14 | ~
+ready_to_taxi | taxi to the end of runway 14 via alpha | ~
+ready_to_taxi | taxi to runway 14 via alpha and cleared for takeoff | ~
+ready_to_taxi | taxi to runway 14 via echo | ~
+ready_to_taxi | taxi to runway 14 via alpha follow the cessna | ~
+ready_to_taxi | do not taxi | ~
+ga_ready_to_taxi | taxi to runway 14 via c2 c a but do not cross runway 18 | ~
+taxiing | american 1522 don't stop | ~
+taxiing | american 1522 do not hold position | ~
+taxiing | american 1522 continue | ~
+held | american 1522 go | ~
+crossing_hold | cross runway 18 after traffic | ~
+crossing_hold | you can cross runway 18 in a minute | ~
+crossing_hold | cross runway 18 at alpha | ~
+crossing_hold | prepare to cross runway 18 | ~
+crossing_hold | stand by to cross runway 18 | ~
+ready | american 1522 cleared for takeoff | ~
+ready | american 1522 takeoff | ~
+ready | american 1522 cleared for takeoff runway 32 | ~
+ready | american 1522 not cleared for takeoff runway 14 | ~
+ready | american 1522 ready for takeoff runway 14 | ~
+ready | american 1522 prepare for takeoff runway 14 | ~
+ready | american 1522 be ready for immediate takeoff runway 14 | ~
+ready | american 1522 cleared for takeoff runway 14 after the skyhawk | ~
+ready | american 1522 cleared for takeoff runway 14 in two minutes | ~
+ready | american 1522 cleared for takeoff runway 14 cancel | ~
+ready | american 1522 line up and wait | ~
+ready | american 1522 line up behind the skyhawk and wait runway 14 | ~
+ready | american 1522 position and hold runway 14 | ~
+airborne | american 1522 climb and maintain 5 | ~
+airborne | american 1522 turn left | ~
+airborne | american 1522 turn left heading 400 | ~
+airborne | american 1522 turn left right 180 | ~
+inbound | 2448 ils 14 | ~
+inbound | american 2448 expect ils 14 | ~
+inbound | american 2448 cleared visual approach runway 14 | ~
+inbound | american 2448 slow to 1800 | ~
+inbound | american 2448 cleared to land runway 14 when established | ~
+final | american 2448 cleared to land | ~
+final | american 2448 do not land | ~
+final | american 2448 don't go around | ~
+final | american 2448 cleared to land runway 18 | ~
+final | american 2448 cleared to land runway 14 go around | ~
+vacated | american 2448 taxi to gate 9 via alpha delta | ~
+pattern | skyhawk 3ab extend downwind tower will call your base | ~
+transit | n81rt transition approved after the 737 | ~
+transit | n81rt stand by | ~
+transit | n81rt expect transition approval | ~
+parked | push clear | ~
+parked | go ahead | ~
+parked | go for it | ~
+parked | push approved, tail north | ~
+parked | push approved, face east | ~
+parked | push approved facing south | ~
+ready_to_taxi | alpha to runway 14 | ~
+ready_to_taxi | runway 14 alpha | ~
+ready_to_taxi | taxi to runway 14 with alpha | ~
+ready_to_taxi | taxi to the runway via alpha | ~
+ready_to_taxi | taxi to runway 14 via da | ~
+ready_to_taxi | taxi to runway 14 via dca | ~
+ready_to_taxi | taxi to runway 14 left on delta right on alpha | ~
+ready_to_taxi | taxying to runway 14 via alpha | ~
+taxiing | hold short | ~
+held | go ahead | ~
+crossing_hold | cross the runway | ~
+crossing_hold | cross now | ~
+crossing_hold | clear to cross | ~
+crossing_hold | expedite crossing runway 18 | ~
+ready | enter runway 14 line up and wait | ~
+ready | line up behind the 737 runway 14 | ~
+ready | cleared for to runway 14 | ~
+ready | cleared to go runway 14 | ~
+ready | cleared for departure | ~
+ready | american 1522 cleared for takeoff runway 14 contact departure | ~
+lined_up | cancel line up | ~
+airborne | fly 180 | ~
+inbound | descending 2500 | ~
+inbound | descend at your discretion to 2000 | ~
+final | clear to land | ~
+final | landing clearance runway 14 | ~
+final | runway 14 is yours cleared to land | ~
+final | runway 14, clear | ~
+final | cancel landing | ~
+final_cleared | cancel your clearance | ~
+ga_vacated | taxi back via alpha charlie charlie two | ~
+transit | cleared in | ~
+transit | proceed | ~
+transit | approved, maintain 2000 or above | ~

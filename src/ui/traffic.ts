@@ -1,6 +1,7 @@
 // Display facts per aircraft, derived labels, and clearly marked sample traffic.
 import type { World, Aircraft } from "../sim/world";
 import { INACTIVE } from "../sim/safety";
+import { awaitingTransit, insideClassD } from "../sim/transit";
 import { NODES, GATE_LABELS, findEdge, spokenTaxiway, spokenRunway, uvToXY, type XY } from "../airport/kmfe";
 
 export type FlightInfo = { route: string; squawk: string; kind: string };
@@ -19,6 +20,7 @@ const FIXED_INFO: Record<string, FlightInfo> = {
   UAL1840: { route: "MFE ↔ IAH", squawk: "3742", kind: "Airline" },
   N55QQ: { route: "Flight school · VFR", squawk: "1200", kind: "Training" },
   N44HV: { route: "Flight school · VFR", squawk: "1200", kind: "Training" },
+  N81RT: { route: "Crossing · VFR", squawk: "1200", kind: "Transit" },
   N73MC: { route: "Visitor · VFR", squawk: "1200", kind: "Visitor" },
 };
 
@@ -55,6 +57,7 @@ const PHASE_TEXT: Record<Aircraft["phase"], string> = {
   disabled: "Disabled · collision",
   removed: "Removed",
   inbound: "Inbound",
+  transit: "Crossing",
   pattern: "In the traffic pattern",
   gone: "Left the area",
 };
@@ -82,6 +85,12 @@ export function statusText(a: Aircraft): string {
     const cleared = a.landingCleared && a.landingType === "touch_and_go" ? " · cleared touch-and-go" : "";
     return `${side} ${LEG_TEXT[a.pattern.leg]}${cleared}`;
   }
+  if (a.phase === "transit" && a.transit) {
+    const t = a.transit;
+    if (t.done || t.leaving) return "Leaving the area";
+    if (t.cleared) return insideClassD(a) ? "Crossing the Class D" : "Cleared to cross the Class D";
+    return t.told ? "Told to remain outside the Class D" : "Requests to cross the Class D";
+  }
   if (a.phase === "parked") {
     const gate = GATE_LABELS[a.node];
     return `${gate ? `Gate ${gate}` : "Ramp"} · ${a.pendingRequest ? "Push requested" : "Parked"}`;
@@ -90,7 +99,7 @@ export function statusText(a: Aircraft): string {
 }
 
 export const isAirborne = (a: Aircraft) =>
-  a.phase === "airborne" || a.phase === "final" || a.phase === "go_around" || a.phase === "pattern" || a.phase === "inbound";
+  a.phase === "airborne" || a.phase === "final" || a.phase === "go_around" || a.phase === "pattern" || a.phase === "inbound" || a.phase === "transit";
 
 // Aircraft that have left the area, or were removed, stay in the world for the record but are not shown or worked.
 export const isGone = (a: Aircraft) => INACTIVE.includes(a.phase);
@@ -120,7 +129,7 @@ export function nextActiveAircraft(w: World, fromId: string): string {
 // A parked aircraft is calling only when it has asked for pushback.
 export function pendingOn(a: Aircraft): "ground" | "tower" | null {
   if ((a.phase === "parked" && a.pendingRequest) || a.phase === "ready_to_taxi" || a.phase === "crossing_hold") return "ground";
-  if (a.phase === "ready_for_departure" || (a.phase === "final" && !a.landingCleared)) return "tower";
+  if (a.phase === "ready_for_departure" || (a.phase === "final" && !a.landingCleared) || awaitingTransit(a)) return "tower";
   return null;
 }
 
@@ -154,6 +163,8 @@ export function sampleInstruction(w: World, id: string): string {
       return `${who}, runway 14, cleared for takeoff.`;
     case "final":
       return a.landingCleared ? "" : `${who}, runway 14, cleared to land.`;
+    case "transit":
+      return awaitingTransit(a) ? `${who}, transition approved, maintain 2000.` : "";
     case "inbound":
       // Vector onto the localizer and clear the approach (plan 9.5), or slow down once cleared.
       return a.approachCleared

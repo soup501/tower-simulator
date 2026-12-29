@@ -2,13 +2,14 @@
 import type { World, Aircraft } from "../sim/world";
 import {
   NODES, EDGES, APRONS, BUILDINGS, TOWER, HOT_SPOT_1, TAXIWAY_LABELS, GATE_LABELS,
-  RUNWAY_14_32, RUNWAY_18_36, RUNWAY_DIR, RUNWAY_NORMAL, FLIGHT_SCHOOL_LABEL, fromChart, uvToXY, type XY,
+  RUNWAY_14_32, RUNWAY_18_36, RUNWAY_DIR, RUNWAY_NORMAL, FLIGHT_SCHOOL_LABEL, ARP, fromChart, uvToXY, type XY,
 } from "../airport/kmfe";
 import { FIXES, APPROACH_GATE_U, THRESHOLD_U } from "../airport/procedures";
 import { perfFor } from "../sim/perf";
 import { KT, trueToMag, magToTrue } from "../sim/flight";
 import { C, FLIGHT_COLOR, tint } from "./theme";
 import { isAirborne, SAMPLE_TRANSIT } from "./traffic";
+import { CLASS_D_NM } from "../sim/transit";
 import { runwayOccupants } from "../sim/safety";
 import { dangers } from "../sim/radar";
 
@@ -23,7 +24,6 @@ export interface TrailPoint { x: number; y: number; altFt: number }
 export interface MapView { rangeNM: number; trails: Record<string, TrailPoint[]>; zoom?: number }  // zoom 1 fits the view; more shows detail
 
 const NM = 1852;
-const ARP = fromChart(424, 767); // charted airport reference point
 const LOW_FT = 2000;             // surface map: airborne aircraft below this are drawn with an altitude tag
 const HALF_LEN = RUNWAY_14_32.lengthM / 2;
 const VERTICAL_DEADBAND_FT = 150;
@@ -294,7 +294,7 @@ function drawAirspace(c: HTMLCanvasElement, world: World, selected: string, view
     g.setLineDash([]);
   };
   if (view.rangeNM >= 15) circle(14.1, C.ridge, [2, 5]);
-  circle(4.1, C.teal, [5, 3], C.water);
+  circle(CLASS_D_NM, C.teal, [5, 3], C.water);
 
   // Magnetic compass rose on the outermost ring shown: a tick every 10 degrees, a label every 30, so headings can be read off the map.
   const roseNM = view.rangeNM >= 15 ? 14.1 : 4.1;

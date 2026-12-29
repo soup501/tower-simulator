@@ -44,6 +44,7 @@ export function Panel({ name, world, onClose, onRestart }: { name: PanelName; wo
               <li>Taxi to runway 14 via Alpha, hold short runway 14</li>
               <li>Taxi to runway 14 via Charlie two, Charlie, Alpha (flight school)</li>
               <li>Cross runway 18 at Charlie two</li>
+              <li>Hold short of runway 18 (alone, or at the end of a taxi route: the aircraft stops there until it is cleared to cross)</li>
               <li>Runway 14, line up and wait</li>
               <li>Runway 14, cleared for takeoff</li>
               <li>Runway 14, cleared to land</li>
@@ -56,7 +57,9 @@ export function Panel({ name, world, onClose, onRestart }: { name: PanelName; wo
               <li>Turn base</li>
               <li>Cleared ILS runway 14 approach (an arrival turns to join the localizer by itself)</li>
               <li>Enter left base runway 14</li>
+              <li>Transition approved, or remain outside the Class Delta (an aircraft asking to cross)</li>
             </ul>
+            <p>These are examples, not fixed sentences. Commas, capitals, word order and small typing errors do not matter, so <b>american 1522 push approved expect runway 14</b> does the same as <b>American 1522, pushback and start approved, expect runway 14</b>. When your words were read as another command, the reply says which. Say the runway and the taxi route in full. Nothing is issued for a question, a "not", a condition such as "after the landing traffic", or a word the game does not know.</p>
             <p>There is one desk. Type any instruction: it goes out as Ground, Tower or Approach, worked out from the words and the aircraft. Say the callsign, or select the aircraft first. An aircraft is never chosen for you when the one selected cannot take the instruction. <span className="tag">STUB</span> The guided opening is not implemented yet.</p>
             <p>Approach distances on the map are approximate, not surveyed positions, and the 2,000 ft vectoring floor is a game value. The pattern altitudes are game values too, not published KMFE procedures.</p>
           </>
