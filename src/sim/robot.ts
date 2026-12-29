@@ -6,6 +6,7 @@ import { interpret } from "../radio/interpret";
 import { findEdge, findRoute, spokenTaxiway, uvToXY } from "../airport/kmfe";
 import { gateRefusal, GATE_COUNT } from "./spawn";
 import { isFlying, runwayOccupants } from "./safety";
+import { awaitingTransit } from "./transit";
 import { THRESHOLD_U } from "../airport/procedures";
 
 const TICKS_PER_MIN = 600;              // 100 ms ticks
@@ -30,7 +31,7 @@ const GROUND: Phase[] = [
   "parked", "pushing", "ready_to_taxi", "taxiing", "crossing_hold", "holding_short", "ready_for_departure",
   "lined_up", "rolling", "landing", "exiting", "vacated", "rejecting",
 ];
-const FLYING: Phase[] = ["airborne", "inbound", "pattern", "final", "go_around"];
+const FLYING: Phase[] = ["transit", "airborne", "inbound", "pattern", "final", "go_around"];
 const INCIDENT_KINDS: IncidentKind[] = ["go_around_traffic", "landing_occupied", "takeoff_occupied", "collision", "loss_of_separation", "mid_air", "ground_conflict"];
 
 export interface RobotReport {
@@ -154,6 +155,9 @@ function decide(w: World, ac: Aircraft, s: RobotState, tick: number, rep: Robot)
         text: ac.type === "C172" ? "left closed traffic approved, runway 14, cleared for takeoff" : "runway 14, cleared for takeoff",
       };
     }
+
+    case "transit":
+      return awaitingTransit(ac) ? { action: "transition", text: "transition approved, maintain 2000" } : null;
 
     case "inbound": {
       if (!ac.flight || ac.approachCleared) return null;

@@ -94,9 +94,117 @@ describe("reroute while taxiing", () => {
     expect(r.world.aircraft.N123AB.path[r.world.aircraft.N123AB.path.length - 1]).toBe(hold);
   });
 
+  it.each([
+    ["a new route", "taxi via Alpha"],
+    ["a new runway and route", "change to runway 32, taxi via Alpha"],
+  ])("%s ends hold position, and the aircraft moves again", (_, order) => {
+    const held = interpret(taxiing(), "Skyhawk one two three alpha bravo, hold position", "N123AB").world;
+    const r = interpret(held, `Skyhawk one two three alpha bravo, ${order}`, "N123AB");
+    expect(r.ok).toBe(true);
+    expect(r.world.aircraft.N123AB.held).toBe(false);
+    expect(run(r.world, 300).aircraft.N123AB.node).not.toBe(held.aircraft.N123AB.node);
+  });
+
+  it("a refused route leaves the aircraft held", () => {
+    const held = interpret(taxiing(), "Skyhawk one two three alpha bravo, hold position", "N123AB").world;
+    const r = interpret(held, "Skyhawk one two three alpha bravo, taxi via Delta", "N123AB");
+    expect(r.ok).toBe(false);
+    expect(r.world.aircraft.N123AB.held).toBe(true);
+  });
+
   it("refuses a reroute when not taxiing", () => {
     const r = interpret(createWorld("ga"), "Skyhawk one two three alpha bravo, taxi via Alpha", "N123AB");
     expect(r.ok).toBe(false);
+  });
+});
+
+describe("hold short of the runway on the way", () => {
+  const ac = (w: World) => w.aircraft.N123AB;
+
+  it("is read back, and the aircraft stops there until it is cleared to cross", () => {
+    const r = interpret(createWorld("ga"), "Cessna 123AB, runway 14, taxi via charlie 2, charlie, alpha, hold short of runway 18", "N123AB");
+    expect(r.ok).toBe(true);
+    expect(r.world.radio[r.world.radio.length - 1].text).toBe("Taxi to runway one four via Charlie two, Charlie, Alpha, hold short runway one eight, Skyhawk one two three alpha bravo.");
+    const there = run(r.world, 1200);
+    expect(ac(there).phase).toBe("crossing_hold");
+    const over = interpret(there, "Skyhawk one two three alpha bravo, cross runway 18 at charlie two", "N123AB");
+    expect(over.ok).toBe(true);
+    expect(ac(run(over.world, 6000)).phase).toBe("ready_for_departure");
+  });
+
+  it("takes back a crossing clearance the aircraft still has", () => {
+    const cleared = interpret(createWorld("ga"), "N123AB, runway 14, taxi via C2, C, A, cross runway 18 at C2", "N123AB").world;
+    const again = { ...cleared, aircraft: { N123AB: { ...createWorld("ga").aircraft.N123AB, authorizedCrossings: ac(cleared).authorizedCrossings } } };
+    expect(ac(again).authorizedCrossings).toHaveLength(1);
+    const r = interpret(again, "N123AB, runway 14, taxi via C2, C, A, hold short of runway 18", "N123AB");
+    expect(ac(run(r.world, 1200)).phase).toBe("crossing_hold");
+  });
+
+  it("is refused when that runway is not on the route", () => {
+    const w = createWorld("arrival");
+    const jet = { ...w, aircraft: { AAL2448: { ...w.aircraft.AAL2448, phase: "ready_to_taxi" as const, frequency: "ground" as const, node: "G3", path: [] } } };
+    const r = interpret(jet, "American 2448, taxi to runway 14 via Alpha, hold short of runway 18", "AAL2448");
+    expect(r.ok).toBe(false);
+    expect(r.message).toBe("Unable, runway one eight is not on this route.");
+    expect(r.world.aircraft).toEqual(jet.aircraft);
+  });
+
+  it("works on the way back to the flight school", () => {
+    const w = createWorld("ga");
+    const vacated = { ...w, aircraft: { N123AB: { ...ac(w), phase: "vacated" as const, frequency: "ground" as const, node: "A3J", path: [] } } };
+    const r = interpret(vacated, "Skyhawk 123AB, taxi to the flight school via Alpha, Charlie, Charlie two, hold short of runway 18", "N123AB");
+    expect(r.ok).toBe(true);
+    expect(r.world.radio[r.world.radio.length - 1].text).toContain("Charlie two, hold short runway one eight, Skyhawk");
+    expect(ac(run(r.world, 6000)).phase).toBe("crossing_hold");
+  });
+
+  it("on the way back to the flight school the crossing may be cleared with the taxi route", () => {
+    const w = createWorld("ga");
+    const vacated = { ...w, aircraft: { N123AB: { ...ac(w), phase: "vacated" as const, frequency: "ground" as const, node: "A3J", path: [] } } };
+    const r = interpret(vacated, "Skyhawk 123AB, taxi to the flight school via Alpha, Charlie, Charlie two, cross runway 18 at Charlie two", "N123AB");
+    expect(r.ok).toBe(true);
+    expect(r.world.radio[r.world.radio.length - 1].text).toContain("Charlie two, cross runway one eight at Charlie two, Skyhawk");
+    let w2 = r.world;
+    for (let i = 0; i < 6000 && ac(w2); i++) {
+      w2 = step(w2);
+      expect(ac(w2)?.phase).not.toBe("crossing_hold");
+    }
+    for (const no of ["cross runway 18 at Delta", "cross runway 36 at Charlie one"]) {
+      const refused = interpret(vacated, `Skyhawk 123AB, taxi to the flight school via Alpha, Charlie, Charlie two, ${no}`, "N123AB");
+      expect(refused.ok, no).toBe(false);
+      expect(refused.world.aircraft, no).toEqual(vacated.aircraft);
+    }
+  });
+
+  const onItsWay = () => interpret(createWorld("ga"), "N123AB, runway 14, taxi via C2, C, A, cross runway 18 at C2", "N123AB").world;
+
+  it("said by itself takes back the crossing clearance, until the aircraft is on the crossing", () => {
+    const w = onItsWay();
+    expect(ac(w).authorizedCrossings).toHaveLength(1);
+    const r = interpret(w, "Skyhawk 123AB, hold short of runway 18 at Charlie two, traffic on final", "N123AB");
+    expect(r.ok).toBe(true);
+    expect(r.world.radio[r.world.radio.length - 1].text).toBe("Hold short runway one eight at Charlie two, Skyhawk one two three alpha bravo.");
+    expect(ac(run(r.world, 1200)).phase).toBe("crossing_hold");
+
+    let crossing = w;
+    for (let i = 0; i < 1200 && ac(crossing).node !== "C2_E"; i++) crossing = step(crossing);
+    crossing = step(crossing);
+    const late = interpret(crossing, "Skyhawk 123AB, hold short of runway 18", "N123AB");
+    expect(late.message).toBe("Unable, we are already crossing runway one eight.");
+    expect(late.world.aircraft).toEqual(crossing.aircraft);
+    expect(ac(run(late.world, 6000)).phase).toBe("ready_for_departure");
+  });
+
+  it("is read back for the runway the route leads to, and refused for any other place", () => {
+    const w = onItsWay();
+    const r = interpret(w, "Skyhawk 123AB, hold short of runway 14", "N123AB");
+    expect(r.world.radio[r.world.radio.length - 1].text).toContain("Hold short runway one four, Skyhawk");
+    expect(ac(r.world).authorizedCrossings).toHaveLength(1);
+    for (const no of ["hold short of runway 32", "hold short of runway 18 at Delta", "hold short of runway 14 at Alpha four", "hold short of Charlie"]) {
+      const refused = interpret(w, `Skyhawk 123AB, ${no}`, "N123AB");
+      expect(refused.ok, no).toBe(false);
+      expect(refused.world.aircraft, no).toEqual(w.aircraft);
+    }
   });
 });
 

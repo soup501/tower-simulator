@@ -63,30 +63,34 @@ export function normalize(raw: string): { callsign: string | null; body: string 
   return { callsign, body: s.replace(/\s*,\s*/g, ", ").trim() };
 }
 
-// Informational add-ons (wind, traffic, wake turbulence, sequence, prompt, station, courtesy) change
-// nothing about the instruction, so they are removed before matching.
+// Remarks change nothing about the instruction, so they are removed before matching. A remark may run on for several
+// words, but never over an instruction: "due to traffic hold short of runway 18" is not a remark.
+const REMARKS = [
+  /(?<!^expect .*) due to [^,]*$/,
+  /^wind [^,]*, /,
+  /(?<=^go around), you appear.*$/,
+  /, caution wake turbulence(?:, departing [^,]*)?$/,
+  /, traffic.*$/,
+  /, (?:wind|altimeter|no delay|without delay|not in sight|equipment standing by)[^,]*/g,
+  /^number (?:one|two|three|\d)(?: following [^,]*)?, /,
+  /, number (?:one|two|three|\d)(?: following [^,]*)?/g,
+];
+const INSTRUCTION = /\b(?:cleared|cross|line up|taxi|hold (?:short|position)|go around|turn|climb|descend|maintain|contact|squawk|expect|cancel|disregard|correction|don't|not(?! in sight))\b/;
+
 function stripInformation(body: string): string {
-  return body
+  const s = body
     .replace(/^(?:mcallen )?(?:ground|tower|approach|departure), /, "")
     .replace(/^(?:good (?:morning|afternoon|evening|day)|hello|hi|hey), /, "")
     .replace(/\btake off\b/g, "takeoff")
     .replace(/cleared for immediate takeoff/g, "cleared for takeoff")
     .replace(/ full length\b/g, "")
-    .replace(/^(?!expect )(.*) due to [^,]*$/, "$1")
     .replace(/(?<!^taxi) (?:without|no) delay$/, "")
     .replace(/^cleared to taxi to /, "taxi to ")
     .replace(/^runway (\d\d),? taxi via /, "taxi to runway $1 via ")
     .replace(/^at (.+?), cross runway (\d\d)$/, "cross runway $2 at $1")
     .replace(/^cleared to cross /, "cross ")
-    .replace(/^you(?:'re| are) /, "")
-    .replace(/^wind [^,]*, /, "")
-    .replace(/^go around, you appear.*$/, "go around")
-    .replace(/, caution wake turbulence(?:, departing [^,]*)?$/, "")
-    // A traffic remark may run to the end, but never over a later instruction.
-    .replace(/, traffic(?!.*\b(?:cleared|cross|line up|taxi|hold short|go around|turn|climb|descend|maintain|contact|squawk|expect)\b).*$/, "")
-    .replace(/, (?:wind|altimeter|no delay|without delay|not in sight|equipment standing by)[^,]*/g, "")
-    .replace(/^number (?:one|two|three|\d)(?: following [^,]*)?, /, "")
-    .replace(/, number (?:one|two|three|\d)(?: following [^,]*)?/g, "");
+    .replace(/^you(?:'re| are) /, "");
+  return REMARKS.reduce((text, remark) => text.replace(remark, (said) => (INSTRUCTION.test(said) ? said : "")), s);
 }
 
 // "runway 14, cleared to land" means the same as "cleared to land runway 14".
@@ -125,9 +129,11 @@ function parseCore(raw: string): ParseResult {
   }
 
   // Taxi to a hold, optionally with one named crossing and a hold short.
-  m = body.match(new RegExp(`^taxi to runway ${RUNWAY} via (.+?)(?:, cross runway ${CROSSING_RUNWAY}(?: at ([a-z0-9 ]+))?)?(?:, hold short(?: of)? runway ${RUNWAY})?$`));
+  m = body.match(new RegExp(`^taxi to runway ${RUNWAY} via (.+?)(?:, cross runway ${CROSSING_RUNWAY}(?: at ([a-z0-9 ]+))?)?(?:, hold short(?: of)? runway ${RUNWAY}(?: at ([a-z0-9 ]+))?)?$`));
   if (m) {
-    const [, rw, viaText, crossRw, crossAt, holdRw] = m;
+    const [, rw, viaText, crossRw, crossAt, holdRw, holdAt] = m;
+    if (holdAt !== undefined && !taxiwayName(holdAt)) return unclear;
+    const line = `hold short runway ${holdRw ?? rw}${holdAt ? ` at ${taxiwayName(holdAt)}` : ""}`;
     const sc = splitCross(viaText);
     if (!sc || sc.cross) return unclear;
     const route = sc.route;
@@ -138,10 +144,19 @@ function parseCore(raw: string): ParseResult {
       cross = `, cross runway ${crossRw}${at ? ` at ${at}` : ""}`;
     }
     if (holdRw && holdRw !== rw) {
-      // Understood, but a hold on a different runway than the taxi target is not simulated.
+      // "Hold short of runway 18" on the way: the aircraft stops there until it is cleared to cross.
+      if (!cross && ["18", "36"].includes(holdRw)) return ok(`taxi to runway ${rw} via ${route.join(", ")}, ${line}`);
+      // Understood, but no taxiway crosses the other runway.
       return { status: "recognized", callsign, phrase: `Taxi to runway ${rw} via ${route.join(", ")}${cross}, hold short runway ${holdRw}` };
     }
-    return ok(`taxi to runway ${rw} via ${route.join(", ")}${cross}, hold short runway ${rw}`);
+    return ok(`taxi to runway ${rw} via ${route.join(", ")}${cross}, ${line}`);
+  }
+
+  // G-HOLDSHORT: said by itself.
+  m = body.match(new RegExp(`^hold short(?: of)? runway ${RUNWAY}(?: at ([a-z0-9 ]+))?$`));
+  if (m) {
+    const at = m[2] === undefined ? null : taxiwayName(m[2]);
+    return m[2] !== undefined && !at ? unclear : ok(`hold short runway ${m[1]}${at ? ` at ${at}` : ""}`);
   }
 
   m = body.match(new RegExp(`^cross runway ${CROSSING_RUNWAY}(?: at ([a-z0-9 ]+))?$`));
@@ -170,8 +185,11 @@ function parseCore(raw: string): ParseResult {
   if (rwch && parseRoute(rwch[2])) return ok(`change to runway ${rwch[1]}, taxi via ${parseRoute(rwch[2])!.join(", ")}`);
   // G-TAXIPLACE: from the runway to the gate or ramp.
   // General aviation: the flight school stand. "GA", "general aviation", and "ramp" all mean it here.
-  const ga = body.match(/^taxi to (?:the )?(?:(?:general aviation|ga) (?:parking|ramp)|flight school|ramp) via (.+)$/);
-  if (ga && parseRoute(ga[1])) return ok(`taxi to flight school via ${parseRoute(ga[1])!.join(", ")}`);
+  const ga = body.match(/^taxi to (?:the )?(?:(?:general aviation|ga) (?:parking|ramp)|flight school|ramp) via (.+?)(?:, (cross|hold short)(?: of)? runway (18|36)(?: at ([a-z0-9 ]+))?)?$/);
+  if (ga && parseRoute(ga[1]) && (ga[4] === undefined || taxiwayName(ga[4]))) {
+    const line = ga[2] ? `, ${ga[2]} runway ${ga[3]}${ga[4] ? ` at ${taxiwayName(ga[4])}` : ""}` : "";
+    return ok(`taxi to flight school via ${parseRoute(ga[1])!.join(", ")}${line}`);
+  }
   const numbered = body.match(/^taxi to gate (1|2|3|4|5|6|one|two|three|four|five|six) via (.+)$/);
   if (numbered && parseRoute(numbered[2])) {
     const n = { one: "1", two: "2", three: "3", four: "4", five: "5", six: "6" }[numbered[1]] ?? numbered[1];

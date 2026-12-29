@@ -1,11 +1,12 @@
 // Traffic director (scenario plan steps 3 to 5). Runs only in the three shift worlds. Every decision is a seeded draw,
 // so the same seed repeats the same shift. It turns parked airliners around, starts airline departures from free
-// gates, sends flight school Cessnas out from the ramp, brings in visitors, and forgets flights that have left the record.
+// gates, sends flight school Cessnas out from the ramp, brings in visitors that land or cross, and forgets flights that have left the record.
 import { NODES, uvToXY, xyToUV } from "../airport/kmfe";
 import { FIXES, THRESHOLD_U } from "../airport/procedures";
 import { KT, NM, norm360 } from "./flight";
-import { AIRLINE_FLIGHTS, AIRLINE_IDS, GA_FLIGHTS, GA_IDS, VISITOR } from "./flights";
+import { AIRLINE_FLIGHTS, AIRLINE_IDS, GA_FLIGHTS, GA_IDS, TRANSIT, VISITOR } from "./flights";
 import { clearOfTraffic, gateOccupied, gatesTaken, GATE_COUNT, MAX_ACTIVE_SHIFT } from "./spawn";
+import { transitEntry, TRANSIT_ALT_FT, TRANSIT_KT } from "./transit";
 import { nextRandom } from "./rng";
 import { INACTIVE } from "./safety";
 import { DIRECTOR_CHECK_TICKS, FIRST_DIRECTOR_TICK, SHIFTS, type ShiftName } from "./shifts";
@@ -153,6 +154,23 @@ export function directorStep(w: World): World {
       };
       aircraft[ac.id] = ac;
       say({ channel: "approach", from: ac.callsign, text: `Valley Approach, ${ac.spoken}, one zero miles north, two thousand five hundred, inbound for landing.`, aircraftId: ac.id });
+    }
+  }
+
+  // Crossings: a light aircraft ten miles out asks to cross the Class D without landing.
+  // These draws come from the seed and the tick, not the shared stream, so crossings never reshuffle the other traffic.
+  const crossing = nextRandom((Math.imul(world.seed ?? 1, 2654435761) + tick) >>> 0);
+  if (crossing.value < chance(profile.transitsPerHour) && !full()) {
+    const here = aircraft[TRANSIT.callsign];
+    const to = nextRandom(crossing.state).value < 0.5 ? "east" : "west";
+    const { pos, headingDeg } = transitEntry(to);
+    if ((!here || INACTIVE.includes(here.phase)) && clearOfTraffic(pos, TRANSIT_ALT_FT, Object.values(aircraft))) {
+      const ac: Aircraft = {
+        ...baseAircraft(TRANSIT.callsign, TRANSIT.spoken, TRANSIT.type, "FS", headingDeg),
+        node: "", phase: "transit", frequency: "tower", pos, ...xyToUV(pos), altFt: TRANSIT_ALT_FT, speedMs: TRANSIT_KT * KT, transit: { to },
+      };
+      aircraft[ac.id] = ac;
+      say({ channel: "tower", from: ac.callsign, text: `McAllen Tower, ${ac.spoken}, one zero miles ${to === "east" ? "west" : "east"}, two thousand, request transition ${to}bound through the class delta.`, aircraftId: ac.id });
     }
   }
 

@@ -28,5 +28,8 @@ export const GA_FLIGHTS: FlightTemplate[] = [
 // A visiting light aircraft: flies in from outside, lands, and parks at the flight school ramp.
 export const VISITOR: FlightTemplate = { callsign: "N73MC", spoken: "Skyhawk seven three mike charlie", type: "C172" };
 
+// Crosses the Class D without landing (transit.ts). There is one, so two never meet head-on on the same track.
+export const TRANSIT: FlightTemplate = { callsign: "N81RT", spoken: "Skyhawk eight one romeo tango", type: "C172" };
+
 export const AIRLINE_IDS = new Set(AIRLINE_FLIGHTS.map((f) => f.callsign));
 export const GA_IDS = new Set(GA_FLIGHTS.map((f) => f.callsign));

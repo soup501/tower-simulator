@@ -11,6 +11,7 @@ import { xyToUV } from "../airport/kmfe";
 import { THRESHOLD_U, FIX_NM, type FixId } from "../airport/procedures";
 import { perfFor, LIGHT_PERF } from "../sim/perf";
 import { baseLegPoint } from "../sim/approach";
+import { answerTransit } from "../sim/transit";
 import type { CommandResult } from "./commands";
 import type { Position } from "./position";
 import { readbackOf, altitudeSpoken, numberSpoken } from "./readback";
@@ -53,6 +54,8 @@ export type AirKind =
   // Added in this stage
   | { kind: "runway_heading" }
   // Understood, no flight effect
+  // Crossing the Class D without landing: permission, or "remain outside"
+  | { kind: "transition"; approved: boolean; bound?: string }
   | { kind: "report"; position: string }
   | { kind: "info"; text: string }
   // A later part of a go-around that is not understood
@@ -62,7 +65,9 @@ export type AirKind =
 export type AirInstruction = AirKind & { source?: string };
 
 const LABEL: Record<Position, string> = { ground: "Ground", tower: "Tower", approach: "Approach" };
-const FLYING = ["airborne", "go_around", "inbound"];
+const FLYING = ["airborne", "go_around", "inbound", "transit"];
+// What a crossing aircraft can be told; it is not landing, so approach and pattern instructions do not fit.
+const TRANSIT_KINDS: AirKind["kind"][] = ["transition", "heading", "runway_heading", "altitude", "speed", "resume_own", "frequency_approved", "report"];
 const CLOSED_TRAFFIC_NM = 15; // airborne entries (downwind, base, straight in) are accepted within this distance of the field
 const FLYING_ALL = ["airborne", "go_around", "inbound", "pattern", "final"];
 const GROUND_READY = ["holding_short", "ready_for_departure", "lined_up", "rolling"];
@@ -124,6 +129,11 @@ function clauseOf(text: string, approach: boolean): AirInstruction {
     if (a) return a;
   }
   if (/^(?:go around|going around)$/.test(source)) return as({ kind: "go_around" });
+  // Class D transitions. Whole phrases only, so "transition not approved" is never an approval.
+  if (/^(?:(?:class (?:delta|d) |(?:east|west)bound )?transition(?: (?:east|west)bound)?(?: through the class (?:delta|d)(?: airspace)?)? approved|(?:cleared (?:to (?:enter|transition|cross)|into|through)|proceed through)(?: the)?(?: mcallen)?(?: class)? (?:delta|d)(?: airspace)?|cleared to transition)(?: (?:east|west)bound)?$/.test(source)) {
+    return as({ kind: "transition", approved: true, bound: source.match(/\b(east|west)bound\b/)?.[1] });
+  }
+  if (/^remain outside(?: of)?(?: the)?(?: mcallen)?(?: class)? (?:delta|d)(?: airspace)?(?: and stand ?by)?$/.test(source)) return as({ kind: "transition", approved: false });
   if (source === "fly runway heading") return as({ kind: "runway_heading" });
   let m = source.match(/^(?:turn (left|right) |(left|right) )?(?:fly )?heading (\d+)$/);
   if (m) {
@@ -294,7 +304,14 @@ function approachRefusal(ins: AirInstruction, ac: Aircraft): string | null {
 // checked by refusal(). Returns the reason, or null.
 function phaseRefusal(ins: AirInstruction, ac: Aircraft): string | null {
   const pat = ac.pattern;
+  if (ac.phase === "transit" && !TRANSIT_KINDS.includes(ins.kind)) return "we are only crossing, not landing";
   switch (ins.kind) {
+    case "transition": {
+      const answer = answerTransit(ac, ins.approved);
+      if ("reason" in answer) return answer.reason;
+      // "Eastbound transition approved" to an aircraft that is going west is a mistake to point out.
+      return ins.bound && ins.bound !== ac.transit!.to ? `we are ${ac.transit!.to}bound` : null;
+    }
     case "heading":
     case "runway_heading":
     case "altitude":
@@ -310,6 +327,7 @@ function phaseRefusal(ins: AirInstruction, ac: Aircraft): string | null {
       if (GROUND_READY.includes(ac.phase) || ac.phase === "taxiing") return null;
       // An airborne aircraft within 15 NM of the field may join the closed traffic on downwind (plan 8.3). Jets too.
       if (ac.phase === "airborne") return Math.hypot(ac.pos.x, ac.pos.y) > CLOSED_TRAFFIC_NM * NM ? "you are too far from the airport for closed traffic" : null;
+      if (ac.phase === "pattern") return "you are already in the traffic pattern";
       return "closed traffic is only approved before takeoff or within six miles of the field";
     case "traffic_side":
       if (GROUND_READY.includes(ac.phase)) return pat ? null : "closed traffic is not approved";
@@ -463,6 +481,10 @@ function applyPattern(a: Aircraft, ins: AirInstruction, w: World): Step {
 }
 
 function applyOne(a: Aircraft, ins: AirInstruction, w: World): Step {
+  if (ins.kind === "transition") {
+    const answer = answerTransit(a, ins.approved);
+    return { ac: "ac" in answer ? answer.ac : a };
+  }
   // On approach a base turn is a vector to the base leg; in the pattern it starts the base turn.
   if ((ins.kind === "turn_base" || ins.kind === "landing" || ins.kind === "straight_in") && a.phase === "inbound") return { ac: applyInbound(a, ins) };
   // An airborne aircraft asked for a base leg or a straight-in joins the approach as an arrival (plan 9.5).

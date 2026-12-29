@@ -18,9 +18,9 @@ const ALL: Family[] = [
   ...PATTERN, ...LANDING, ...AFTER_EMERGENCY, ...APPROACH_BASIC, ...APPROACH_PROC, ...EXTRA,
 ];
 
-function single(clause: string): string | null {
+function single(clause: string, families = ALL): string | null {
   const c = clause.replace(/^if able /, "").trim();
-  for (const [re, make] of ALL) {
+  for (const [re, make] of families) {
     const m = c.match(re);
     if (!m) continue;
     const out = make(m);
@@ -59,6 +59,23 @@ function recognizeBody(body: string): string | null {
 function recognizeAnd(part: string): string | null {
   const parts = part.split(" and ").map((p) => p.trim());
   if (parts.length < 2) return null;
-  const phrases = parts.map(single);
+  const phrases = parts.map((p) => single(p));
   return phrases.every((p): p is string => p !== null) ? phrases.join(" and ") : null;
+}
+
+// The same phrases typed without commas: the words are divided into as few recognized phrases as possible.
+let withoutCommas: Family[] | undefined;
+export function recognizeWithoutCommas(body: string): string | null {
+  withoutCommas ??= ALL.map(([re, make]) => [new RegExp(re.source.replace(/,\?? /g, " "), re.flags), make]);
+  const words = body.replace(/,/g, "").split(" ").filter(Boolean);
+  const rest: (string[] | null)[] = [...words.map(() => null), []]; // the phrases from each word to the end
+  for (let i = words.length - 1; i >= 0; i--) {
+    if (i > 0 && ["and", "then"].includes(words[i])) rest[i] = rest[i + 1];
+    for (let end = words.length; end > i; end--) {
+      if (!rest[end] || (rest[i] && rest[i]!.length <= rest[end]!.length + 1)) continue;
+      const phrase = single(words.slice(i, end).join(" "), withoutCommas);
+      if (phrase) rest[i] = [phrase, ...rest[end]!];
+    }
+  }
+  return rest[0]?.length ? rest[0].join(", ") : null;
 }

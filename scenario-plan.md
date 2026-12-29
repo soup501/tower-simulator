@@ -112,8 +112,11 @@ Done: problems 5 to 9, and the danger radar.
 - **Step 4, flight school** (`src/sim/flights.ts`): Cessnas N123AB, N55QQ and N44HV call for taxi from the ramp, for
   closed traffic or a VFR departure. UAL1234 and N218VT are reserved for the sample traffic cards.
 - **Step 5, waves and visitors**: the airline rush has banks, with arrivals 1 to 2 minutes apart for 8 minutes of every
-  20. The visitor N73MC calls from about 10 NM out, lands, parks and leaves the ramp. Visitors that only cross the
-  airspace are not built.
+  20. The visitor N73MC calls from about 10 NM out, lands, parks and leaves the ramp.
+- **Crossings** (`src/sim/transit.ts`): N81RT calls the tower 10 NM east or west and asks to cross the Class D at
+  2,000 ft, about twice an hour. "Transition approved" lets it in. Without a clearance it circles about 5 NM out, asks
+  once more after 4 minutes and leaves after 10. "Remain outside the class delta" keeps it out. A heading or altitude is
+  not a clearance to enter. This is a game rule: in reality two-way radio contact is enough for Class D.
 - **Step 6, menu**: the Shifts group and the Testing group, with the seed shown and a New seed button. A shift repeats
   exactly for the same seed and the same instructions.
 - **ILS**: an arrival cleared for the approach on a heading that would miss the localizer turns to join it by itself.
@@ -132,9 +135,9 @@ Result: all 30 runs pass (seeds 1 to 10, two hours each).
 
 | Shift | Flights | Most at once | Longest gap | Deletions | Losses of airline separation |
 |---|---|---|---|---|---|
-| Quiet morning | 22 to 28 | 8 to 10 | 4.6 min | 0 to 3 | 0 to 1 |
-| Training day | 21 to 31 | 7 to 11 | 4.8 min | 0 to 6 | 0 |
-| Airline rush | 30 to 36 | 9 to 11 | 5.1 min | 0 to 6 | 1 to 3 |
+| Quiet morning | 25 to 32 | 9 to 11 | 4.6 min | 0 to 3 | 0 to 1 |
+| Training day | 24 to 34 | 8 to 12 | 4.8 min | 0 to 6 | 0 |
+| Airline rush | 33 to 39 | 10 to 12 | 5.1 min | 0 to 6 | 1 to 3 |
 
 The tests do not limit losses of separation, because they depend on how the controller spaces arrivals. Quiet morning and
 Training day hold more aircraft at once than the table in section 2 planned; parked aircraft are counted too.

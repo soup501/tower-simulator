@@ -20,6 +20,7 @@ export function fromChart(px: number, py: number): XY {
   return { x: (px - PX_MID[0]) * M_PER_PX, y: (PX_MID[1] - py) * M_PER_PX };
 }
 
+export const ARP = fromChart(424, 767); // charted airport reference point
 const thr14 = fromChart(...PX_14);
 const thr32 = fromChart(...PX_32);
 // unit vector from the RWY 14 end toward the RWY 32 end

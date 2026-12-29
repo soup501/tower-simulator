@@ -4,7 +4,7 @@ What the player (the controller) may say on Ground, Tower and Approach, what eac
 
 - **Date:** 24 December 2026.
 - **Main source:** FAA Order JO 7110.65CC, effective 24 December 2026. The older spec files cite edition BB, which CC replaces.
-- **Fits with:** [implementation-spec.md](implementation-spec.md) §3 (one command path), [radio-and-procedures.md](radio-and-procedures.md) (procedures), [llm-parsing-plan.md](llm-parsing-plan.md) (Claude fallback). If this file and the implementation spec disagree on game behavior, the spec wins.
+- **Fits with:** [implementation-spec.md](implementation-spec.md) §3 (one command path), [radio-and-procedures.md](radio-and-procedures.md) (procedures), [freeform-commands-plan.md](freeform-commands-plan.md) (how any other wording is turned into one of these phrases), [llm-parsing-plan.md](llm-parsing-plan.md) (Claude fallback, not built). If this file and the implementation spec disagree on game behavior, the spec wins.
 - **Not for real-world use.** This describes a game.
 
 Contents: [1 Start here](#1-start-here) · [2 Safety rules](#2-safety-rules) · [3 Normalizing](#3-normalizing-the-text) · [4 Sentence shape](#4-sentence-shape) · [5 All frequencies](#5-phrases-for-all-frequencies) · [6 Ground](#6-ground) · [7 Tower](#7-tower) · [8 Approach](#8-approach) · [9 Emergencies](#9-emergencies-and-alerts) · [10 Valid by phase](#10-what-is-valid-in-each-phase) · [11 Easily confused](#11-easily-confused-phrases) · [12 Replies](#12-replies-when-nothing-is-granted) · [13 Build order](#13-build-order) · [14 Test corpus](#14-test-corpus) · [15 Open decisions](#15-open-decisions) · [16 Sources](#16-sources)
@@ -67,6 +67,15 @@ The current parser accepts 17 of the 209 phrases in §14.1. Main causes:
 | **SMALL** | Needs a small engine change, described in the row or in §13 |
 | **LATER** | Needs simulation that does not exist, such as traffic patterns, vectors or IFR routes |
 
+**Status on 29 December 2026.** Sections 1.2 and 1.3 describe 24 December, and so do the Build marks, except those of T-OUTSIDE and of holding short of a runway. Since then the game also carries out:
+
+- **Ground:** G-START, G-HOLDPUSH, G-HOLDPOS, G-HOLDFOR, G-CONTINUE, G-REROUTE, G-RWYCHANGE, G-EXPEDITE, G-TAXIPLACE
+- **Tower:** T-CONTHOLD, T-CONTINUE, T-CANCELLAND, T-REPORT, T-SEQ, T-CLOSED, T-ENTER, T-STRAIGHT, T-EXTEND, T-SHORTAPP, T-BASE, T-360, T-TGO, T-OPTION, T-FULLSTOP
+- **Approach:** A-TURN, A-HDG, A-VECTOR, A-DIRECT, A-OWNNAV, A-CLIMB, A-DESCEND, A-MAINTAIN, A-REDUCE, A-INCREASE, A-RESUMESPD, A-ILS, A-STRAIGHT, A-PTAC, A-JOIN, A-REPORTEST, A-MISSED
+- **All frequencies:** C-CONTACT, C-APPROVED, C-UNABLE
+
+Every other phrase in this file is recognized, and answered with "This is not simulated yet".
+
 Parse all three. For SMALL and LATER phrases that aren't built yet, reply that the instruction was understood but isn't simulated, and change nothing (§12). That is much more useful than "Not understood".
 
 **Source column**
@@ -99,7 +108,7 @@ These come before any phrase in this file. A phrase that breaks one of them gran
 13. **The player's position is not checked.** The one desk can issue any instruction the phrase allows. The aircraft's frequency records who it last spoke with and never refuses an instruction.
 14. **All or nothing.** When one transmission has several instructions, check all of them in order, then apply all or none.
 
-Stopping instructions (go around, cancel takeoff clearance, hold position, stop) follow the same matching rules, but may end with a free-text reason after "due to". Refuse if that reason contains an instruction word (`cleared`, `cross`, `taxi`, `line up`, `disregard`).
+Stopping instructions (go around, cancel takeoff clearance, hold position, stop) follow the same matching rules, but may end with a free-text reason ("due to …", "there is a truck ahead of you"). Refuse if that reason contains an instruction word (`cleared`, `cross`, `taxi`, `line up`, `disregard`).
 
 ---
 
@@ -113,7 +122,7 @@ Do this in order. The order matters.
 4. Turn hyphens into spaces, except inside protected numbers.
 5. Unify spellings (§3.1).
 6. Pull out the callsign and station name (§3.2, §3.3).
-7. Remove courtesy words, from this closed list, only at the start or end: `good morning`, `good afternoon`, `good evening`, `good day`, `hello`, `hi`, `okay`, `ok`, `alright`, `please`, `thanks`, `thank you`, `sir`, `ma'am`, `and`, `roger`. If nothing is left, "roger" is the message itself (C-ROGER).
+7. Remove courtesy words, from this closed list, only at the start or end: `good morning`, `good afternoon`, `good evening`, `good day`, `hello`, `hi`, `okay`, `ok`, `alright`, `please`, `thanks`, `thank you`, `sir`, `ma'am`, `and`, `roger`. If nothing is left, "roger" is the message itself (C-ROGER). In the middle of a sentence, and in other words ("sorry for the wait"), the freeform step accepts them ([freeform-commands-plan.md](freeform-commands-plan.md) §6.3).
 8. Read numbers **by context** (§3.4).
 
 ### 3.1 Spellings
@@ -138,7 +147,7 @@ Do this in order. The order matters.
 | fl230, fl 230 | flight level 230 |
 | kts, kt | knots |
 
-Don't correct unknown words by similarity. "runway 15" is an unknown runway, not a typo for 14.
+The freeform step knows more spellings, sound-alikes and joined words, and corrects a typing error in a **command word** if only one word can be meant ([freeform-commands-plan.md](freeform-commands-plan.md) §4). Numbers, runways, taxiways and callsigns are never corrected. "runway 15" is an unknown runway, not a typo for 14.
 
 ### 3.2 Callsigns
 
@@ -149,7 +158,7 @@ Build the accepted forms from aircraft data. Today they are hardcoded in both `r
 - `united 1234`, `ual 1234`, `ual1234`
 - `united twelve thirty four`: group form, the FAA standard (2-4-20)
 - `united one two three four`, `united 1 2 3 4`, `united 12 34`
-- Never accept the number alone or "United" alone if another United flight is on the frequency. The FAA does not allow shortened airline callsigns (2-4-9).
+- The number alone counts at the start of the transmission: `1234, pushback approved`. "United" alone counts if the selected aircraft is a United flight, or if there is only one. If two aircraft fit, ask which one. The FAA does not allow shortened airline callsigns (2-4-9). The game does, because it always knows who is meant.
 
 **Registration** (`N123AB`, a Skyhawk):
 
@@ -157,9 +166,9 @@ Build the accepted forms from aircraft data. Today they are hardcoded in both `r
 - `skyhawk 123ab`, `cessna 123ab`, and both with spoken digits and letters
 - Short form, prefix plus the **last three** characters: `skyhawk 3ab`, `cessna three alpha bravo`, `november three alpha bravo`. Accept only after contact is established and only if no other aircraft on the frequency has a similar ending (2-4-9).
 
-**Position:** first is standard. Also accept it at the end: "runway 14, cleared to land, American 2448". Accept both ends if they name the same aircraft.
+**Position:** first is standard. Also accept it at the end, "runway 14, cleared to land, American 2448", or between two instructions. Accept both ends if they name the same aircraft.
 
-**Unknown callsign:** if the text starts with something shaped like a callsign (airline name plus number, or `N` plus characters) that matches no aircraft, reply "No aircraft with that callsign." Do not continue.
+**Unknown callsign:** if the text starts with something shaped like a callsign (airline name plus number, or `N` plus characters) that matches no aircraft, reply "American 1523 is not an aircraft you are controlling." and name the closest real one. Do not continue.
 
 ### 3.3 Station names
 
@@ -174,7 +183,7 @@ Today "one eight" becomes `18` anywhere in the sentence, which would turn "headi
 | After | Read as | Accept | Reject |
 |---|---|---|---|
 | `runway` | 1–36, optional left/right/center | 14, one four, fourteen | 15, 00, 37, anything not at KMFE |
-| `heading` | 3 digits, 001–360 | 110, one one zero, one ten; 000 → 360 | 370; two digits (ask) |
+| `heading` | 3 digits, 001–360 | 110, one one zero, one ten; 000 → 360; two digits above 36, because 90 can only be 090 | 370; two digits up to 36 (ask) |
 | `maintain`, `climb`, `descend`, `at or above/below` | feet | 2000, 2,000, two thousand, two thousand five hundred, one zero thousand | under 1000 without "hundred" (ask) |
 | `flight level` | hundreds of feet | 230, two three zero | below 180 |
 | `squawk` | 4 digits, each 0–7; keep leading zeros | 4312, four three one two, vfr | any 8 or 9; three digits |
@@ -349,7 +358,7 @@ The graph also finds flight-school routes with no crossing, such as "via A" or "
 |---|---|---|---|---|---|
 | G-CROSS | cross runway {rw} at {twy} | cross runway {rw}; at {twy}, cross runway {rw}; cleared to cross runway {rw} at {twy}; proceed across runway {rw} at {twy} | One crossing, then the route continues | NOW | 3-7-2 |
 | + promptly | cross runway {rw} at {twy} without delay | expedite; no delay | Same crossing | NOW ² | 3-7-2 |
-| G-HOLDSHORT | hold short of runway {rw}[ at {twy}][, {traffic}] | hold short {twy}; hold short of the runway | Stop at that line | SMALL ³ | 3-7-2 |
+| G-HOLDSHORT | hold short of runway {rw}[ at {twy}][, {traffic}] | hold short {twy}; hold short of the runway | Stop at that line | NOW ³ | 3-7-2 |
 | G-HOLDPOS | hold position[, {reason}] | hold your position; stop; stop there; stop taxi | Stop where you are | SMALL | 3-7-2; "stop" common |
 | G-HOLDFOR | hold for {reason} | hold for traffic; hold for wake turbulence | Stay stopped | SMALL | 3-7-2, 3-9-6 |
 | G-FOLLOW | follow {traffic}[, runway {rw}, taxi via {route}] | follow the Cessna ahead | Taxi behind traffic. No crossing included | LATER | 3-7-2 |
@@ -357,7 +366,7 @@ The graph also finds flight-school routes with no crossing, such as "via A" or "
 | G-EXPEDITE | taxi without delay | expedite taxi; expedite your crossing; no delay | Move promptly | SMALL | 3-7-2; "no delay" common |
 
 ² Same movement as a normal crossing for now, since taxi speed is fixed.
-³ When the aircraft is already holding there, acknowledge it now. Holding at any other point needs the engine change.
+³ Built for runways. While the aircraft taxis, the pilot reads it back. It takes back a crossing clearance, unless the aircraft is already on the crossing. At the line it means "continue holding". A runway or taxiway that is not on the route is refused. Stopping short of a taxiway is still not simulated.
 
 - "18" and "36" name the same pavement. Accept either in a crossing.
 - If a taxiway is given and doesn't match the crossing ahead, the pilot says unable (already built).
@@ -368,6 +377,7 @@ The graph also finds flight-school routes with no crossing, such as "via A" or "
 | ID | Standard form | Also accept | Effect | Build | Source |
 |---|---|---|---|---|---|
 | G-TAXIPLACE | taxi to {place} via {route} | taxi to the gate via alpha; taxi to parking via alpha | From `vacated` to a gate or ramp | SMALL | 3-7-2, AIM 4-3-21 |
+| + crossing or hold short | taxi to the flight school via {route}, cross runway 18[ at {twy}] | …, hold short of runway 18[ at {twy}] | Clears the crossing on the way, or stops there | NOW | 3-7-2 |
 | G-TAXI | runway {rw}, taxi via {route} | taxi back to runway {rw} via … | Return for departure after a rejected takeoff | NOW | 3-7-2 |
 
 ---
@@ -378,11 +388,11 @@ The graph also finds flight-school routes with no crossing, such as "via A" or "
 
 | ID | Standard form | Also accept | Effect | Build | Source |
 |---|---|---|---|---|---|
-| G-HOLDSHORT | hold short of runway {rw}[, {traffic}] | hold short, traffic on one mile final | Stay at the line | SMALL ³ | 3-7-2 |
+| G-HOLDSHORT | hold short of runway {rw}[, {traffic}] | hold short, traffic on one mile final | Stay at the line | NOW ³ | 3-7-2 |
 | T-LUAW | runway {rw}, line up and wait[, {traffic}] | line up and wait runway {rw}; runway {rw} full length, line up and wait; line up runway {rw} and wait | Enter and hold. **No takeoff** | NOW | 3-9-4 |
 | T-CONTHOLD | continue holding | hold in position; keep holding | Stay lined up | SMALL | 3-9-4, 3-8-1 |
 | T-TAXIOFF | taxi off the runway[ via {twy}] | exit the runway | Leave after lining up | LATER | 3-9-4 |
-| T-TAKEOFF | runway {rw}, cleared for takeoff | cleared for takeoff runway {rw}; runway {rw} full length, cleared for takeoff; cleared takeoff runway {rw}; you're cleared for takeoff runway {rw} | Enter if needed, then take off | NOW | 3-9-10 |
+| T-TAKEOFF | runway {rw}, cleared for takeoff | cleared for takeoff runway {rw}; runway {rw} full length, cleared for takeoff; cleared takeoff runway {rw}; you're cleared for takeoff runway {rw}; cleared for departure runway {rw} | Enter if needed, then take off | NOW | 3-9-10 |
 | + wind | runway {rw}, wind {dir} at {spd}, cleared for takeoff | — | Information added | NOW | 3-9-10 |
 | + prompt | runway {rw}, cleared for immediate takeoff | cleared for takeoff, no delay; without delay | Same clearance | NOW ⁴ | term used in 3-9-7; "no delay" common |
 | + intersection | runway {rw} at {twy}, cleared for takeoff | — | Refuse unless the aircraft is at {twy} | LATER | 3-9-10 |
@@ -409,7 +419,7 @@ The graph also finds flight-school routes with no crossing, such as "via A" or "
 
 ### 7.2 Pattern and sequencing
 
-Traffic patterns are not simulated, except the scripted go-around circuit. All of these are LATER unless marked.
+When this was written traffic patterns were not simulated, so most of these are marked LATER. What the game carries out today is listed in [1.4](#14-how-to-read-the-tables).
 
 | ID | Standard form | Also accept | Effect | Build | Source |
 |---|---|---|---|---|---|
@@ -424,7 +434,7 @@ Traffic patterns are not simulated, except the scripted go-around circuit. All o
 | T-CIRCLE | circle the airport | — | Delay near the airport | LATER | 3-8-1 |
 | T-SEQ | number {n}, follow {traffic} | you're number two; number two following a Skyhawk on base | Order only | SMALL as information | 3-8-1 |
 | T-SPEED | reduce to final approach speed | slow to final approach speed; keep your speed up; slowest practical speed | Spacing on final | LATER | 5-7 for "slowest practical"; rest common |
-| T-OUTSIDE | remain outside delta airspace and stand by | remain outside the class delta | Do not enter | LATER | 3-1-13 |
+| T-OUTSIDE | remain outside delta airspace and stand by | remain outside the class delta | Do not enter | NOW | 3-1-13 |
 
 ### 7.3 Landing
 
@@ -472,7 +482,7 @@ A landing clearance while the runway is occupied is **valid input**. The simulat
 
 ## 8. Approach
 
-None of this is simulated: the approach frequency refuses everything today. The parser can be built and tested first. Everything is LATER unless marked. Final approach courses are 137° (runway 14) and 317° (runway 32).
+When this was written none of it was simulated. What the game carries out today is listed in [1.4](#14-how-to-read-the-tables). Final approach courses are 137° (runway 14) and 317° (runway 32).
 
 ### 8.1 Identification and transponder
 
@@ -653,25 +663,29 @@ Each pair needs a test.
 
 ## 12. Replies when nothing is granted
 
-Say what was wrong and what to say instead. Replace the current message, which always suggests a pushback example.
+Say what was wrong and what to say instead. These are the replies the game gives. `{example}` is the same command with the missing piece, or the usual next command for that aircraft, with its callsign.
 
 | Case | Reply |
 |---|---|
-| Unknown wording | Not understood. For {what this aircraft is waiting for}, try: "{example for this aircraft}" |
-| Runway missing | Say the runway: "Runway 14, cleared to land." |
-| Route missing | Say the route: "Runway 14, taxi via Alpha." |
-| Question | That was a question. No clearance was issued. |
-| Conditional on a runway | Conditional runway instructions are not allowed. Wait for the traffic, then issue it. |
-| Negated clearance | No clearance was issued. To stop an aircraft, say "hold position", "cancel takeoff clearance" or "go around". |
+| Unknown wording | Not understood: "{the player's words}". Try "{example}". |
+| Runway missing | Not understood: the runway is missing. Try "{example}". |
+| Route missing | Not understood: the taxi route is missing. Try "{example}". |
+| No such runway, taxiway or gate | Not understood: there is no runway 15 here. Try "{example}". |
+| Question | That was a question, so nothing was issued. Say the instruction as a statement. |
+| Conditional | Not understood. An instruction with a condition ("after") is never issued. Wait, then say it. |
+| Negated | Not understood. A negated instruction is never issued. Say what you want the aircraft to do. |
+| Not an approval | Not understood. "Stand by" is not an approval, so nothing was issued. Try "{example}". |
 | Advisory | Advisory only. Nothing was issued. |
-| Unknown callsign | No aircraft with that callsign. |
-| Two aircraft possible | Which aircraft? Say the callsign or select its strip. |
-| Wrong state | {Callsign} is {state}. {Instruction} does not apply. |
+| Unknown callsign | American 1523 is not an aircraft you are controlling. Did you mean American 1522? |
+| Two aircraft possible | Which American? Say the whole callsign. |
+| No aircraft | Which aircraft? Say the callsign or select its strip. |
+| Wrong state | {Callsign} is {state}, so that does not apply. |
 | Understood, not built | Understood: {instruction in standard form}. This is not simulated yet, so nothing was issued. |
-| Restriction can't be applied | Understood, but {restriction} is not simulated, so nothing was issued. |
-| Obsolete phrase | "Position and hold" is no longer used. Say "Runway 14, line up and wait." |
+| Parts that do not go together | Not understood: these instructions do not go together. Send them one at a time. Try "{example}". |
+| Obsolete phrase | Not understood. "Position and hold" is no longer used. Try "American 1522, line up and wait runway 14". |
+| Accepted, but worded differently | Understood as "{instruction in standard form}". {the usual message} |
 
-Pick the example from the aircraft's phase using the "usual next instruction" in §10. For an aircraft on final: *Try: "American 2448, runway 14, cleared to land."*
+The example comes from the aircraft's phase, using the "usual next instruction" in §10. For an aircraft on final: *Try "American 2448, cleared to land runway 14".*
 
 Refused transmissions stay in the radio log, and the pilot says nothing unless they were clearly addressed. The unable replies already in `commands.ts` stay.
 
@@ -721,7 +735,7 @@ Each step ends with all tests passing and is its own commit.
    3. T-CONTINUE and T-CANCELLAND
    4. C-STANDBY, C-UNABLE and C-APPROVED, which need the pilot's open request stored on the aircraft
    5. C-CONTACT and C-MONITOR
-   6. G-HOLDSHORT at any point, and holding short of a taxiway
+   6. G-HOLDSHORT at a runway (done), and holding short of a taxiway
    7. T-EXIT with other exits
    8. Pilot answers: C-SAYAGAIN, C-VERIFY, C-SAYINT, C-TRAFFIC
 7. **LATER** groups arrive with their simulation: patterns, then approach vectors, then IFR clearances, then emergencies.
@@ -730,7 +744,7 @@ Each step ends with all tests passing and is its own commit.
 
 - Every line in both corpora (§14) gives the expected result.
 - No line in the refusal corpus changes any aircraft, checked through `interpret()` in the phase where that instruction would otherwise work.
-- Every accepted runway instruction also works with the runway first, the runway last, and with commas removed.
+- Every accepted runway instruction also works with the runway first, the runway last, and with commas removed. (Done for every phrase, and tested in `src/radio/freeform.test.ts`.)
 - Every pair in §11 has a test.
 - Typecheck, the full test suite and the build pass.
 - In the browser, one departure, one flight-school taxi with a crossing, and one arrival can be worked using only the standard forms.
@@ -741,7 +755,7 @@ Each step ends with all tests passing and is its own commit.
 
 Format: `channel | phrase | result`. Load these from this file or copy them into fixtures. The same lines can serve as the labeled set for measuring the Claude fallback in [llm-parsing-plan.md](llm-parsing-plan.md) step 6.
 
-`+` joins several intents. `status=advisory` means recognized but granting nothing. Every ID in this file has at least one line. Values are shown where a mistake is likely. Aircraft: UAL1234, AAL2448, N123AB. The results cover understanding only; whether an instruction then applies depends on phase and Build status.
+`+` joins several intents. `status=advisory` means recognized but granting nothing. Every ID in this file has at least one line. Values are shown where a mistake is likely. Aircraft: UAL1234, AAL2448, N123AB. The results cover understanding only; whether an instruction then applies depends on phase and Build status. Loosely worded commands have a list of their own, `src/radio/freeform-phrases.txt`.
 
 ### 14.1 Must be understood
 
@@ -805,6 +819,7 @@ tower | United 1234, runway 14 full length, line up and wait | T-LUAW cs=UAL1234
 tower | United 1234, continue holding | T-CONTHOLD cs=UAL1234
 tower | United 1234, runway 14, cleared for takeoff | T-TAKEOFF cs=UAL1234 rw=14
 tower | United 1234, runway 14, cleared for take-off | T-TAKEOFF cs=UAL1234 rw=14
+tower | United 1234, runway 14, cleared for takeoof | T-TAKEOFF cs=UAL1234 rw=14
 tower | United 1234 cleared for take off runway one four | T-TAKEOFF cs=UAL1234 rw=14
 tower | Runway 14, cleared for takeoff, United 1234 | T-TAKEOFF cs=UAL1234 rw=14
 tower | United 1234, RWY 14, wind 140 at 9, cleared for takeoff | T-TAKEOFF cs=UAL1234 rw=14
@@ -1011,7 +1026,6 @@ tower | United 1234, taxi into position and hold runway 14 | obsolete
 tower | United 1234, runway 14, line up and wait, cleared for takeoff | conflict
 tower | United 1234, runway 14 at charlie, cleared for takeoff | unsupported_restriction
 tower | United 1234, do not cancel takeoff clearance | negated
-tower | United 1234, runway 14, cleared for takeoof | unknown_wording
 tower | 1234 | unknown_wording
 tower | United 1234 | unknown_wording
 approach | American 2448, squawk 4812 | invalid_number
@@ -1032,9 +1046,9 @@ tower | American 2448, runway 14, cleared to land, hold short of Charlie | T-LAH
 Defaults let implementation start without waiting. The user can change any of them.
 
 1. **Missing runway.** Default: ask for it. The user has said an error for an incomplete command is fine.
-2. **Strictness about word choice.** Default: accept "cleared to taxi" and other common forms, and show the standard form in the reply.
+2. **Strictness about word choice.** Decided on 29 December: any wording is accepted if its meaning is certain, and nothing is guessed. [freeform-commands-plan.md](freeform-commands-plan.md) says how.
 3. **Handoffs.** Aircraft switch from Ground to Tower on their own today. Decided: handoffs are automatic. Aircraft switch from Ground to Tower on their own, and "contact tower" is optional. The alternative, that aircraft wait to be told, is not used.
-4. **"Understood as…" line.** Still open in llm-parsing-plan.md. Default: show it only when the wording differed from the standard form.
+4. **"Understood as…" line.** Decided on 29 December: it is shown only when the wording differed from the standard form.
 5. **Route "via C2, A" from the flight school.** The graph satisfies it over the apron, crossing nothing. Default: leave it, but consider refusing routes where named taxiways aren't connected.
 6. **Go-around with an extra instruction that isn't simulated.** Default: go around, and the pilot says unable to the rest. This is the only exception to all-or-nothing.
 
